@@ -7,10 +7,10 @@
 
     <!-- Wizard Header Container -->
     <div class="text-center mb-8 space-y-2">
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#E1EBE6] text-[#181B1F] border border-[#2A5A4D]/30 dark:bg-[#181B1F] dark:text-[#F4E0C8] dark:border-[#2A5A4D]">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#E1EBE6] text-[#181B1F] border border-[#1F4D3E]/30 dark:bg-[#181B1F] dark:text-[#E8DCC4] dark:border-[#1F4D3E]">
             Initial Account Configuration
         </span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111315] dark:text-[#FFFFFF] tracking-tight">
+        <h1 class="font-['Lexend'] text-[1.5rem] sm:text-[1.875rem] font-extrabold text-[#111315] dark:text-[#FFFFFF] tracking-tight">
             Welcome to GrantFinder AI
         </h1>
         <p class="text-xs sm:text-sm text-[#6B7C72] dark:text-[#95AFA4] max-w-xl mx-auto font-serif italic">
@@ -23,24 +23,24 @@
         <div class="flex items-center justify-between text-xs font-bold text-[#111315] dark:text-[#FFFFFF] mb-2">
             <span id="stepProgressLabel">Step 1 of 4</span>
             <span id="stepProgressTitle" class="text-[#6B7C72] dark:text-[#95AFA4] font-medium">Basic Information</span>
-            <span id="stepProgressPct" class="text-[#2A5A4D] dark:text-[#F4E0C8]">25%</span>
+            <span id="stepProgressPct" class="text-[#1F4D3E] dark:text-[#E8DCC4]">25%</span>
         </div>
         <div class="w-full bg-[#E1EBE6] dark:bg-[#181B1F] rounded-full h-2.5 overflow-hidden">
-            <div id="stepProgressBar" class="bg-[#181B1F] dark:bg-[#F4E0C8] h-2.5 rounded-full transition-all duration-300" style="width: 25%"></div>
+            <div id="stepProgressBar" class="bg-[#181B1F] dark:bg-[#E8DCC4] h-2.5 rounded-full transition-all duration-300" style="width: 25%"></div>
         </div>
 
         <!-- Step Pill Steps Indicator -->
         <div class="grid grid-cols-4 gap-1.5 sm:gap-2 mt-4 text-center">
-            <div id="stepIndicator1" class="py-1 px-1 sm:px-2 rounded-xl text-[10px] sm:text-[11px] font-bold bg-[#E1EBE6] text-[#181B1F] border border-[#2A5A4D]/40 dark:bg-[#181B1F] dark:text-[#F4E0C8] dark:border-[#2A5A4D]">
+            <div id="stepIndicator1" class="py-1 px-1 sm:px-2 rounded-xl text-[0.8125rem] sm:text-[0.8125rem] font-bold bg-[#E1EBE6] text-[#181B1F] border border-[#1F4D3E]/40 dark:bg-[#181B1F] dark:text-[#E8DCC4] dark:border-[#1F4D3E]">
                 <span class="sm:hidden">1. Info</span><span class="hidden sm:inline">1. Basic Info</span>
             </div>
-            <div id="stepIndicator2" class="py-1 px-1 sm:px-2 rounded-xl text-[10px] sm:text-[11px] font-semibold text-[#6B7C72] dark:text-[#95AFA4] bg-[#F8F9FA] dark:bg-[#111315] border border-transparent">
+            <div id="stepIndicator2" class="py-1 px-1 sm:px-2 rounded-xl text-[0.8125rem] sm:text-[0.8125rem] font-semibold text-[#6B7C72] dark:text-[#95AFA4] bg-[#F8F9FA] dark:bg-[#111315] border border-transparent">
                 2. Photo
             </div>
-            <div id="stepIndicator3" class="py-1 px-1 sm:px-2 rounded-xl text-[10px] sm:text-[11px] font-semibold text-[#6B7C72] dark:text-[#95AFA4] bg-[#F8F9FA] dark:bg-[#111315] border border-transparent">
+            <div id="stepIndicator3" class="py-1 px-1 sm:px-2 rounded-xl text-[0.8125rem] sm:text-[0.8125rem] font-semibold text-[#6B7C72] dark:text-[#95AFA4] bg-[#F8F9FA] dark:bg-[#111315] border border-transparent">
                 3. Focus
             </div>
-            <div id="stepIndicator4" class="py-1 px-1 sm:px-2 rounded-xl text-[10px] sm:text-[11px] font-semibold text-[#6B7C72] dark:text-[#95AFA4] bg-[#F8F9FA] dark:bg-[#111315] border border-transparent">
+            <div id="stepIndicator4" class="py-1 px-1 sm:px-2 rounded-xl text-[0.8125rem] sm:text-[0.8125rem] font-semibold text-[#6B7C72] dark:text-[#95AFA4] bg-[#F8F9FA] dark:bg-[#111315] border border-transparent">
                 <span class="sm:hidden">4. Prefs</span><span class="hidden sm:inline">4. Preferences</span>
             </div>
         </div>
@@ -68,7 +68,7 @@
                            value="{{ user.name }}" 
                            required 
                            placeholder="Enter your full name" 
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#2A5A4D] focus:border-[#2A5A4D] transition">
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#1F4D3E] focus:border-[#1F4D3E] transition">
                 </div>
 
                 <div class="space-y-2 pt-2">
@@ -76,20 +76,20 @@
                         Select Role Context
                     </label>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <label id="roleCardStudent" onclick="updateRoleSelection('student')" class="relative flex flex-col p-4 rounded-2xl border-2 {% if user.role != 'founder' %}border-[#2A5A4D] bg-[#E1EBE6]/60 dark:bg-[#181B1F]/60{% else %}border-[#E2E8F0]/30 hover:border-[#E2E8F0]/60 bg-[#FFFFFF] dark:bg-[#162521]{% endif %} cursor-pointer transition">
+                        <label id="roleCardStudent" onclick="updateRoleSelection('student')" class="relative flex flex-col p-4 rounded-2xl border-2 {% if user.role != 'founder' %}border-[#1F4D3E] bg-[#E1EBE6]/60 dark:bg-[#181B1F]/60{% else %}border-[#E2E8F0]/30 hover:border-[#E2E8F0]/60 bg-[#FFFFFF] dark:bg-[#162521]{% endif %} cursor-pointer transition">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="text-xs font-bold text-[#111315] dark:text-[#FFFFFF]">Student</span>
-                                <input type="radio" name="wizardRole" value="student" {% if user.role != 'founder' %}checked{% endif %} class="accent-[#2A5A4D]" onchange="updateRoleSelection('student')">
+                                <input type="radio" name="wizardRole" value="student" {% if user.role != 'founder' %}checked{% endif %} class="accent-[#1F4D3E]" onchange="updateRoleSelection('student')">
                             </div>
                             <p class="text-xs text-[#6B7C72] dark:text-[#95AFA4] leading-relaxed">
                                 Seeking undergraduate, graduate, or doctoral scholarships, fellowships, and research exchange funding.
                             </p>
                         </label>
 
-                        <label id="roleCardFounder" onclick="updateRoleSelection('founder')" class="relative flex flex-col p-4 rounded-2xl border-2 {% if user.role == 'founder' %}border-[#A05E22] bg-[#F4E0C8]/40 dark:bg-[#A05E22]/20{% else %}border-[#E2E8F0]/30 hover:border-[#E2E8F0]/60 bg-[#FFFFFF] dark:bg-[#162521]{% endif %} cursor-pointer transition">
+                        <label id="roleCardFounder" onclick="updateRoleSelection('founder')" class="relative flex flex-col p-4 rounded-2xl border-2 {% if user.role == 'founder' %}border-[#8E5624] bg-[#E8DCC4]/40 dark:bg-[#8E5624]/20{% else %}border-[#E2E8F0]/30 hover:border-[#E2E8F0]/60 bg-[#FFFFFF] dark:bg-[#162521]{% endif %} cursor-pointer transition">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="text-xs font-bold text-[#111315] dark:text-[#FFFFFF]">Student Founder</span>
-                                <input type="radio" name="wizardRole" value="founder" {% if user.role == 'founder' %}checked{% endif %} class="accent-[#A05E22]" onchange="updateRoleSelection('founder')">
+                                <input type="radio" name="wizardRole" value="founder" {% if user.role == 'founder' %}checked{% endif %} class="accent-[#8E5624]" onchange="updateRoleSelection('founder')">
                             </div>
                             <p class="text-xs text-[#6B7C72] dark:text-[#95AFA4] leading-relaxed">
                                 Building a venture, startup, or prototype seeking non-dilutive innovation grants, competitions, and seed funds.
@@ -151,7 +151,7 @@
                     </button>
                 </div>
 
-                <p class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4] max-w-xs leading-relaxed">
+                <p class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4] max-w-xs leading-relaxed">
                     Allowed file formats: JPG, PNG, WEBP. Maximum file size: 2MB.<br>
                     Images are stored securely.
                 </p>
@@ -197,14 +197,14 @@
                     <input type="text" 
                            id="wizardStudentMajor" 
                            placeholder="e.g. Computer Science, Public Health, Mechanical Engineering, Economics" 
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#2A5A4D] focus:border-[#2A5A4D] transition">
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#1F4D3E] focus:border-[#1F4D3E] transition">
                     
                     <div class="flex items-center flex-wrap gap-1.5 pt-1">
-                        <span class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4] mr-1">Popular:</span>
-                        <button type="button" onclick="setWizardMajor('Computer Science')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#2A5A4D] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#F4E0C8] text-[11px] font-medium transition">Computer Science</button>
-                        <button type="button" onclick="setWizardMajor('Biomedical Sciences')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#2A5A4D] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#F4E0C8] text-[11px] font-medium transition">Biomedical Sciences</button>
-                        <button type="button" onclick="setWizardMajor('Business Administration')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#2A5A4D] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#F4E0C8] text-[11px] font-medium transition">Business Administration</button>
-                        <button type="button" onclick="setWizardMajor('Data Science')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#2A5A4D] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#F4E0C8] text-[11px] font-medium transition">Data Science</button>
+                        <span class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4] mr-1">Popular:</span>
+                        <button type="button" onclick="setWizardMajor('Computer Science')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#1F4D3E] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#E8DCC4] text-[0.8125rem] font-medium transition">Computer Science</button>
+                        <button type="button" onclick="setWizardMajor('Biomedical Sciences')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#1F4D3E] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#E8DCC4] text-[0.8125rem] font-medium transition">Biomedical Sciences</button>
+                        <button type="button" onclick="setWizardMajor('Business Administration')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#1F4D3E] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#E8DCC4] text-[0.8125rem] font-medium transition">Business Administration</button>
+                        <button type="button" onclick="setWizardMajor('Data Science')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#1F4D3E] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#E8DCC4] text-[0.8125rem] font-medium transition">Data Science</button>
                     </div>
                 </div>
 
@@ -213,7 +213,7 @@
                         <label for="wizardStudentDegree" class="text-xs font-bold text-[#111315] dark:text-[#FFFFFF] uppercase tracking-wider">
                             Degree Level
                         </label>
-                        <select id="wizardStudentDegree" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#2A5A4D] focus:border-[#2A5A4D] transition">
+                        <select id="wizardStudentDegree" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#1F4D3E] focus:border-[#1F4D3E] transition">
                             <option value="Undergraduate BS">Undergraduate BS / Bachelor's</option>
                             <option value="Master's MS">Master's MS / Graduate</option>
                             <option value="Doctorate PhD">Doctorate PhD / Doctoral</option>
@@ -225,7 +225,7 @@
                         <label for="wizardStudentSemester" class="text-xs font-bold text-[#111315] dark:text-[#FFFFFF] uppercase tracking-wider">
                             Current Semester / Year
                         </label>
-                        <select id="wizardStudentSemester" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#2A5A4D] focus:border-[#2A5A4D] transition">
+                        <select id="wizardStudentSemester" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#1F4D3E] focus:border-[#1F4D3E] transition">
                             <option value="1st Semester">1st Semester (Freshman)</option>
                             <option value="2nd Semester">2nd Semester</option>
                             <option value="3rd Semester">3rd Semester (Sophomore)</option>
@@ -249,14 +249,14 @@
                     <input type="text" 
                            id="wizardFounderDomain" 
                            placeholder="e.g. EdTech, FinTech, HealthTech, ClimateTech, AI/ML, Agritech" 
-                           class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#2A5A4D] focus:border-[#2A5A4D] transition">
+                           class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#1F4D3E] focus:border-[#1F4D3E] transition">
                     
                     <div class="flex items-center flex-wrap gap-1.5 pt-1">
-                        <span class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4] mr-1">Popular:</span>
-                        <button type="button" onclick="setWizardDomain('FinTech')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#2A5A4D] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#F4E0C8] text-[11px] font-medium transition">FinTech</button>
-                        <button type="button" onclick="setWizardDomain('HealthTech')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#2A5A4D] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#F4E0C8] text-[11px] font-medium transition">HealthTech</button>
-                        <button type="button" onclick="setWizardDomain('ClimateTech')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#2A5A4D] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#F4E0C8] text-[11px] font-medium transition">ClimateTech</button>
-                        <button type="button" onclick="setWizardDomain('Agritech')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#2A5A4D] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#F4E0C8] text-[11px] font-medium transition">Agritech</button>
+                        <span class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4] mr-1">Popular:</span>
+                        <button type="button" onclick="setWizardDomain('FinTech')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#1F4D3E] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#E8DCC4] text-[0.8125rem] font-medium transition">FinTech</button>
+                        <button type="button" onclick="setWizardDomain('HealthTech')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#1F4D3E] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#E8DCC4] text-[0.8125rem] font-medium transition">HealthTech</button>
+                        <button type="button" onclick="setWizardDomain('ClimateTech')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#1F4D3E] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#E8DCC4] text-[0.8125rem] font-medium transition">ClimateTech</button>
+                        <button type="button" onclick="setWizardDomain('Agritech')" class="px-2.5 py-1 rounded-lg bg-[#E1EBE6] dark:bg-[#181B1F] hover:bg-[#1F4D3E] hover:text-[#FFFFFF] text-[#181B1F] dark:text-[#E8DCC4] text-[0.8125rem] font-medium transition">Agritech</button>
                     </div>
                 </div>
 
@@ -265,7 +265,7 @@
                         <label for="wizardFounderStage" class="text-xs font-bold text-[#111315] dark:text-[#FFFFFF] uppercase tracking-wider">
                             Startup Stage
                         </label>
-                        <select id="wizardFounderStage" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#2A5A4D] focus:border-[#2A5A4D] transition">
+                        <select id="wizardFounderStage" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#1F4D3E] focus:border-[#1F4D3E] transition">
                             <option value="Idea Stage">Idea / Concept Stage</option>
                             <option value="Prototype Stage" selected>Prototype / MVP Stage</option>
                             <option value="Early Traction">Early Traction / Launched</option>
@@ -277,7 +277,7 @@
                         <label for="wizardFounderFunding" class="text-xs font-bold text-[#111315] dark:text-[#FFFFFF] uppercase tracking-wider">
                             Funding Needed
                         </label>
-                        <select id="wizardFounderFunding" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#2A5A4D] focus:border-[#2A5A4D] transition">
+                        <select id="wizardFounderFunding" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#1F4D3E] focus:border-[#1F4D3E] transition">
                             <option value="$5,000 - $25,000">$5,000 - $25,000 (Seed Grant)</option>
                             <option value="$25,000 - $100,000" selected>$25,000 - $100,000 (Venture Grant)</option>
                             <option value="$100,000+">$100,000+ (Institutional Round)</option>
@@ -316,7 +316,7 @@
                     <label for="wizardCountryPref" class="text-xs font-bold text-[#111315] dark:text-[#FFFFFF] uppercase tracking-wider">
                         Destination Preference
                     </label>
-                    <select id="wizardCountryPref" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#2A5A4D] focus:border-[#2A5A4D] transition">
+                    <select id="wizardCountryPref" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0]/50 dark:border-[#2D333B] bg-[#F8F9FA] dark:bg-[#111315] text-xs sm:text-sm text-[#111315] dark:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#1F4D3E] focus:border-[#1F4D3E] transition">
                         <option value="Both" selected>Both (Pakistan & International Opportunities)</option>
                         <option value="Pakistan">Pakistan Only</option>
                         <option value="United States">United States</option>
@@ -337,20 +337,20 @@
                         <label class="relative flex flex-col p-4 rounded-2xl border-2 border-[#E2E8F0]/30 hover:border-[#E2E8F0]/60 bg-[#FFFFFF] dark:bg-[#162521] cursor-pointer transition">
                             <div class="flex items-center justify-between mb-1">
                                 <span class="text-xs font-bold text-[#111315] dark:text-[#FFFFFF]">In-App Alerts</span>
-                                <input type="radio" name="wizardNotifPref" value="in_app" checked class="accent-[#2A5A4D]">
+                                <input type="radio" name="wizardNotifPref" value="in_app" checked class="accent-[#1F4D3E]">
                             </div>
-                            <span class="text-[10px] font-bold text-[#6B7C72] dark:text-[#95AFA4] mb-1">Standard Free Tier</span>
+                            <span class="text-[0.8125rem] font-bold text-[#6B7C72] dark:text-[#95AFA4] mb-1">Standard Free Tier</span>
                             <p class="text-xs text-[#6B7C72] dark:text-[#95AFA4]">
                                 View scholarship match notifications directly inside your dashboard portal.
                             </p>
                         </label>
 
-                        <label class="relative flex flex-col p-4 rounded-2xl border-2 border-[#2A5A4D] bg-[#E1EBE6]/60 dark:bg-[#181B1F]/60 cursor-pointer transition">
+                        <label class="relative flex flex-col p-4 rounded-2xl border-2 border-[#1F4D3E] bg-[#E1EBE6]/60 dark:bg-[#181B1F]/60 cursor-pointer transition">
                             <div class="flex items-center justify-between mb-1">
                                 <span class="text-xs font-bold text-[#111315] dark:text-[#FFFFFF]">Automated Email Alerts</span>
-                                <input type="radio" name="wizardNotifPref" value="email" class="accent-[#2A5A4D]">
+                                <input type="radio" name="wizardNotifPref" value="email" class="accent-[#1F4D3E]">
                             </div>
-                            <span class="text-[10px] font-bold text-[#2A5A4D] dark:text-[#F4E0C8] mb-1">Premium Tier Feature</span>
+                            <span class="text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] mb-1">Premium Tier Feature</span>
                             <p class="text-xs text-[#6B7C72] dark:text-[#95AFA4]">
                                 Receive instant email notifications whenever new high-yield matching grants or deadlines open.
                             </p>
@@ -362,48 +362,48 @@
                 <div class="p-5 rounded-2xl bg-gradient-to-br from-[#111315] via-[#181B1F] to-[#2D333B] border border-[#E2E8F0]/30 text-white space-y-3 shadow-md dark-panel">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-2">
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F4E0C8] text-[#111315]">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[0.8125rem] font-bold bg-[#E8DCC4] text-[#111315]">
                                 Premium Features & Capabilities
                             </span>
                         </div>
-                        <span class="text-xs font-bold text-[#F4E0C8]">$9 Demo Access</span>
+                        <span class="text-xs font-bold text-[#E8DCC4]">$9 Demo Access</span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs pt-1">
                         <div class="flex items-start space-x-2">
-                            <span class="text-[#F4E0C8] font-bold text-sm leading-none"><svg class="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="text-[#E8DCC4] font-bold text-sm leading-none"><svg class="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></span>
                             <div>
                                 <span class="font-bold text-[#FFFFFF]">Automated Email Alerts:</span>
-                                <span class="text-[#E1EBE6] block text-[11px]">Direct inbox delivery for deadlines and matches.</span>
+                                <span class="text-[#E1EBE6] block text-[0.8125rem]">Direct inbox delivery for deadlines and matches.</span>
                             </div>
                         </div>
                         <div class="flex items-start space-x-2">
-                            <span class="text-[#F4E0C8] font-bold text-sm leading-none"><svg class="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="text-[#E8DCC4] font-bold text-sm leading-none"><svg class="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></span>
                             <div>
                                 <span class="font-bold text-[#FFFFFF]">Full Opportunity Unlocks:</span>
-                                <span class="text-[#E1EBE6] block text-[11px]">Unlimited access to all curated and live web discoveries.</span>
+                                <span class="text-[#E1EBE6] block text-[0.8125rem]">Unlimited access to all curated and live web discoveries.</span>
                             </div>
                         </div>
                         <div class="flex items-start space-x-2">
-                            <span class="text-[#F4E0C8] font-bold text-sm leading-none"><svg class="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="text-[#E8DCC4] font-bold text-sm leading-none"><svg class="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></span>
                             <div>
                                 <span class="font-bold text-[#FFFFFF]">AI Application Drafter:</span>
-                                <span class="text-[#E1EBE6] block text-[11px]">Generates high-yield SOPs, proposals, and pitch summaries.</span>
+                                <span class="text-[#E1EBE6] block text-[0.8125rem]">Generates high-yield SOPs, proposals, and pitch summaries.</span>
                             </div>
                         </div>
                         <div class="flex items-start space-x-2">
-                            <span class="text-[#F4E0C8] font-bold text-sm leading-none"><svg class="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></span>
+                            <span class="text-[#E8DCC4] font-bold text-sm leading-none"><svg class="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></span>
                             <div>
                                 <span class="font-bold text-[#FFFFFF]">Conversational AI Advisor:</span>
-                                <span class="text-[#E1EBE6] block text-[11px]">Context-aware guidance with memory of your academic track.</span>
+                                <span class="text-[#E1EBE6] block text-[0.8125rem]">Context-aware guidance with memory of your academic track.</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Future Scope Clarification -->
-                    <div class="pt-2 border-t border-[#E2E8F0]/20 flex items-center justify-between text-[11px] text-[#95AFA4]">
+                    <div class="pt-2 border-t border-[#E2E8F0]/20 flex items-center justify-between text-[0.8125rem] text-[#95AFA4]">
                         <span>WhatsApp Notification Channel:</span>
-                        <span class="text-[#F4E0C8] font-semibold">Future Scope / Roadmap</span>
+                        <span class="text-[#E8DCC4] font-semibold">Future Scope / Roadmap</span>
                     </div>
                 </div>
 
@@ -454,10 +454,10 @@ function updateRoleSelection(selectedRole) {
     const founderCard = document.getElementById('roleCardFounder');
 
     if (selectedRole === 'student') {
-        studentCard.className = 'relative flex flex-col p-4 rounded-2xl border-2 border-[#2A5A4D] bg-[#E1EBE6]/60 dark:bg-[#181B1F]/60 cursor-pointer transition';
+        studentCard.className = 'relative flex flex-col p-4 rounded-2xl border-2 border-[#1F4D3E] bg-[#E1EBE6]/60 dark:bg-[#181B1F]/60 cursor-pointer transition';
         founderCard.className = 'relative flex flex-col p-4 rounded-2xl border-2 border-[#E2E8F0]/30 hover:border-[#E2E8F0]/60 bg-[#FFFFFF] dark:bg-[#162521] cursor-pointer transition';
     } else {
-        founderCard.className = 'relative flex flex-col p-4 rounded-2xl border-2 border-[#A05E22] bg-[#F4E0C8]/40 dark:bg-[#A05E22]/20 cursor-pointer transition';
+        founderCard.className = 'relative flex flex-col p-4 rounded-2xl border-2 border-[#8E5624] bg-[#E8DCC4]/40 dark:bg-[#8E5624]/20 cursor-pointer transition';
         studentCard.className = 'relative flex flex-col p-4 rounded-2xl border-2 border-[#E2E8F0]/30 hover:border-[#E2E8F0]/60 bg-[#FFFFFF] dark:bg-[#162521] cursor-pointer transition';
     }
 
@@ -693,11 +693,11 @@ function goToStep(stepNum) {
     for (let i = 1; i <= 4; i++) {
         const pill = document.getElementById(`stepIndicator${i}`);
         if (i === stepNum) {
-            pill.className = 'py-1 px-2 rounded-xl text-[11px] font-bold bg-[#E1EBE6] text-[#181B1F] border border-[#2A5A4D]/40 dark:bg-[#181B1F] dark:text-[#F4E0C8] dark:border-[#2A5A4D]';
+            pill.className = 'py-1 px-2 rounded-xl text-[0.8125rem] font-bold bg-[#E1EBE6] text-[#181B1F] border border-[#1F4D3E]/40 dark:bg-[#181B1F] dark:text-[#E8DCC4] dark:border-[#1F4D3E]';
         } else if (i < stepNum) {
-            pill.className = 'py-1 px-2 rounded-xl text-[11px] font-bold bg-[#2A5A4D]/15 text-[#2A5A4D] border border-[#2A5A4D]/30 dark:bg-[#2A5A4D]/30 dark:text-[#FFFFFF]';
+            pill.className = 'py-1 px-2 rounded-xl text-[0.8125rem] font-bold bg-[#1F4D3E]/15 text-[#1F4D3E] border border-[#1F4D3E]/30 dark:bg-[#1F4D3E]/30 dark:text-[#FFFFFF]';
         } else {
-            pill.className = 'py-1 px-2 rounded-xl text-[11px] font-semibold text-[#6B7C72] dark:text-[#95AFA4] bg-[#F8F9FA] dark:bg-[#111315] border border-transparent';
+            pill.className = 'py-1 px-2 rounded-xl text-[0.8125rem] font-semibold text-[#6B7C72] dark:text-[#95AFA4] bg-[#F8F9FA] dark:bg-[#111315] border border-transparent';
         }
     }
 }

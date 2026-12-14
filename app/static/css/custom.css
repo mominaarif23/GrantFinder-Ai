@@ -100,7 +100,13 @@ input[type="url"],
 input[type="number"],
 select,
 button[type="submit"],
-.open-filter-chip {
+.open-filter-chip,
+button[onclick*="selectDestinationCountry"],
+button[onclick*="setMajorDomain"],
+button[onclick*="setWizard"],
+button[onclick*="setOrbStateManual"],
+button[onclick*="filterDestinations"],
+button[onclick*="filterPortals"] {
     min-height: 2.75rem;
 }
 
@@ -689,9 +695,9 @@ html.dark .card-prominent a:hover {
 /* Card action buttons in Dark Mode */
 html.dark .dest-dossier-card a[class*="bg-navy-900"],
 html.dark .dest-dossier-card a[class*="bg-brand-700"],
-html.dark .dest-dossier-card a[class*="bg-indigo-700"],
 html.dark .dest-dossier-card a[class*="bg-amber-600"],
-html.dark .dest-dossier-card a[class*="bg-teal-700"] {
+html.dark .dest-dossier-card a[class*="bg-[#1F4D3E]"],
+html.dark .dest-dossier-card a[class*="bg-[#8E5624]"] {
     background-color: #1F4D3E !important;
     color: #FFFFFF !important;
     border: 1px solid rgba(232, 220, 196, 0.4) !important;
@@ -699,9 +705,9 @@ html.dark .dest-dossier-card a[class*="bg-teal-700"] {
 
 html.dark .dest-dossier-card a[class*="bg-navy-900"]:hover,
 html.dark .dest-dossier-card a[class*="bg-brand-700"]:hover,
-html.dark .dest-dossier-card a[class*="bg-indigo-700"]:hover,
 html.dark .dest-dossier-card a[class*="bg-amber-600"]:hover,
-html.dark .dest-dossier-card a[class*="bg-teal-700"]:hover {
+html.dark .dest-dossier-card a[class*="bg-[#1F4D3E]"]:hover,
+html.dark .dest-dossier-card a[class*="bg-[#8E5624]"]:hover {
     background-color: #16392E !important;
     color: #FFFFFF !important;
     border-color: #E8DCC4 !important;

@@ -17,12 +17,12 @@
 
             <div class="max-w-3xl space-y-4 text-left">
                 <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#E1EBE6] dark:bg-[#1C3B32] border border-[#C3D7CE] dark:border-[#2D333B] text-[#181B1F] dark:text-[#C3D7CE]">
-                    <span class="w-2 h-2 rounded-full bg-[#2A5A4D] dark:bg-[#F4E0C8]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#1F4D3E] dark:bg-[#E8DCC4]"></span>
                     <span>Global Funding Directory & Regional Intelligence</span>
                 </div>
 
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#181B1F] dark:text-[#F2F6F4] tracking-tight leading-tight">
-                    Funding Destinations & <span class="font-serif italic font-normal text-[#2A5A4D] dark:text-[#F4E0C8]">Institutional Portals</span>
+                <h1 class="font-['Lexend'] text-[1.875rem] sm:text-[2.25rem] lg:text-[2.5rem] font-extrabold text-[#181B1F] dark:text-[#F2F6F4] tracking-tight leading-tight">
+                    Funding Destinations & <span class="font-serif italic font-normal text-[#1F4D3E] dark:text-[#E8DCC4]">Institutional Portals</span>
                 </h1>
 
                 <p class="text-sm sm:text-base text-[#4A5D54] dark:text-[#C3D7CE] leading-relaxed">
@@ -33,13 +33,13 @@
             <!-- Interactive Filters Bar -->
             <div class="mt-8 pt-6 border-t border-[#E2E8F0]/30 dark:border-[#2D333B] flex flex-wrap items-center justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-2" id="destinationTrackFilters">
-                    <button type="button" onclick="filterDestinationsByTrack('all')" class="dest-filter-btn px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer bg-[#181B1F] text-[#FFFFFF] dark:bg-[#2A5A4D] shadow-xs" data-filter="all">
+                    <button type="button" onclick="filterDestinationsByTrack('all')" class="dest-filter-btn px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer bg-[#181B1F] text-[#FFFFFF] dark:bg-[#1F4D3E] shadow-xs" data-filter="all">
                         All Ecosystems
                     </button>
-                    <button type="button" onclick="filterDestinationsByTrack('scholarship')" class="dest-filter-btn px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer bg-[#FFFFFF] text-[#181B1F] border border-[#E2E8F0]/60 hover:bg-[#F4E0C8]/40 dark:bg-[#181B1F] dark:text-[#C3D7CE] dark:border-[#2D333B] shadow-xs" data-filter="scholarship">
+                    <button type="button" onclick="filterDestinationsByTrack('scholarship')" class="dest-filter-btn px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer bg-[#FFFFFF] text-[#181B1F] border border-[#E2E8F0]/60 hover:bg-[#E8DCC4]/40 dark:bg-[#181B1F] dark:text-[#C3D7CE] dark:border-[#2D333B] shadow-xs" data-filter="scholarship">
                         Student Scholarships (Academic)
                     </button>
-                    <button type="button" onclick="filterDestinationsByTrack('grant')" class="dest-filter-btn px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer bg-[#FFFFFF] text-[#181B1F] border border-[#E2E8F0]/60 hover:bg-[#F4E0C8]/40 dark:bg-[#181B1F] dark:text-[#C3D7CE] dark:border-[#2D333B] shadow-xs" data-filter="grant">
+                    <button type="button" onclick="filterDestinationsByTrack('grant')" class="dest-filter-btn px-4 py-2 rounded-full text-xs font-bold transition cursor-pointer bg-[#FFFFFF] text-[#181B1F] border border-[#E2E8F0]/60 hover:bg-[#E8DCC4]/40 dark:bg-[#181B1F] dark:text-[#C3D7CE] dark:border-[#2D333B] shadow-xs" data-filter="grant">
                         Startup Grants (Founders)
                     </button>
                 </div>
@@ -56,7 +56,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="destinationCardsGrid">
 
             <!-- Card 1: Pakistan -->
-            <div class="dest-dossier-card rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#2A5A4D] transition-all duration-300 flex flex-col justify-between group" data-category="both" onclick="selectDestinationCountry('Pakistan')">
+            <div class="dest-dossier-card rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#1F4D3E] transition-all duration-300 flex flex-col justify-between group" data-category="both" onclick="selectDestinationCountry('Pakistan')">
                 <div class="space-y-4 text-left">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-3">
@@ -68,7 +68,7 @@
                                 <p class="text-xs text-slate-500 dark:text-slate-400">National & Provincial Ecosystem</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300">
+                        <span class="px-2.5 py-1 rounded-full text-[0.8125rem] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300">
                             14+ Curated Portals
                         </span>
                     </div>
@@ -79,24 +79,24 @@
 
                     <!-- Key Programs -->
                     <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-                        <div class="font-bold text-navy-900 dark:text-white text-[11px] uppercase tracking-wider text-slate-400">Premier Programs:</div>
+                        <div class="font-bold text-navy-900 dark:text-white text-[0.8125rem] uppercase tracking-wider text-slate-400">Premier Programs:</div>
                         <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">HEC Indigenous PhD</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">HEC Need-Based</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px]">Ignite Seed Fund</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px]">NIC Incubator</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Honhaar Scholarship</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">HEC Indigenous PhD</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">HEC Need-Based</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[0.8125rem]">Ignite Seed Fund</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[0.8125rem]">NIC Incubator</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Honhaar Scholarship</span>
                         </div>
                     </div>
 
                     <!-- Coverage Metrics -->
                     <div class="grid grid-cols-2 gap-2 pt-3 text-xs">
                         <div class="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B]">
-                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Academic Aid</span>
+                            <span class="text-[0.8125rem] text-slate-500 uppercase font-bold block">Academic Aid</span>
                             <span class="font-bold text-navy-900 dark:text-white">100% Tuition + Stipend</span>
                         </div>
                         <div class="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B]">
-                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Startup Grants</span>
+                            <span class="text-[0.8125rem] text-slate-500 uppercase font-bold block">Startup Grants</span>
                             <span class="font-bold text-emerald-700 dark:text-emerald-400">Up to PKR 5,000,000</span>
                         </div>
                     </div>
@@ -118,7 +118,7 @@
             </div>
 
             <!-- Card 2: United Kingdom -->
-            <div class="dest-dossier-card rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#2A5A4D] transition-all duration-300 flex flex-col justify-between group" data-category="scholarship" onclick="selectDestinationCountry('United Kingdom')">
+            <div class="dest-dossier-card rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#1F4D3E] transition-all duration-300 flex flex-col justify-between group" data-category="scholarship" onclick="selectDestinationCountry('United Kingdom')">
                 <div class="space-y-4 text-left">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-3">
@@ -130,7 +130,7 @@
                                 <p class="text-xs text-slate-500 dark:text-slate-400">British Council & FCDO Fellowships</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-brand-50 text-brand-800 border border-brand-200 dark:bg-brand-950 dark:text-brand-300">
+                        <span class="px-2.5 py-1 rounded-full text-[0.8125rem] font-extrabold bg-brand-50 text-brand-800 border border-brand-200 dark:bg-brand-950 dark:text-brand-300">
                             Fully Funded
                         </span>
                     </div>
@@ -141,24 +141,24 @@
 
                     <!-- Key Programs -->
                     <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-                        <div class="font-bold text-navy-900 dark:text-white text-[11px] uppercase tracking-wider text-slate-400">Premier Programs:</div>
+                        <div class="font-bold text-navy-900 dark:text-white text-[0.8125rem] uppercase tracking-wider text-slate-400">Premier Programs:</div>
                         <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Chevening Scholarships</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Commonwealth Master's</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Rhodes Scholarships (Oxford)</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Gates Cambridge</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">GREAT Scholarships</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Chevening Scholarships</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Commonwealth Master's</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Rhodes Scholarships (Oxford)</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Gates Cambridge</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">GREAT Scholarships</span>
                         </div>
                     </div>
 
                     <!-- Coverage Metrics -->
                     <div class="grid grid-cols-2 gap-2 pt-3 text-xs">
                         <div class="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B]">
-                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Tuition Status</span>
+                            <span class="text-[0.8125rem] text-slate-500 uppercase font-bold block">Tuition Status</span>
                             <span class="font-bold text-navy-900 dark:text-white">100% Full Tuition Waiver</span>
                         </div>
                         <div class="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B]">
-                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Monthly Stipend</span>
+                            <span class="text-[0.8125rem] text-slate-500 uppercase font-bold block">Monthly Stipend</span>
                             <span class="font-bold text-brand-700 dark:text-brand-400">£1,347 - £1,650 / month</span>
                         </div>
                     </div>
@@ -180,60 +180,60 @@
             </div>
 
             <!-- Card 3: United States -->
-            <div class="dest-dossier-card rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#2A5A4D] transition-all duration-300 flex flex-col justify-between group" data-category="both" onclick="selectDestinationCountry('United States')">
+            <div class="dest-dossier-card rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#1F4D3E] transition-all duration-300 flex flex-col justify-between group" data-category="both" onclick="selectDestinationCountry('United States')">
                 <div class="space-y-4 text-left">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-3">
-                            <div class="w-10 h-10 rounded-2xl bg-indigo-700 text-white font-extrabold text-sm flex items-center justify-center shadow-xs">
+                            <div class="w-10 h-10 rounded-2xl bg-[#1F4D3E] text-white font-extrabold text-[0.875rem] flex items-center justify-center shadow-xs">
                                 US
                             </div>
                             <div>
                                 <h3 class="text-lg font-extrabold text-navy-900 dark:text-white leading-tight">United States</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">USEFP & Silicon Valley Accelerators</p>
+                                <p class="text-[0.875rem] text-slate-600 dark:text-slate-300">USEFP &amp; Silicon Valley Accelerators</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200 dark:bg-indigo-950 dark:text-indigo-300">
+                        <span class="px-2.5 py-1 rounded-full text-[0.8125rem] font-extrabold bg-[#F2F7F4] text-[#1F4D3E] border border-[#1F4D3E]/25 dark:bg-emerald-950 dark:text-emerald-300">
                             Global Benchmark
                         </span>
                     </div>
 
-                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p class="text-[0.875rem] text-slate-700 dark:text-slate-300 leading-relaxed">
                         Flagship Fulbright graduate fellowships covering comprehensive master's and PhD tracks, paired with world-class startup accelerators providing non-dilutive and seed funding.
                     </p>
 
                     <!-- Key Programs -->
-                    <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-                        <div class="font-bold text-navy-900 dark:text-white text-[11px] uppercase tracking-wider text-slate-400">Premier Programs:</div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[0.875rem]">
+                        <div class="font-bold text-slate-700 dark:text-white text-[0.8125rem] uppercase tracking-wider">Premier Programs:</div>
                         <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Fulbright Foreign Student</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Hubert Humphrey Fellowship</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px]">Y Combinator (Seed)</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px]">Techstars Global</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Global UGRAD (Semester)</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Fulbright Foreign Student</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Hubert Humphrey Fellowship</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[0.8125rem]">Y Combinator (Seed)</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[0.8125rem]">Techstars Global</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Global UGRAD (Semester)</span>
                         </div>
                     </div>
 
                     <!-- Coverage Metrics -->
-                    <div class="grid grid-cols-2 gap-2 pt-3 text-xs">
+                    <div class="grid grid-cols-2 gap-2 pt-3 text-[0.875rem]">
                         <div class="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B]">
-                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Academic Grant</span>
+                            <span class="text-[0.8125rem] text-slate-600 dark:text-slate-400 uppercase font-bold block">Academic Grant</span>
                             <span class="font-bold text-navy-900 dark:text-white">Full Tuition + Health</span>
                         </div>
                         <div class="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B]">
-                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Living / Seed Capital</span>
-                            <span class="font-bold text-indigo-700 dark:text-indigo-400">$25K - $500K</span>
+                            <span class="text-[0.8125rem] text-slate-600 dark:text-slate-400 uppercase font-bold block">Living / Seed Capital</span>
+                            <span class="font-bold text-[#1F4D3E] dark:text-[#E8DCC4]">$25K - $500K</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="pt-6 mt-4 border-t border-slate-100 dark:border-slate-800">
                     {% if user %}
-                        <a href="/dashboard/student?country=United%20States" class="w-full inline-flex items-center justify-center py-2.5 rounded-full bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs transition">
+                        <a href="/dashboard/student?country=United%20States" class="w-full inline-flex items-center justify-center py-2.5 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] text-white font-bold text-[0.875rem] transition">
                             <span>Search US Opportunities</span>
                             <span class="ml-1.5">&rarr;</span>
                         </a>
                     {% else %}
-                        <a href="/register?country=United%20States" class="w-full inline-flex items-center justify-center py-2.5 rounded-full bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs transition">
+                        <a href="/register?country=United%20States" class="w-full inline-flex items-center justify-center py-2.5 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] text-white font-bold text-[0.875rem] transition">
                             <span>Get Matched in the US</span>
                             <span class="ml-1.5">&rarr;</span>
                         </a>
@@ -242,7 +242,7 @@
             </div>
 
             <!-- Card 4: Germany -->
-            <div class="dest-dossier-card rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#2A5A4D] transition-all duration-300 flex flex-col justify-between group" data-category="scholarship" onclick="selectDestinationCountry('Germany')">
+            <div class="dest-dossier-card rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#1F4D3E] transition-all duration-300 flex flex-col justify-between group" data-category="scholarship" onclick="selectDestinationCountry('Germany')">
                 <div class="space-y-4 text-left">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-3">
@@ -254,7 +254,7 @@
                                 <p class="text-xs text-slate-500 dark:text-slate-400">DAAD & European Research Grants</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950 dark:text-amber-300">
+                        <span class="px-2.5 py-1 rounded-full text-[0.8125rem] font-extrabold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950 dark:text-amber-300">
                             Tuition-Free
                         </span>
                     </div>
@@ -265,24 +265,24 @@
 
                     <!-- Key Programs -->
                     <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-                        <div class="font-bold text-navy-900 dark:text-white text-[11px] uppercase tracking-wider text-slate-400">Premier Programs:</div>
+                        <div class="font-bold text-navy-900 dark:text-white text-[0.8125rem] uppercase tracking-wider text-slate-400">Premier Programs:</div>
                         <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">DAAD Helmut-Schmidt</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">DAAD EPOS (Development)</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Heinrich Böll Fellowship</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Konrad-Adenauer-Stiftung</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Deutschlandstipendium</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">DAAD Helmut-Schmidt</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">DAAD EPOS (Development)</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Heinrich Böll Fellowship</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Konrad-Adenauer-Stiftung</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Deutschlandstipendium</span>
                         </div>
                     </div>
 
                     <!-- Coverage Metrics -->
                     <div class="grid grid-cols-2 gap-2 pt-3 text-xs">
                         <div class="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B]">
-                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Tuition Structure</span>
+                            <span class="text-[0.8125rem] text-slate-500 uppercase font-bold block">Tuition Structure</span>
                             <span class="font-bold text-navy-900 dark:text-white">Zero Public Tuition Fees</span>
                         </div>
                         <div class="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B]">
-                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Living Allowance</span>
+                            <span class="text-[0.8125rem] text-slate-500 uppercase font-bold block">Living Allowance</span>
                             <span class="font-bold text-amber-700 dark:text-amber-400">€934 - €1,200 / month</span>
                         </div>
                     </div>
@@ -304,59 +304,59 @@
             </div>
 
             <!-- Card 5: Australia -->
-            <div class="dest-dossier-card rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#2A5A4D] transition-all duration-300 flex flex-col justify-between group" data-category="scholarship" onclick="selectDestinationCountry('Australia')">
+            <div class="dest-dossier-card rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#1F4D3E] transition-all duration-300 flex flex-col justify-between group" data-category="scholarship" onclick="selectDestinationCountry('Australia')">
                 <div class="space-y-4 text-left">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-3">
-                            <div class="w-10 h-10 rounded-2xl bg-teal-700 text-white font-extrabold text-sm flex items-center justify-center shadow-xs">
+                            <div class="w-10 h-10 rounded-2xl bg-[#8E5624] text-white font-extrabold text-[0.875rem] flex items-center justify-center shadow-xs">
                                 AU
                             </div>
                             <div>
                                 <h3 class="text-lg font-extrabold text-navy-900 dark:text-white leading-tight">Australia</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">DFAT Awards & Research RTP</p>
+                                <p class="text-[0.875rem] text-slate-600 dark:text-slate-300">DFAT Awards &amp; Research RTP</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-teal-50 text-teal-800 border border-teal-200 dark:bg-teal-950 dark:text-teal-300">
+                        <span class="px-2.5 py-1 rounded-full text-[0.8125rem] font-extrabold bg-[#F7EFE8] text-[#8E5624] border border-[#8E5624]/30 dark:bg-[#8E5624]/25 dark:text-[#E8DCC4]">
                             Govt Funded
                         </span>
                     </div>
 
-                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p class="text-[0.875rem] text-slate-700 dark:text-slate-300 leading-relaxed">
                         Australia Awards and Research Training Program (RTP) grants providing full fee coverage, return airfare, and establishment allowances for high-achieving emerging scholars.
                     </p>
 
                     <!-- Key Programs -->
-                    <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-                        <div class="font-bold text-navy-900 dark:text-white text-[11px] uppercase tracking-wider text-slate-400">Premier Programs:</div>
+                    <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[0.875rem]">
+                        <div class="font-bold text-slate-700 dark:text-white text-[0.8125rem] uppercase tracking-wider">Premier Programs:</div>
                         <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Australia Awards</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Research Training (RTP)</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Melbourne Research Schol.</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Sydney International Award</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Australia Awards</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Research Training (RTP)</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Melbourne Research Schol.</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Sydney International Award</span>
                         </div>
                     </div>
 
                     <!-- Coverage Metrics -->
-                    <div class="grid grid-cols-2 gap-2 pt-3 text-xs">
+                    <div class="grid grid-cols-2 gap-2 pt-3 text-[0.875rem]">
                         <div class="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B]">
-                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Tuition Coverage</span>
+                            <span class="text-[0.8125rem] text-slate-600 dark:text-slate-400 uppercase font-bold block">Tuition Coverage</span>
                             <span class="font-bold text-navy-900 dark:text-white">100% Full + Return Airfare</span>
                         </div>
                         <div class="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B]">
-                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Living Allowance</span>
-                            <span class="font-bold text-teal-700 dark:text-teal-400">AUD $35,000 / year</span>
+                            <span class="text-[0.8125rem] text-slate-600 dark:text-slate-400 uppercase font-bold block">Living Allowance</span>
+                            <span class="font-bold text-[#8E5624] dark:text-[#E8DCC4]">AUD $35,000 / year</span>
                         </div>
                     </div>
                 </div>
 
                 <div class="pt-6 mt-4 border-t border-slate-100 dark:border-slate-800">
                     {% if user %}
-                        <a href="/dashboard/student?country=Australia" class="w-full inline-flex items-center justify-center py-2.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs transition">
+                        <a href="/dashboard/student?country=Australia" class="w-full inline-flex items-center justify-center py-2.5 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] text-white font-bold text-[0.875rem] transition">
                             <span>Search Australia Opportunities</span>
                             <span class="ml-1.5">&rarr;</span>
                         </a>
                     {% else %}
-                        <a href="/register?country=Australia" class="w-full inline-flex items-center justify-center py-2.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs transition">
+                        <a href="/register?country=Australia" class="w-full inline-flex items-center justify-center py-2.5 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] text-white font-bold text-[0.875rem] transition">
                             <span>Get Matched in Australia</span>
                             <span class="ml-1.5">&rarr;</span>
                         </a>
@@ -365,7 +365,7 @@
             </div>
 
             <!-- Card 6: Global & Multilateral Programs -->
-            <div class="dest-dossier-card rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#2A5A4D] transition-all duration-300 flex flex-col justify-between group" data-category="both" onclick="selectDestinationCountry('Global')">
+            <div class="dest-dossier-card rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-[#1F4D3E] transition-all duration-300 flex flex-col justify-between group" data-category="both" onclick="selectDestinationCountry('Global')">
                 <div class="space-y-4 text-left">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center space-x-3">
@@ -377,7 +377,7 @@
                                 <p class="text-xs text-slate-500 dark:text-slate-400">Erasmus Mundus, IsDB & World Bank</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-brand-50 text-brand-800 border border-brand-200 dark:bg-brand-950 dark:text-brand-300">
+                        <span class="px-2.5 py-1 rounded-full text-[0.8125rem] font-extrabold bg-brand-50 text-brand-800 border border-brand-200 dark:bg-brand-950 dark:text-brand-300">
                             Worldwide Mobility
                         </span>
                     </div>
@@ -388,24 +388,24 @@
 
                     <!-- Key Programs -->
                     <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-                        <div class="font-bold text-navy-900 dark:text-white text-[11px] uppercase tracking-wider text-slate-400">Premier Programs:</div>
+                        <div class="font-bold text-navy-900 dark:text-white text-[0.8125rem] uppercase tracking-wider text-slate-400">Premier Programs:</div>
                         <div class="flex flex-wrap gap-1.5">
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Erasmus Mundus (EMJMD)</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Islamic Dev Bank (IsDB)</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">World Bank Graduate</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px]">MIT Solve Innovation</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">Aga Khan International</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Erasmus Mundus (EMJMD)</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Islamic Dev Bank (IsDB)</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">World Bank Graduate</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[0.8125rem]">MIT Solve Innovation</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.8125rem]">Aga Khan International</span>
                         </div>
                     </div>
 
                     <!-- Coverage Metrics -->
                     <div class="grid grid-cols-2 gap-2 pt-3 text-xs">
                         <div class="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B]">
-                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Mobility Plan</span>
+                            <span class="text-[0.8125rem] text-slate-500 uppercase font-bold block">Mobility Plan</span>
                             <span class="font-bold text-navy-900 dark:text-white">2 - 3 Global Countries</span>
                         </div>
                         <div class="p-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B]">
-                            <span class="text-[10px] text-slate-500 uppercase font-bold block">Full Scholarship</span>
+                            <span class="text-[0.8125rem] text-slate-500 uppercase font-bold block">Full Scholarship</span>
                             <span class="font-bold text-brand-700 dark:text-brand-400">Tuition + €1,400 / mo</span>
                         </div>
                     </div>
@@ -433,7 +433,7 @@
     <section class="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 pt-8">
         <div class="rounded-3xl bg-[#FFFFFF] dark:bg-[#181B1F] border border-[#E2E8F0]/40 dark:border-[#2D333B] p-8 sm:p-10 shadow-sm text-left">
             <div class="max-w-2xl mb-8">
-                <span class="text-xs font-bold uppercase tracking-wider text-[#2A5A4D] dark:text-[#F4E0C8]">Institutional Governance</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#1F4D3E] dark:text-[#E8DCC4]">Institutional Governance</span>
                 <h2 class="text-2xl font-extrabold text-[#181B1F] dark:text-[#F2F6F4] mt-1">Verified Government Portals & Directory</h2>
                 <p class="text-xs sm:text-sm text-[#4A5D54] dark:text-[#C3D7CE] mt-1.5">
                     GrantFinder AI continuously syncs with these official statutory bodies and verified international commissions.
@@ -444,73 +444,73 @@
                 <div class="card-prominent p-4 rounded-2xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B] space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span class="font-extrabold text-[#181B1F] dark:text-white text-xs">HEC Pakistan</span>
-                        <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
+                        <span class="text-[0.8125rem] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
                     </div>
-                    <p class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4]">Higher Education Commission National Scholarship Gateway</p>
-                    <a href="https://hec.gov.pk" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#2A5A4D] dark:text-[#F4E0C8] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
+                    <p class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4]">Higher Education Commission National Scholarship Gateway</p>
+                    <a href="https://hec.gov.pk" target="_blank" rel="noopener noreferrer" class="text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
                 </div>
 
                 <div class="card-prominent p-4 rounded-2xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B] space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span class="font-extrabold text-[#181B1F] dark:text-white text-xs">USEFP Pakistan</span>
-                        <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
+                        <span class="text-[0.8125rem] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
                     </div>
-                    <p class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4]">United States-Pakistan Educational Foundation (Fulbright)</p>
-                    <a href="https://usefp.org" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#2A5A4D] dark:text-[#F4E0C8] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
+                    <p class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4]">United States-Pakistan Educational Foundation (Fulbright)</p>
+                    <a href="https://usefp.org" target="_blank" rel="noopener noreferrer" class="text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
                 </div>
 
                 <div class="card-prominent p-4 rounded-2xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B] space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span class="font-extrabold text-[#181B1F] dark:text-white text-xs">DAAD Germany</span>
-                        <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
+                        <span class="text-[0.8125rem] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
                     </div>
-                    <p class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4]">German Academic Exchange Service Scholarship Database</p>
-                    <a href="https://www.daad.de" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#2A5A4D] dark:text-[#F4E0C8] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
+                    <p class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4]">German Academic Exchange Service Scholarship Database</p>
+                    <a href="https://www.daad.de" target="_blank" rel="noopener noreferrer" class="text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
                 </div>
 
                 <div class="card-prominent p-4 rounded-2xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B] space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span class="font-extrabold text-[#181B1F] dark:text-white text-xs">British Council UK</span>
-                        <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
+                        <span class="text-[0.8125rem] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
                     </div>
-                    <p class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4]">Study UK & Chevening Secretariat Fellowships Portal</p>
-                    <a href="https://www.chevening.org" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#2A5A4D] dark:text-[#F4E0C8] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
+                    <p class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4]">Study UK & Chevening Secretariat Fellowships Portal</p>
+                    <a href="https://www.chevening.org" target="_blank" rel="noopener noreferrer" class="text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
                 </div>
 
                 <div class="card-prominent p-4 rounded-2xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B] space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span class="font-extrabold text-[#181B1F] dark:text-white text-xs">Ignite Fund</span>
-                        <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
+                        <span class="text-[0.8125rem] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
                     </div>
-                    <p class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4]">Ministry of IT & Telecom National Technology Seed Grants</p>
-                    <a href="https://ignite.org.pk" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#2A5A4D] dark:text-[#F4E0C8] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
+                    <p class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4]">Ministry of IT & Telecom National Technology Seed Grants</p>
+                    <a href="https://ignite.org.pk" target="_blank" rel="noopener noreferrer" class="text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
                 </div>
 
                 <div class="card-prominent p-4 rounded-2xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B] space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span class="font-extrabold text-[#181B1F] dark:text-white text-xs">NIC Pakistan</span>
-                        <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
+                        <span class="text-[0.8125rem] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
                     </div>
-                    <p class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4]">National Incubation Centers Network (Islamabad, Lahore, Karachi)</p>
-                    <a href="https://nicpakistan.pk" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#2A5A4D] dark:text-[#F4E0C8] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
+                    <p class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4]">National Incubation Centers Network (Islamabad, Lahore, Karachi)</p>
+                    <a href="https://nicpakistan.pk" target="_blank" rel="noopener noreferrer" class="text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
                 </div>
 
                 <div class="card-prominent p-4 rounded-2xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B] space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span class="font-extrabold text-[#181B1F] dark:text-white text-xs">Karandaaz Pakistan</span>
-                        <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
+                        <span class="text-[0.8125rem] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
                     </div>
-                    <p class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4]">Innovation Grants & Financial Inclusion Challenges</p>
-                    <a href="https://karandaaz.com.pk" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#2A5A4D] dark:text-[#F4E0C8] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
+                    <p class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4]">Innovation Grants & Financial Inclusion Challenges</p>
+                    <a href="https://karandaaz.com.pk" target="_blank" rel="noopener noreferrer" class="text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
                 </div>
 
                 <div class="card-prominent p-4 rounded-2xl bg-[#F8F9FA] dark:bg-[#111315] border border-[#E2E8F0]/30 dark:border-[#2D333B] space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span class="font-extrabold text-[#181B1F] dark:text-white text-xs">Australia Awards</span>
-                        <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
+                        <span class="text-[0.8125rem] font-bold px-2 py-0.5 rounded-full bg-[#E1EBE6] text-[#181B1F] dark:bg-[#1C3B32] dark:text-[#C3D7CE]">Verified</span>
                     </div>
-                    <p class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4]">DFAT Department of Foreign Affairs and Trade Awards</p>
-                    <a href="https://australiaawards.gov.au" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#2A5A4D] dark:text-[#F4E0C8] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
+                    <p class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4]">DFAT Department of Foreign Affairs and Trade Awards</p>
+                    <a href="https://australiaawards.gov.au" target="_blank" rel="noopener noreferrer" class="text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:underline inline-block pt-1">Visit Portal &rarr;</a>
                 </div>
             </div>
         </div>
@@ -520,19 +520,19 @@
     <section class="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div class="rounded-3xl bg-gradient-to-r from-[#111315] via-[#181B1F] to-[#2D333B] text-[#FFFFFF] p-8 sm:p-12 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 text-left border border-[#2D333B] dark-panel">
             <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#F4E0C8] bg-[#2D333B] px-3.5 py-1 rounded-full border border-[#2D333B]">Calibrate Your Search</span>
+                <span class="text-[0.8125rem] font-extrabold uppercase tracking-wider text-[#E8DCC4] bg-[#2D333B] px-3.5 py-1 rounded-full border border-[#2D333B]">Calibrate Your Search</span>
                 <h3 class="text-2xl sm:text-3xl font-extrabold mt-3 text-white text-[#FFFFFF]" style="color: #FFFFFF !important;">Target Your Preferred Study or Venture Country.</h3>
                 <p class="text-xs sm:text-sm text-[#C3D7CE] mt-1.5 max-w-xl leading-relaxed">
                     Set up your applicant profile in under 2 minutes. Our AI matching model correlates your background with current open cohorts across all 6 destinations.
                 </p>
             </div>
             {% if user %}
-                <a href="/dashboard/{{ user.role }}" class="inline-flex items-center space-x-2 px-6 py-3.5 rounded-full bg-[#FFFFFF] text-[#181B1F] hover:bg-[#F4E0C8] font-bold text-sm shadow-md transition shrink-0 border border-[#E2E8F0] group">
+                <a href="/dashboard/{{ user.role }}" class="inline-flex items-center space-x-2 px-6 py-3.5 rounded-full bg-[#FFFFFF] text-[#181B1F] hover:bg-[#E8DCC4] font-bold text-sm shadow-md transition shrink-0 border border-[#E2E8F0] group">
                     <span>Open Your Dashboard</span>
                     <svg class="w-4 h-4 text-[#181B1F] group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </a>
             {% else %}
-                <a href="/register" class="inline-flex items-center space-x-2 px-6 py-3.5 rounded-full bg-[#FFFFFF] text-[#181B1F] hover:bg-[#F4E0C8] font-bold text-sm shadow-md transition shrink-0 border border-[#E2E8F0] group">
+                <a href="/register" class="inline-flex items-center space-x-2 px-6 py-3.5 rounded-full bg-[#FFFFFF] text-[#181B1F] hover:bg-[#E8DCC4] font-bold text-sm shadow-md transition shrink-0 border border-[#E2E8F0] group">
                     <span>Select Your Track & Register</span>
                     <svg class="w-4 h-4 text-[#181B1F] group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </a>

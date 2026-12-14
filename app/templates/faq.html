@@ -8,18 +8,18 @@
     <!-- Breadcrumb & Header -->
     <div class="space-y-4 text-left">
         <nav class="flex items-center space-x-2 text-xs font-semibold text-[#6B7C72] dark:text-[#95AFA4]">
-            <a href="{{ '/app' if (user and user.email_verified) else '/' }}" class="hover:text-[#2A5A4D] dark:hover:text-[#F4E0C8] transition">Home</a>
+            <a href="{{ '/app' if (user and user.email_verified) else '/' }}" class="hover:text-[#1F4D3E] dark:hover:text-[#E8DCC4] transition">Home</a>
             <span>/</span>
-            <span class="text-[#2A5A4D] dark:text-[#F4E0C8]">FAQ</span>
+            <span class="text-[#1F4D3E] dark:text-[#E8DCC4]">FAQ</span>
         </nav>
 
         <div class="space-y-3 pb-6 border-b border-[#E2E8F0]/30 dark:border-[#2D333B]">
             <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full text-xs font-bold bg-[#E1EBE6] dark:bg-[#1C3B32] text-[#181B1F] dark:text-[#C3D7CE] border border-[#C3D7CE] dark:border-[#2D333B]">
-                <span class="w-2 h-2 rounded-full bg-[#2A5A4D] dark:bg-[#F4E0C8]"></span>
+                <span class="w-2 h-2 rounded-full bg-[#1F4D3E] dark:bg-[#E8DCC4]"></span>
                 <span>Platform Knowledge Base</span>
             </div>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#181B1F] dark:text-[#F2F6F4] tracking-tight leading-tight">
-                Frequently Asked <span class="font-serif italic font-normal text-[#2A5A4D] dark:text-[#F4E0C8]">Questions</span>.
+            <h1 class="font-['Lexend'] text-[1.875rem] sm:text-[2.25rem] lg:text-[2.5rem] font-extrabold text-[#181B1F] dark:text-[#F2F6F4] tracking-tight leading-tight">
+                Frequently Asked <span class="font-serif italic font-normal text-[#1F4D3E] dark:text-[#E8DCC4]">Questions</span>.
             </h1>
             <p class="text-sm sm:text-base text-[#4A5D54] dark:text-[#C3D7CE] leading-relaxed max-w-3xl">
                 Explore comprehensive answers to common questions about our hybrid search pipeline, Gemini semantic scoring, application drafting assistants, and account security.
@@ -29,17 +29,17 @@
 
     <!-- Quick Category Jump Pills -->
     <div class="flex flex-wrap gap-2 text-xs font-bold text-left">
-        <a href="#cat-general" class="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#F4E0C8]/40 text-[#181B1F] dark:text-[#C3D7CE] border border-[#E2E8F0]/40 dark:border-[#2D333B] transition">General & Architecture</a>
-        <a href="#cat-students" class="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#F4E0C8]/40 text-[#181B1F] dark:text-[#C3D7CE] border border-[#E2E8F0]/40 dark:border-[#2D333B] transition">Student Scholarships</a>
-        <a href="#cat-founders" class="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#F4E0C8]/40 text-[#181B1F] dark:text-[#C3D7CE] border border-[#E2E8F0]/40 dark:border-[#2D333B] transition">Startup & Founder Grants</a>
-        <a href="#cat-security" class="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#F4E0C8]/40 text-[#181B1F] dark:text-[#C3D7CE] border border-[#E2E8F0]/40 dark:border-[#2D333B] transition">Security & Email OTP</a>
-        <a href="#cat-pricing" class="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#F4E0C8]/40 text-[#181B1F] dark:text-[#C3D7CE] border border-[#E2E8F0]/40 dark:border-[#2D333B] transition">Plans & Pricing</a>
+        <a href="#cat-general" class="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#E8DCC4]/40 text-[#181B1F] dark:text-[#C3D7CE] border border-[#E2E8F0]/40 dark:border-[#2D333B] transition">General & Architecture</a>
+        <a href="#cat-students" class="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#E8DCC4]/40 text-[#181B1F] dark:text-[#C3D7CE] border border-[#E2E8F0]/40 dark:border-[#2D333B] transition">Student Scholarships</a>
+        <a href="#cat-founders" class="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#E8DCC4]/40 text-[#181B1F] dark:text-[#C3D7CE] border border-[#E2E8F0]/40 dark:border-[#2D333B] transition">Startup & Founder Grants</a>
+        <a href="#cat-security" class="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#E8DCC4]/40 text-[#181B1F] dark:text-[#C3D7CE] border border-[#E2E8F0]/40 dark:border-[#2D333B] transition">Security & Email OTP</a>
+        <a href="#cat-pricing" class="px-3.5 py-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#181B1F] hover:bg-[#E8DCC4]/40 text-[#181B1F] dark:text-[#C3D7CE] border border-[#E2E8F0]/40 dark:border-[#2D333B] transition">Plans & Pricing</a>
     </div>
 
     <!-- 1. General & Architecture -->
     <div id="cat-general" class="space-y-4 text-left">
         <div class="flex items-center space-x-2 border-b border-[#E2E8F0]/30 dark:border-[#2D333B] pb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#2A5A4D] dark:text-[#F4E0C8]">Category 01</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1F4D3E] dark:text-[#E8DCC4]">Category 01</span>
             <span class="text-xs text-[#E2E8F0] dark:text-[#2D333B]">&bull;</span>
             <h2 class="text-lg font-bold text-[#181B1F] dark:text-[#FFFFFF]">General & Search Architecture</h2>
         </div>
@@ -70,7 +70,7 @@
     <!-- 2. Student Scholarships -->
     <div id="cat-students" class="space-y-4 text-left">
         <div class="flex items-center space-x-2 border-b border-[#E2E8F0]/30 dark:border-[#2D333B] pb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#2A5A4D] dark:text-[#F4E0C8]">Category 02</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1F4D3E] dark:text-[#E8DCC4]">Category 02</span>
             <span class="text-xs text-[#E2E8F0] dark:text-[#2D333B]">&bull;</span>
             <h2 class="text-lg font-bold text-[#181B1F] dark:text-[#FFFFFF]">Student Scholarships</h2>
         </div>
@@ -101,7 +101,7 @@
     <!-- 3. Founder Grants -->
     <div id="cat-founders" class="space-y-4 text-left">
         <div class="flex items-center space-x-2 border-b border-[#E2E8F0]/30 dark:border-[#2D333B] pb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#2A5A4D] dark:text-[#F4E0C8]">Category 03</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1F4D3E] dark:text-[#E8DCC4]">Category 03</span>
             <span class="text-xs text-[#E2E8F0] dark:text-[#2D333B]">&bull;</span>
             <h2 class="text-lg font-bold text-[#181B1F] dark:text-[#FFFFFF]">Startup & Founder Grants</h2>
         </div>
@@ -132,7 +132,7 @@
     <!-- 4. Security & Email OTP -->
     <div id="cat-security" class="space-y-4 text-left">
         <div class="flex items-center space-x-2 border-b border-[#E2E8F0]/30 dark:border-[#2D333B] pb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#2A5A4D] dark:text-[#F4E0C8]">Category 04</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1F4D3E] dark:text-[#E8DCC4]">Category 04</span>
             <span class="text-xs text-[#E2E8F0] dark:text-[#2D333B]">&bull;</span>
             <h2 class="text-lg font-bold text-[#181B1F] dark:text-[#FFFFFF]">Account Security & Verification</h2>
         </div>
@@ -173,7 +173,7 @@
     <!-- 5. Plans & Pricing -->
     <div id="cat-pricing" class="space-y-4 text-left">
         <div class="flex items-center space-x-2 border-b border-[#E2E8F0]/30 dark:border-[#2D333B] pb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#2A5A4D] dark:text-[#F4E0C8]">Category 05</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#1F4D3E] dark:text-[#E8DCC4]">Category 05</span>
             <span class="text-xs text-[#E2E8F0] dark:text-[#2D333B]">&bull;</span>
             <h2 class="text-lg font-bold text-[#181B1F] dark:text-[#FFFFFF]">Plans & Demonstration Freemium Tier</h2>
         </div>
@@ -208,7 +208,7 @@
             Our conversational AI Assistant can evaluate your specific degree, grades, or startup venture and provide customized recommendations.
         </p>
         <div class="pt-2">
-            <a href="/ai-assistant" class="inline-flex px-6 py-3 rounded-full bg-[#181B1F] hover:bg-[#2A5A4D] text-[#FFFFFF] font-bold text-xs transition shadow-sm border border-[#2D333B]">
+            <a href="/ai-assistant" class="inline-flex px-6 py-3 rounded-full bg-[#181B1F] hover:bg-[#1F4D3E] text-[#FFFFFF] font-bold text-xs transition shadow-sm border border-[#2D333B]">
                 Chat with AI Assistant &rarr;
             </a>
         </div>

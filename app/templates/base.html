@@ -204,7 +204,7 @@
             }
         };
     </script>
-    <link rel="stylesheet" href="/static/css/custom.css?v=20261214_v40">
+    <link rel="stylesheet" href="/static/css/custom.css?v=20261214_v42">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Lexend:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="/static/img/favicon.png">
@@ -291,49 +291,49 @@
                 <!-- Right Nav Links -->
                 <div id="navRightControls" class="flex items-center space-x-1.5 sm:space-x-2.5 shrink-0">
                     {% if is_landing_page and verified_session %}
-                        <a href="/app" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-[0.875rem] font-bold bg-[#1F4D3E] text-white hover:bg-[#16392E] dark:bg-[#1F4D3E] dark:hover:bg-[#2A5A4D] shadow-sm transition shrink-0 whitespace-nowrap min-h-[2.75rem]">
+                        <a href="/app" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-[0.875rem] font-bold bg-[#1F4D3E] text-white hover:bg-[#16392E] dark:bg-[#1F4D3E] dark:hover:bg-[#16392E] shadow-sm transition shrink-0 whitespace-nowrap min-h-[2.75rem]">
                             <span>Go to dashboard</span>
                             <svg class="w-4 h-4 ml-2 text-[#E8DCC4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
                     {% elif user and not is_landing_page %}
                         <!-- Role Navigation -->
                         {% if user.role == 'student' %}
-                            <a href="/dashboard/student" class="text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-3.5 py-1.5 rounded-full border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100 transition shadow-xs hidden sm:inline-flex items-center space-x-1 whitespace-nowrap">
+                            <a href="/dashboard/student" class="text-[0.875rem] font-bold text-[#1F4D3E] dark:text-[#10B981] bg-[#F2F7F4] dark:bg-emerald-950/60 px-4 py-2 min-h-[2.75rem] rounded-full border border-[#1F4D3E]/25 dark:border-emerald-800/60 hover:bg-[#E1EFEA] transition shadow-xs hidden sm:inline-flex items-center space-x-1 whitespace-nowrap">
                                 <span>Scholarships Portal</span>
-                                <span class="text-emerald-500">&rarr;</span>
+                                <span class="text-[#1F4D3E] dark:text-emerald-400">&rarr;</span>
                             </a>
                         {% elif user.role == 'founder' %}
-                            <a href="/dashboard/founder" class="text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60 px-3.5 py-1.5 rounded-full border border-teal-200 dark:border-teal-800/60 hover:bg-teal-100 transition shadow-xs hidden sm:inline-flex items-center space-x-1 whitespace-nowrap">
+                            <a href="/dashboard/founder" class="text-[0.875rem] font-bold text-[#8E5624] dark:text-[#E8DCC4] bg-[#F7EFE8] dark:bg-[#8E5624]/25 px-4 py-2 min-h-[2.75rem] rounded-full border border-[#8E5624]/30 dark:border-[#E8DCC4]/35 hover:bg-[#E8D4C0]/60 transition shadow-xs hidden sm:inline-flex items-center space-x-1 whitespace-nowrap">
                                 <span>Startup Grants Portal</span>
-                                <span class="text-teal-500">&rarr;</span>
+                                <span class="text-[#8E5624] dark:text-[#E8DCC4]">&rarr;</span>
                             </a>
                         {% elif user.role == 'admin' %}
-                            <a href="/admin" class="text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-3.5 py-1.5 rounded-full border border-amber-200 dark:border-amber-800/60 hover:bg-amber-100 transition shadow-xs hidden sm:inline-flex items-center space-x-1 whitespace-nowrap">
+                            <a href="/admin" class="text-[0.875rem] font-bold text-[#8E5624] dark:text-[#E8DCC4] bg-[#FAF6EE] dark:bg-[#8E5624]/25 px-4 py-2 min-h-[2.75rem] rounded-full border border-[#8E5624]/30 dark:border-[#E8DCC4]/35 hover:bg-[#F4ECD8] transition shadow-xs hidden sm:inline-flex items-center space-x-1 whitespace-nowrap">
                                 <span>Governance Console</span>
-                                <span class="text-amber-500">&rarr;</span>
+                                <span class="text-[#8E5624] dark:text-[#E8DCC4]">&rarr;</span>
                             </a>
                         {% endif %}
 
                         <!-- Plan Badge -->
                         {% if user.plan == 'premium' %}
-                            <span class="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 shadow-xs shrink-0 whitespace-nowrap">
+                            <span class="hidden md:inline-flex items-center px-3.5 py-2 min-h-[2.75rem] rounded-full text-[0.8125rem] font-bold bg-[#F2F7F4] text-[#1F4D3E] dark:bg-emerald-950 dark:text-emerald-300 border border-[#1F4D3E]/25 dark:border-emerald-700 shadow-xs shrink-0 whitespace-nowrap">
                                 Premium Tier
                             </span>
                         {% else %}
-                            <button onclick="openUpgradeModal()" class="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-300 dark:border-amber-700 hover:bg-amber-100 transition shadow-xs shrink-0 whitespace-nowrap">
-                                Free Plan · <span class="underline ml-1">Upgrade ($9)</span>
+                            <button onclick="openUpgradeModal()" class="hidden md:inline-flex items-center px-3.5 py-2 min-h-[2.75rem] rounded-full text-[0.8125rem] font-bold bg-[#FAF6EE] text-[#8E5624] dark:bg-amber-950/50 dark:text-[#E8DCC4] border border-[#8E5624]/30 dark:border-[#E8DCC4]/40 hover:bg-[#F4ECD8] transition shadow-xs shrink-0 whitespace-nowrap">
+                                Free Plan &middot; <span class="underline ml-1">Upgrade ($9)</span>
                             </button>
                         {% endif %}
 
                         <!-- Notifications Dropdown Button -->
                         <div class="relative" id="notifDropdownContainer">
-                            <button onclick="toggleNotifDropdown()" class="relative p-2 sm:p-2.5 rounded-full text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#181B1F] transition border border-transparent hover:border-slate-200 dark:hover:border-[#2D333B] shrink-0 min-h-[38px] min-w-[38px] sm:min-h-[44px] sm:min-w-[44px] flex items-center justify-center" aria-label="View notifications">
+                            <button onclick="toggleNotifDropdown()" class="relative p-2.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-[#181B1F] transition border border-transparent hover:border-slate-200 dark:hover:border-[#2D333B] shrink-0 min-h-[2.75rem] min-w-[2.75rem] flex items-center justify-center" aria-label="View notifications">
                                 <span class="sr-only">View notifications</span>
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                                 </svg>
                                 {% if notifications and notifications|length > 0 %}
-                                    <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-600 ring-2 ring-white dark:ring-[#181B1F]"></span>
+                                    <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#1F4D3E] dark:bg-[#10B981] ring-2 ring-white dark:ring-[#181B1F]"></span>
                                 {% endif %}
                             </button>
 
@@ -341,29 +341,29 @@
                             <div id="notifDropdown" class="hidden fixed inset-0 z-50 flex flex-col bg-white dark:bg-[#181B1F] p-5 sm:p-4 sm:rounded-3xl sm:border sm:border-slate-200 sm:dark:border-[#2D333B] sm:shadow-2xl sm:absolute sm:inset-auto sm:right-0 sm:mt-2 sm:w-96 sm:max-h-[32rem]">
                                 <div class="flex items-center justify-between pb-3.5 mb-3 border-b border-slate-100 dark:border-[#2D333B] shrink-0">
                                     <div class="flex items-center space-x-2.5">
-                                        <div class="w-8 h-8 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                        <div class="w-9 h-9 rounded-full bg-[#F2F7F4] dark:bg-emerald-950/60 text-[#1F4D3E] dark:text-emerald-400 flex items-center justify-center shrink-0">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
                                         </div>
                                         <div>
-                                            <span class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Notifications</span>
-                                            <p class="text-[11px] text-slate-400">In-App & Multi-Channel Alerts</p>
+                                            <span class="text-[0.875rem] font-bold uppercase tracking-wider text-slate-900 dark:text-white">Notifications</span>
+                                            <p class="text-[0.8125rem] text-slate-600 dark:text-slate-300">In-App &amp; Multi-Channel Alerts</p>
                                         </div>
                                     </div>
                                     <div class="flex items-center space-x-2">
-                                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-[#22272E] text-slate-600 dark:text-slate-300">{{ notifications|length if notifications else 0 }} Alerts</span>
+                                        <span class="text-[0.8125rem] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-[#22272E] text-slate-700 dark:text-slate-200">{{ notifications|length if notifications else 0 }} Alerts</span>
                                         <!-- Close Button for Mobile Full-Screen Sheet -->
-                                        <button type="button" onclick="toggleNotifDropdown()" class="sm:hidden p-2 rounded-full text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#22272E] transition min-h-[40px] min-w-[40px] flex items-center justify-center" aria-label="Close notifications">
+                                        <button type="button" onclick="toggleNotifDropdown()" class="sm:hidden p-2 rounded-full text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#22272E] transition min-h-[2.75rem] min-w-[2.75rem] flex items-center justify-center" aria-label="Close notifications">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                         </button>
                                     </div>
                                 </div>
-                                <div class="flex-1 sm:max-h-72 overflow-y-auto space-y-2 text-xs text-slate-700 dark:text-slate-200 pr-1">
+                                <div class="flex-1 sm:max-h-72 overflow-y-auto space-y-2 text-[0.875rem] text-slate-700 dark:text-slate-200 pr-1">
                                     {% if notifications and notifications|length > 0 %}
                                         {% for n in notifications[:5] %}
                                             <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#22272E] border border-slate-200/80 dark:border-[#2D333B]">
-                                                <p class="font-bold text-slate-900 dark:text-white text-xs">{{ n.title }}</p>
-                                                <p class="text-slate-600 dark:text-slate-300 mt-1 text-xs leading-relaxed">{{ n.message }}</p>
-                                                <p class="text-[10px] text-slate-400 mt-2 font-mono">{{ n.sent_date[:10] }} · Channel: {{ n.channel }}</p>
+                                                <p class="font-bold text-slate-900 dark:text-white text-[0.875rem]">{{ n.title }}</p>
+                                                <p class="text-slate-700 dark:text-slate-300 mt-1 text-[0.875rem] leading-relaxed">{{ n.message }}</p>
+                                                <p class="text-[0.8125rem] text-slate-600 dark:text-slate-400 mt-2 font-mono">{{ n.sent_date[:10] }} &middot; Channel: {{ n.channel }}</p>
                                             </div>
                                         {% endfor %}
                                     {% else %}
@@ -385,18 +385,18 @@
                                         {{ user.name[:2]|upper }}
                                     </div>
                                 </div>
-                                <span class="hidden sm:inline-block text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 whitespace-nowrap truncate max-w-[120px]">{{ user.name }}</span>
+                                <span class="hidden sm:inline-block text-[0.875rem] font-bold text-slate-900 dark:text-white group-hover:text-[#1F4D3E] dark:group-hover:text-[#E8DCC4] whitespace-nowrap truncate max-w-[120px]">{{ user.name }}</span>
                             </a>
-                            <a href="/profile" class="hidden lg:inline-block px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap">
+                            <a href="/profile" class="hidden lg:inline-flex items-center px-3.5 py-2 min-h-[2.75rem] rounded-full text-[0.875rem] font-semibold text-slate-700 dark:text-slate-200 hover:text-[#1F4D3E] dark:hover:text-[#E8DCC4] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap">
                                 Profile
                             </a>
-                            <button onclick="handleLogout()" class="hidden md:inline-flex px-3 py-1.5 rounded-full text-xs font-bold text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition shrink-0 whitespace-nowrap">
+                            <button onclick="handleLogout()" class="hidden md:inline-flex items-center px-3.5 py-2 min-h-[2.75rem] rounded-full text-[0.875rem] font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition shrink-0 whitespace-nowrap">
                                 Log out
                             </button>
                         </div>
                     {% else %}
                         <a href="/login" class="hidden sm:inline-flex items-center text-[0.875rem] font-bold text-slate-800 dark:text-slate-100 hover:text-[#1F4D3E] dark:hover:text-[#E8DCC4] transition px-4 py-2 rounded-full hover:bg-slate-100 dark:hover:bg-[#181B1F] shrink-0 whitespace-nowrap min-h-[2.75rem]">Log in</a>
-                        <a href="/register" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-[0.875rem] font-bold bg-[#1F4D3E] text-white hover:bg-[#16392E] dark:bg-[#1F4D3E] dark:hover:bg-[#2A5A4D] shadow-sm transition shrink-0 whitespace-nowrap min-h-[2.75rem]">
+                        <a href="/register" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-[0.875rem] font-bold bg-[#1F4D3E] text-white hover:bg-[#16392E] dark:bg-[#1F4D3E] dark:hover:bg-[#16392E] shadow-sm transition shrink-0 whitespace-nowrap min-h-[2.75rem]">
                             <span>Create free account</span>
                             <svg class="w-4 h-4 ml-1.5 text-[#E8DCC4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
@@ -467,49 +467,49 @@
                             </div>
                             <div>
                                 <p class="text-xs font-bold text-slate-900 dark:text-white leading-tight">{{ user.name }}</p>
-                                <p class="text-[10px] text-slate-500 capitalize">{{ user.role }} · {{ user.plan }} plan</p>
+                                <p class="text-[0.8125rem] text-slate-600 dark:text-slate-300 capitalize">{{ user.role }} &middot; {{ user.plan }} plan</p>
                             </div>
                         </a>
                         {% if user.plan == 'premium' %}
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
+                            <span class="px-3 py-1 rounded-full text-[0.8125rem] font-bold bg-[#F2F7F4] text-[#1F4D3E] dark:bg-emerald-950 dark:text-emerald-300 border border-[#1F4D3E]/25">
                                 Premium
                             </span>
                         {% else %}
-                            <button onclick="openUpgradeModal()" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[10px] hover:bg-amber-200 transition">
+                            <button onclick="openUpgradeModal()" class="px-3.5 py-2 min-h-[2.75rem] rounded-full bg-[#FAF6EE] text-[#8E5624] border border-[#8E5624]/30 font-bold text-[0.8125rem] hover:bg-[#F4ECD8] transition">
                                 Upgrade ($9)
                             </button>
                         {% endif %}
                     </div>
 
                     {% if user.role == 'student' %}
-                        <a href="/dashboard/student" class="inline-flex items-center justify-center space-x-1.5 text-center py-2.5 rounded-full bg-emerald-50 text-emerald-800 font-bold text-xs border border-emerald-200">
+                        <a href="/dashboard/student" class="inline-flex items-center justify-center space-x-1.5 text-center py-2.5 min-h-[2.75rem] rounded-full bg-[#F2F7F4] text-[#1F4D3E] dark:bg-emerald-950/60 dark:text-emerald-300 font-bold text-[0.875rem] border border-[#1F4D3E]/25">
                             <span>Open Scholarships Console</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
                     {% elif user.role == 'founder' %}
-                        <a href="/dashboard/founder" class="inline-flex items-center justify-center space-x-1.5 text-center py-2.5 rounded-full bg-teal-50 text-teal-800 font-bold text-xs border border-teal-300">
+                        <a href="/dashboard/founder" class="inline-flex items-center justify-center space-x-1.5 text-center py-2.5 min-h-[2.75rem] rounded-full bg-[#F7EFE8] text-[#8E5624] dark:bg-[#8E5624]/25 dark:text-[#E8DCC4] font-bold text-[0.875rem] border border-[#8E5624]/30">
                             <span>Open Startup Grants Console</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
                     {% elif user.role == 'admin' %}
-                        <a href="/admin" class="inline-flex items-center justify-center space-x-1.5 text-center py-2.5 rounded-full bg-amber-50 text-amber-900 font-bold text-xs border border-amber-300">
+                        <a href="/admin" class="inline-flex items-center justify-center space-x-1.5 text-center py-2.5 min-h-[2.75rem] rounded-full bg-[#FAF6EE] text-[#8E5624] dark:bg-[#8E5624]/25 dark:text-[#E8DCC4] font-bold text-[0.875rem] border border-[#8E5624]/30">
                             <span>Open Governance Console</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
                     {% endif %}
 
                     {% if user.plan != 'premium' %}
-                        <button onclick="openUpgradeModal()" class="w-full text-center py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs transition">
-                            Unlock Unlimited Results & AI Drafter ($9)
+                        <button onclick="openUpgradeModal()" class="w-full text-center py-3 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] text-white font-bold text-[0.875rem] shadow-xs transition">
+                            Unlock Unlimited Results &amp; AI Drafter ($9)
                         </button>
                     {% endif %}
 
-                    <button onclick="handleLogout()" class="w-full text-center py-2.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-bold text-xs transition">
+                    <button onclick="handleLogout()" class="w-full text-center py-2.5 min-h-[2.75rem] rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-bold text-[0.875rem] transition">
                         Sign Out
                     </button>
                     <!-- AI Assistant Launch Button in Mobile Drawer -->
-                    <button onclick="toggleAdvisorWidget(); toggleMobileNav();" class="w-full text-center py-2.5 rounded-full bg-slate-900 text-white font-bold text-xs shadow-xs flex items-center justify-center space-x-2">
-                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                    <button onclick="toggleAdvisorWidget(); toggleMobileNav();" class="w-full text-center py-3 min-h-[2.75rem] rounded-full bg-slate-900 text-white font-bold text-[0.875rem] shadow-xs flex items-center justify-center space-x-2">
+                        <svg class="w-4 h-4 text-[#E8DCC4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                         <span>Ask a Question</span>
                     </button>
 
@@ -556,39 +556,39 @@
     <!-- Upgrade to Premium Modal (Mock Checkout Flow) -->
     <div id="upgradeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 dark:bg-black/80 backdrop-blur-sm p-4">
         <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-200 dark:border-[#2D333B] p-6 sm:p-8 shadow-2xl relative text-slate-900 dark:text-white">
-            <button onclick="closeUpgradeModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#22272E] transition text-xl font-bold">&times;</button>
+            <button onclick="closeUpgradeModal()" class="absolute top-4 right-4 w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#22272E] transition text-2xl font-bold cursor-pointer" aria-label="Close upgrade modal">&times;</button>
             <div class="text-center">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 mb-3">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-[0.8125rem] font-bold bg-[#F2F7F4] dark:bg-emerald-950/60 text-[#1F4D3E] dark:text-emerald-300 border border-[#1F4D3E]/25 dark:border-emerald-800/60 mb-3">
                     Premium Tier Access
                 </span>
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Unlock Unlimited Matches & AI Drafting</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Demonstration one-time license for students and startup founders.</p>
-                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] mb-5 text-left space-y-2.5 text-xs text-slate-700 dark:text-slate-200">
+                <h3 class="text-[1.25rem] font-bold text-slate-900 dark:text-white mb-1">Unlock Unlimited Matches &amp; AI Drafting</h3>
+                <p class="text-[0.875rem] text-slate-600 dark:text-slate-300 mb-5">Demonstration one-time license for students and startup founders.</p>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] mb-5 text-left space-y-2.5 text-[0.875rem] text-slate-700 dark:text-slate-200">
                     <div class="flex items-center space-x-2">
-                        <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <svg class="w-4 h-4 text-[#1F4D3E] dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         <span><strong>Unlimited Matches:</strong> Remove 3-result limitation on all live web searches</span>
                     </div>
                     <div class="flex items-center space-x-2">
-                        <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <svg class="w-4 h-4 text-[#1F4D3E] dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         <span><strong>AI Essay Assistant:</strong> Generate tailored scholarship Statements of Purpose</span>
                     </div>
                     <div class="flex items-center space-x-2">
-                        <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <svg class="w-4 h-4 text-[#1F4D3E] dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         <span><strong>AI Pitch Assistant:</strong> Generate structured startup grant proposals</span>
                     </div>
                     <div class="flex items-center space-x-2">
-                        <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <svg class="w-4 h-4 text-[#1F4D3E] dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         <span><strong>WhatsApp Instant Alerts:</strong> Real-time messaging alerts</span>
                     </div>
                 </div>
                 <div class="mb-5 flex items-center justify-between px-4 py-3 rounded-2xl bg-slate-100 dark:bg-[#111315] border border-slate-200 dark:border-[#2D333B]">
                     <div>
-                        <span class="text-xs text-slate-500 dark:text-slate-400">Total Demonstration Cost:</span>
-                        <p class="text-xl font-extrabold text-slate-900 dark:text-white">$9.00 <span class="text-xs font-normal text-slate-500 dark:text-slate-400">USD</span></p>
+                        <span class="text-[0.875rem] text-slate-600 dark:text-slate-300">Total Demonstration Cost:</span>
+                        <p class="text-xl font-extrabold text-slate-900 dark:text-white">$9.00 <span class="text-[0.875rem] font-normal text-slate-600 dark:text-slate-300">USD</span></p>
                     </div>
-                    <span class="text-[11px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 px-2.5 py-0.5 rounded-full">Demo Checkout</span>
+                    <span class="text-[0.8125rem] font-semibold text-[#8E5624] dark:text-[#E8DCC4] bg-[#FAF6EE] dark:bg-amber-950/60 border border-[#8E5624]/30 dark:border-amber-700 px-3 py-1 rounded-full">Demo Checkout</span>
                 </div>
-                <button id="upgradeConfirmBtn" onclick="executeMockUpgrade()" class="w-full py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-bold text-sm shadow-md transition flex items-center justify-center space-x-2">
+                <button id="upgradeConfirmBtn" onclick="executeMockUpgrade()" class="w-full py-3 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] dark:bg-[#1F4D3E] dark:hover:bg-[#16392E] text-white font-bold text-[0.9375rem] shadow-md transition flex items-center justify-center space-x-2">
                     <span>Confirm Upgrade ($9 Demo)</span>
                 </button>
             </div>
@@ -599,7 +599,7 @@
     <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center space-y-2 pointer-events-none w-max max-w-[90vw]" style="bottom: 1.5rem !important; left: 50% !important; transform: translateX(-50%) !important;"></div>
 
     <!-- Footer (Academic & Innovation Intelligence) -->
-    <footer class="w-full border-t border-[#22272E] bg-[#111315] text-slate-200 py-14 text-xs relative z-10 mt-auto">
+    <footer class="w-full border-t border-[#22272E] bg-[#111315] text-slate-200 py-14 text-[0.875rem] relative z-10 mt-auto">
         <div class="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
             
             <div class="flex flex-col md:flex-row items-start justify-between gap-10 mb-12">
@@ -607,34 +607,34 @@
                 <div class="space-y-3 max-w-lg">
                     <div class="flex items-center space-x-3">
                         <img src="/static/img/logo_dark.png" alt="GrantFinder AI Emblem" class="h-10 w-auto shrink-0 object-contain">
-                        <span class="font-extrabold text-lg tracking-tight text-white">GrantFinder <span class="text-[#E8DCC4]">AI</span></span>
+                        <span class="font-extrabold text-[1.125rem] tracking-tight text-white">GrantFinder <span class="text-[#E8DCC4]">AI</span></span>
                     </div>
-                    <p class="text-slate-400 text-xs leading-relaxed">
+                    <p class="text-slate-300 text-[0.875rem] leading-[1.65]">
                         Your intelligent partner for academic scholarships and startup innovation grants across Pakistan and premier global destinations.
                     </p>
                 </div>
 
                 <!-- Opportunity Tracks (Stepped forward to the right) -->
                 <div class="md:text-left min-w-[220px]">
-                    <h4 class="font-bold text-[#E8DCC4] text-xs uppercase tracking-wider mb-3">Opportunity Tracks</h4>
-                    <ul class="space-y-2 text-slate-400">
-                        <li><a href="/register?role=student" class="hover:text-white transition">University Scholarships</a></li>
-                        <li><a href="/register?role=founder" class="hover:text-white transition">Startup Innovation Grants</a></li>
-                        <li><a href="/verified-portals" class="hover:text-white transition">Government Portals (HEC, Ignite)</a></li>
-                        <li><a href="/destinations" class="hover:text-white transition">International Fellowships</a></li>
-                        <li><a href="/capabilities" class="hover:text-white transition">AI Capabilities</a></li>
-                        <li><a href="/faq" class="hover:text-white transition">FAQ & Knowledge Base</a></li>
+                    <h4 class="font-bold text-[#E8DCC4] text-[0.875rem] uppercase tracking-wider mb-3">Opportunity Tracks</h4>
+                    <ul class="space-y-2 text-slate-300 text-[0.875rem]">
+                        <li><a href="/register?role=student" class="inline-flex items-center min-h-[2.75rem] py-1 hover:text-white transition">University Scholarships</a></li>
+                        <li><a href="/register?role=founder" class="inline-flex items-center min-h-[2.75rem] py-1 hover:text-white transition">Startup Innovation Grants</a></li>
+                        <li><a href="/verified-portals" class="inline-flex items-center min-h-[2.75rem] py-1 hover:text-white transition">Government Portals (HEC, Ignite)</a></li>
+                        <li><a href="/destinations" class="inline-flex items-center min-h-[2.75rem] py-1 hover:text-white transition">International Fellowships</a></li>
+                        <li><a href="/capabilities" class="inline-flex items-center min-h-[2.75rem] py-1 hover:text-white transition">AI Capabilities</a></li>
+                        <li><a href="/faq" class="inline-flex items-center min-h-[2.75rem] py-1 hover:text-white transition">FAQ &amp; Knowledge Base</a></li>
                     </ul>
                 </div>
             </div>
 
             <!-- Bottom Horizontal Architectural Line & Legal Disclosures -->
-            <div class="pt-8 border-t border-[#22272E] flex flex-col sm:flex-row items-center justify-between text-slate-500 gap-3">
+            <div class="pt-8 border-t border-[#22272E] flex flex-col sm:flex-row items-center justify-between text-slate-300 text-[0.875rem] gap-3">
                 <p>&copy; 2026 GrantFinder AI. All rights reserved.</p>
                 <div class="flex items-center space-x-4">
-                    <a href="/privacy" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="/privacy" class="inline-flex items-center min-h-[2.75rem] py-1 hover:text-white transition">Privacy Policy</a>
                     <span>&bull;</span>
-                    <a href="/terms" class="hover:text-white transition">Terms of Service</a>
+                    <a href="/terms" class="inline-flex items-center min-h-[2.75rem] py-1 hover:text-white transition">Terms of Service</a>
                 </div>
             </div>
 
@@ -643,11 +643,11 @@
 
     <!-- Floating GrantFinder Intelligence Trigger Button (Shown inside app & secondary pages; excluded on Landing / and /ai-assistant) -->
     {% if request.url.path not in ('/ai-assistant', '/assistant', '/') %}
-    <button id="advisorTriggerBtn" onclick="toggleAdvisorWidget()" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 p-2 sm:px-4 sm:py-2.5 rounded-full bg-[#181B1F]/90 hover:bg-[#181B1F] text-white border border-white/15 shadow-2xl backdrop-blur-md transition-all duration-300 group hover:scale-[1.03] active:scale-[0.98] cursor-pointer min-h-[44px] min-w-[44px] justify-center" title="GrantFinder Intelligence">
+    <button id="advisorTriggerBtn" onclick="toggleAdvisorWidget()" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 p-2 sm:px-4 sm:py-2.5 rounded-full bg-[#181B1F]/90 hover:bg-[#181B1F] text-white border border-white/15 shadow-2xl backdrop-blur-md transition-all duration-300 group hover:scale-[1.03] active:scale-[0.98] cursor-pointer min-h-[2.75rem] min-w-[2.75rem] justify-center" title="GrantFinder Intelligence">
         <div class="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden bg-black/60 border border-white/20 shrink-0 flex items-center justify-center">
             <canvas id="floatingTriggerOrb" class="w-full h-full block rounded-full" width="64" height="64" aria-label="Liquid Chrome Intelligence Orb"></canvas>
         </div>
-        <span id="advisorTriggerLabel" class="hidden sm:inline-block text-xs font-semibold tracking-wide text-white/90 group-hover:text-white">Ask Intelligence</span>
+        <span id="advisorTriggerLabel" class="hidden sm:inline-block text-[0.875rem] font-semibold tracking-wide text-white/90 group-hover:text-white">Ask Intelligence</span>
     </button>
     {% endif %}
 
@@ -660,19 +660,19 @@
                     <canvas id="miniAdvisorOrb" class="w-full h-full block rounded-full" width="64" height="64" aria-label="GrantFinder Intelligence Brain"></canvas>
                 </div>
                 <div>
-                    <h3 class="text-xs font-bold text-white tracking-tight">GrantFinder Intelligence</h3>
-                    <p class="text-[10px] text-[#E8DCC4]">Autonomous Fellowship & Grant Advisor</p>
+                    <h3 class="text-[0.875rem] font-bold text-white tracking-tight">GrantFinder Intelligence</h3>
+                    <p class="text-[0.8125rem] text-[#E8DCC4]">Autonomous Fellowship &amp; Grant Advisor</p>
                 </div>
             </div>
-            <button onclick="toggleAdvisorWidget()" class="text-slate-400 hover:text-white p-1 transition" title="Close Intelligence Console">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <button onclick="toggleAdvisorWidget()" class="text-slate-300 hover:text-white w-11 h-11 rounded-full hover:bg-white/10 transition flex items-center justify-center cursor-pointer" title="Close Intelligence Console" aria-label="Close Intelligence Console">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
         </div>
 
         <!-- Messages Body -->
-        <div id="advisorChatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs bg-slate-50/80 dark:bg-[#111315]">
+        <div id="advisorChatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-[0.875rem] bg-slate-50/80 dark:bg-[#111315]">
             <!-- Initial Greeting -->
             <div class="flex items-start space-x-2">
                 <div class="w-7 h-7 rounded-full bg-[#111315] border border-white/15 dark:border-[#2D333B] flex items-center justify-center text-[#E8DCC4] shrink-0 mt-0.5 shadow-sm">
@@ -680,7 +680,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                     </svg>
                 </div>
-                <div class="bg-white dark:bg-[#181B1F] p-3 rounded-2xl rounded-tl-none border border-slate-200/80 dark:border-[#2D333B] shadow-xs max-w-[85%] text-slate-800 dark:text-slate-200 leading-relaxed font-normal">
+                <div class="bg-white dark:bg-[#181B1F] p-3 rounded-2xl rounded-tl-none border border-slate-200/80 dark:border-[#2D333B] shadow-xs max-w-[85%] text-slate-800 dark:text-slate-200 leading-[1.6] font-normal">
                     Hello! I am calibrated to analyze your academic degree or startup venture against verified global fellowships and grants. What academic program, destination, or venture stage are you looking for?
                 </div>
             </div>
@@ -690,8 +690,8 @@
         <div class="p-3 bg-white dark:bg-[#181B1F] border-t border-slate-200 dark:border-[#2D333B] shrink-0">
             <form id="advisorChatForm" onsubmit="handleAdvisorSubmit(event)" class="flex items-center space-x-2">
                 <input id="advisorInput" type="text" placeholder="Ask about scholarships, grants, DAAD, eligibility..." 
-                       class="flex-1 px-4 py-2.5 rounded-full bg-slate-100 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1F4D3E] focus:bg-white dark:focus:bg-[#181B1F] transition">
-                <button type="submit" class="p-2.5 rounded-full bg-[#1F4D3E] hover:bg-[#16392E] text-white transition shrink-0 shadow-xs cursor-pointer active:scale-95" title="Send message">
+                       class="flex-1 px-4 py-2.5 min-h-[2.75rem] rounded-full bg-slate-100 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-[0.875rem] text-slate-800 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#1F4D3E] focus:bg-white dark:focus:bg-[#181B1F] transition">
+                <button type="submit" class="min-h-[2.75rem] min-w-[2.75rem] p-2.5 rounded-full bg-[#1F4D3E] hover:bg-[#16392E] text-white transition shrink-0 shadow-xs cursor-pointer active:scale-95 flex items-center justify-center" title="Send message" aria-label="Send message">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
                     </svg>
@@ -708,7 +708,7 @@
     <script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onload="if(window.supabase){window.supabaseClient = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);}"></script>
     <script src="/static/js/liquid_orb.js?v=1.0"></script>
     <script src="/static/js/validation.js?v=1.0"></script>
-    <script src="/static/js/app.js?v=20261214_v40"></script>
+    <script src="/static/js/app.js?v=20261214_v42"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -257,3 +257,25 @@ def test_three_dot_page_readiness_loader_present():
     assert "hidePageLoader" in js
     assert "pageshow" in js
     assert "beforeunload" in js
+
+
+def test_sitewide_theme_and_rem_font_consistency():
+    """Verify all HTML templates and app.js use rem fonts (>= 13px) and consistent #1F4D3E/#8E5624/#E8DCC4 palette."""
+    import glob
+    import re
+
+    base_dir = os.path.join(os.path.dirname(__file__), "..")
+    template_paths = sorted(glob.glob(os.path.join(base_dir, "app", "templates", "*.html")))
+    js_path = os.path.join(base_dir, "app", "static", "js", "app.js")
+    assert len(template_paths) >= 15
+
+    sub_rem_px_pat = re.compile(r"text-\[(?:9|10|11|12)px\]")
+    drifted_hex_pat = re.compile(r"(?:1F4E5F|C28C2A|2A5A4D|F4E0C8|A05E22|834918)", re.IGNORECASE)
+    off_hue_pat = re.compile(r"\b(?:teal|indigo)-\d+")
+
+    for path in template_paths + [js_path]:
+        with open(path, "r", encoding="utf-8") as f:
+            content = f.read()
+        assert not sub_rem_px_pat.search(content), f"Fixed px micro-font found in {path}"
+        assert not drifted_hex_pat.search(content), f"Drifted palette color found in {path}"
+        assert not off_hue_pat.search(content), f"Off-palette teal/indigo hue found in {path}"

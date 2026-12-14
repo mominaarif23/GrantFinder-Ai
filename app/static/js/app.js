@@ -408,10 +408,10 @@ function renderOpportunityCards(cards, isUnlimited, plan, track) {
             cardEl.className = 'card-prominent opportunity-card relative rounded-3xl bg-[#FFFDF9] dark:bg-[#162521] border border-[#B1AB86]/40 dark:border-[#233831] p-6 sm:p-7 flex flex-col justify-between overflow-hidden shadow-xs';
             cardEl.innerHTML = `
                 <div class="absolute inset-0 bg-[#FFFDF9]/92 dark:bg-[#162521]/92 backdrop-blur-md z-20 flex flex-col items-center justify-center p-6 text-center">
-                    <div class="w-11 h-11 rounded-2xl bg-[#F4E0C8]/50 border border-[#A05E22]/30 flex items-center justify-center text-[#A05E22] font-bold mb-3 shadow-xs">
+                    <div class="w-11 h-11 rounded-2xl bg-[#E8DCC4]/50 border border-[#8E5624]/30 flex items-center justify-center text-[#8E5624] font-bold mb-3 shadow-xs">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                     </div>
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F4E0C8]/60 text-[#A05E22] border border-[#A05E22]/30 mb-2">Premium Gated</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[0.8125rem] font-bold bg-[#E8DCC4]/60 text-[#8E5624] border border-[#8E5624]/30 mb-2">Premium Gated</span>
                     <h4 class="text-sm font-bold text-[#121E1B] dark:text-[#FFFDF9] mb-1 max-w-xs">${card.name}</h4>
                     <p class="text-xs text-[#6B7C72] dark:text-[#95AFA4] mb-4 max-w-xs">Match #${idx + 1} locked under Free Tier. Unlock complete eligibility parameters, award amounts, and AI statement generation.</p>
                     <button onclick="openUpgradeModal()" class="px-4 py-2.5 rounded-xl bg-[#1C2F2A] hover:bg-[#121E1B] text-[#FFFDF9] font-bold text-xs shadow-xs border border-[#121E1B] transition">
@@ -426,19 +426,19 @@ function renderOpportunityCards(cards, isUnlimited, plan, track) {
         } else {
             // Fully Unlocked Institutional Card
             const scoreColor = card.match_score >= 85 
-                ? 'text-[#2A5A4D] bg-[#E1EBE6] border-[#2A5A4D]/30 dark:bg-[#1C2F2A] dark:text-[#F4E0C8]' 
+                ? 'text-[#1F4D3E] bg-[#E1EBE6] border-[#1F4D3E]/30 dark:bg-[#1C2F2A] dark:text-[#E8DCC4]' 
                 : card.match_score >= 70
-                    ? 'text-[#A05E22] bg-[#F4E0C8]/50 border-[#A05E22]/30 dark:bg-[#A05E22]/20 dark:text-[#F4E0C8]'
+                    ? 'text-[#8E5624] bg-[#E8DCC4]/50 border-[#8E5624]/30 dark:bg-[#8E5624]/20 dark:text-[#E8DCC4]'
                     : 'text-[#6B7C72] bg-[#FBF9F5] border-[#B1AB86]/30 dark:bg-[#121E1B] dark:text-[#95AFA4]';
 
             const badgeType = card.is_curated 
-                ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F4E0C8]/50 text-[#A05E22] border border-[#A05E22]/30">Curated Repository</span>'
-                : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E1EBE6] text-[#2A5A4D] border border-[#2A5A4D]/30 dark:bg-[#1C2F2A] dark:text-[#F4E0C8]">Live AI Discovery</span>';
+                ? '<span class="px-2.5 py-0.5 rounded-full text-[0.8125rem] font-bold bg-[#E8DCC4]/50 text-[#8E5624] border border-[#8E5624]/30">Curated Repository</span>'
+                : '<span class="px-2.5 py-0.5 rounded-full text-[0.8125rem] font-bold bg-[#E1EBE6] text-[#1F4D3E] border border-[#1F4D3E]/30 dark:bg-[#1C2F2A] dark:text-[#E8DCC4]">Live AI Discovery</span>';
 
             const assistantBtnText = track === 'scholarship' ? 'Draft AI Statement' : 'Draft AI Pitch';
             const assistantBtnClass = track === 'scholarship'
                 ? 'bg-[#1C2F2A] hover:bg-[#121E1B] text-[#FFFDF9] border border-[#121E1B]'
-                : 'bg-[#A05E22] hover:bg-[#874E1A] text-[#FFFDF9] border border-[#874E1A]';
+                : 'bg-[#8E5624] hover:bg-[#874E1A] text-[#FFFDF9] border border-[#874E1A]';
 
             const assistantAction = track === 'scholarship' 
                 ? `openEssayModal(${JSON.stringify(card).replace(/"/g, '&quot;')})`
@@ -451,7 +451,7 @@ function renderOpportunityCards(cards, isUnlimited, plan, track) {
                     <div class="flex items-center justify-between gap-2 mb-3">
                         <div class="flex items-center space-x-1.5 flex-wrap gap-y-1">
                             ${badgeType}
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FBF9F5] dark:bg-[#121E1B] text-[#121E1B] dark:text-[#FFFDF9] border border-[#B1AB86]/30">${card.country}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[0.8125rem] font-bold bg-[#FBF9F5] dark:bg-[#121E1B] text-[#121E1B] dark:text-[#FFFDF9] border border-[#B1AB86]/30">${card.country}</span>
                         </div>
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${scoreColor}">
                             ${card.match_score}% Match
@@ -459,13 +459,13 @@ function renderOpportunityCards(cards, isUnlimited, plan, track) {
                     </div>
 
                     <!-- Title -->
-                    <h4 class="text-base sm:text-lg font-bold text-[#121E1B] dark:text-[#FFFDF9] mb-2 line-clamp-2 leading-snug group-hover:text-[#2A5A4D] dark:group-hover:text-[#F4E0C8] transition">${card.name}</h4>
+                    <h4 class="text-base sm:text-lg font-bold text-[#121E1B] dark:text-[#FFFDF9] mb-2 line-clamp-2 leading-snug group-hover:text-[#1F4D3E] dark:group-hover:text-[#E8DCC4] transition">${card.name}</h4>
 
                     <!-- Key Metadata -->
                     <div class="space-y-1.5 text-xs text-[#6B7C72] dark:text-[#95AFA4] mb-4 pb-3 border-b border-[#B1AB86]/20 dark:border-[#233831]">
                         <p class="flex items-center justify-between">
                             <span class="text-[#6B7C72] dark:text-[#95AFA4] font-medium">Funding:</span>
-                            <span class="font-extrabold text-[#2A5A4D] dark:text-[#F4E0C8]">${card.amount}</span>
+                            <span class="font-extrabold text-[#1F4D3E] dark:text-[#E8DCC4]">${card.amount}</span>
                         </p>
                         <p class="flex items-center justify-between">
                             <span class="text-[#6B7C72] dark:text-[#95AFA4] font-medium">Deadline:</span>
@@ -475,21 +475,21 @@ function renderOpportunityCards(cards, isUnlimited, plan, track) {
 
                     <!-- Eligibility -->
                     <div class="text-xs text-[#6B7C72] dark:text-[#95AFA4] mb-4">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-[#6B7C72] dark:text-[#95AFA4] mb-1">Eligibility Criteria</p>
+                        <p class="text-[0.8125rem] font-bold uppercase tracking-wider text-[#6B7C72] dark:text-[#95AFA4] mb-1">Eligibility Criteria</p>
                         <p class="line-clamp-3 leading-relaxed text-[#6B7C72] dark:text-[#95AFA4]">${card.eligibility}</p>
                     </div>
 
                     <!-- Match Reasons -->
-                    <div class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4] mb-4 space-y-1 bg-[#FBF9F5] dark:bg-[#121E1B] p-3 rounded-2xl border border-[#B1AB86]/20 dark:border-[#233831]">
-                        ${card.match_reasons.map(r => `<p class="flex items-start space-x-1.5"><span class="text-[#2A5A4D] font-bold shrink-0">•</span><span>${r}</span></p>`).join('')}
+                    <div class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4] mb-4 space-y-1 bg-[#FBF9F5] dark:bg-[#121E1B] p-3 rounded-2xl border border-[#B1AB86]/20 dark:border-[#233831]">
+                        ${card.match_reasons.map(r => `<p class="flex items-start space-x-1.5"><span class="text-[#1F4D3E] font-bold shrink-0">•</span><span>${r}</span></p>`).join('')}
                     </div>
                 </div>
 
                 <!-- Action Footer -->
                 <div class="pt-4 border-t border-[#B1AB86]/20 dark:border-[#233831] flex items-center justify-between gap-2">
-                    <a href="${card.source_link}" target="_blank" class="inline-flex items-center text-xs font-bold text-[#2A5A4D] dark:text-[#F4E0C8] hover:underline transition">
+                    <a href="${card.source_link}" target="_blank" class="inline-flex items-center text-xs font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:underline transition">
                         <span>Official Portal</span>
-                        <span class="ml-1 text-[11px]">&rarr;</span>
+                        <span class="ml-1 text-[0.8125rem]">&rarr;</span>
                     </a>
                     <div class="flex items-center space-x-2">
                         <button onclick="saveOpportunityDirect(${JSON.stringify(card).replace(/"/g, '&quot;')})" class="px-3 py-1.5 rounded-xl bg-[#E1EBE6] dark:bg-[#1C2F2A] hover:bg-[#B1AB86]/30 text-[#1C2F2A] dark:text-[#FFFDF9] text-xs font-bold transition border border-[#B1AB86]/30 dark:border-[#233831]">
@@ -549,15 +549,15 @@ function appendSavedOppToUI(saved) {
     }
 
     const item = document.createElement('div');
-    item.className = 'p-3 rounded-2xl bg-[#FBF9F5] dark:bg-[#121E1B] border border-[#B1AB86]/30 dark:border-[#233831] flex items-center justify-between gap-2 transition hover:border-[#2A5A4D]';
+    item.className = 'p-3 rounded-2xl bg-[#FBF9F5] dark:bg-[#121E1B] border border-[#B1AB86]/30 dark:border-[#233831] flex items-center justify-between gap-2 transition hover:border-[#1F4D3E]';
     item.id = `saved-card-${saved.id}`;
     item.innerHTML = `
         <div class="truncate">
             <p class="font-bold text-[#1C2F2A] dark:text-[#FFFDF9] truncate">${saved.opportunity_name}</p>
-            <p class="text-[11px] text-[#6B7C72] dark:text-[#95AFA4] mt-0.5">${saved.amount} · Score: ${saved.match_score}%</p>
+            <p class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4] mt-0.5">${saved.amount} · Score: ${saved.match_score}%</p>
         </div>
         <div class="flex items-center space-x-1 shrink-0">
-            <a href="${saved.source_link}" target="_blank" class="p-1.5 text-[#2A5A4D] dark:text-[#F4E0C8] hover:text-[#1C2F2A] dark:hover:text-[#FFFDF9]" title="Open Link">&rarr;</a>
+            <a href="${saved.source_link}" target="_blank" class="p-1.5 text-[#1F4D3E] dark:text-[#E8DCC4] hover:text-[#1C2F2A] dark:hover:text-[#FFFDF9]" title="Open Link">&rarr;</a>
             <button onclick="removeSavedOpp('${saved.id}')" class="p-1.5 text-[#6B7C72] dark:text-[#95AFA4] hover:text-rose-600 font-bold" title="Delete">&times;</button>
         </div>
     `;
@@ -1192,7 +1192,7 @@ function appendAdvisorMessage(role, text) {
             <div class="bg-[#1F4D3E] text-white p-3 rounded-2xl rounded-tr-none shadow-xs max-w-[85%] text-xs leading-relaxed font-normal">
                 ${escapeHtml(text)}
             </div>
-            <div class="w-7 h-7 rounded-full bg-[#1F4D3E]/20 text-[#1F4D3E] dark:text-[#E8DCC4] border border-[#1F4D3E]/30 dark:border-[#E8DCC4]/30 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+            <div class="w-7 h-7 rounded-full bg-[#1F4D3E]/20 text-[#1F4D3E] dark:text-[#E8DCC4] border border-[#1F4D3E]/30 dark:border-[#E8DCC4]/30 text-[0.8125rem] font-bold flex items-center justify-center shrink-0 mt-0.5">
                 You
             </div>
         `;
@@ -1248,15 +1248,15 @@ function renderAdvisorRecommendations(matches) {
     const wrapper = document.createElement('div');
     wrapper.className = 'space-y-1.5 pl-8 pr-2';
     
-    let html = '<div class="text-[10px] font-bold uppercase tracking-wider text-[#6B7C72] dark:text-[#95AFA4] mb-1">Top Advisor Matches:</div>';
+    let html = '<div class="text-[0.8125rem] font-bold uppercase tracking-wider text-[#6B7C72] dark:text-[#95AFA4] mb-1">Top Advisor Matches:</div>';
     matches.slice(0, 2).forEach(m => {
         html += `
-            <div class="card-prominent p-2.5 rounded-xl bg-[#FFFDF9] dark:bg-[#162621] border border-[#B1AB86]/40 dark:border-[#233831] shadow-xs flex items-center justify-between text-[11px] transition">
+            <div class="card-prominent p-2.5 rounded-xl bg-[#FFFDF9] dark:bg-[#162621] border border-[#B1AB86]/40 dark:border-[#233831] shadow-xs flex items-center justify-between text-[0.8125rem] transition">
                 <div class="truncate pr-2">
                     <p class="font-bold text-[#1C2F2A] dark:text-[#FFFDF9] truncate">${escapeHtml(m.name)}</p>
-                    <p class="text-[10px] text-[#6B7C72] dark:text-[#95AFA4]">${escapeHtml(m.amount)} &bull; ${escapeHtml(m.country)}</p>
+                    <p class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4]">${escapeHtml(m.amount)} &bull; ${escapeHtml(m.country)}</p>
                 </div>
-                <span class="shrink-0 px-2 py-0.5 rounded-full bg-[#E1EBE6] dark:bg-[#1C3B32] text-[#2A5A4D] dark:text-[#6ee7b7] font-bold text-[10px] border border-[#2A5A4D]/30 dark:border-[#2D453E]">
+                <span class="shrink-0 px-2 py-0.5 rounded-full bg-[#E1EBE6] dark:bg-[#1C3B32] text-[#1F4D3E] dark:text-[#6ee7b7] font-bold text-[0.8125rem] border border-[#1F4D3E]/30 dark:border-[#2D453E]">
                     ${m.match_score}% Fit
                 </span>
             </div>
@@ -1364,7 +1364,7 @@ function appendInlineMessage(role, text) {
             <div class="bg-[#1F4D3E] text-white p-3 rounded-2xl rounded-tr-none shadow-xs max-w-[85%] text-xs leading-relaxed font-normal">
                 ${escapeHtml(text)}
             </div>
-            <div class="w-7 h-7 rounded-full bg-[#1F4D3E]/20 text-[#1F4D3E] dark:text-[#E8DCC4] border border-[#1F4D3E]/30 dark:border-[#E8DCC4]/30 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+            <div class="w-7 h-7 rounded-full bg-[#1F4D3E]/20 text-[#1F4D3E] dark:text-[#E8DCC4] border border-[#1F4D3E]/30 dark:border-[#E8DCC4]/30 text-[0.8125rem] font-bold flex items-center justify-center shrink-0 mt-0.5">
                 You
             </div>
         `;
@@ -1420,15 +1420,15 @@ function renderInlineRecommendations(matches) {
     const wrapper = document.createElement('div');
     wrapper.className = 'space-y-1.5 pl-8 pr-2';
     
-    let html = '<div class="text-[10px] font-bold uppercase tracking-wider text-[#6B7C72] dark:text-[#95AFA4] mb-1">Top Advisor Matches:</div>';
+    let html = '<div class="text-[0.8125rem] font-bold uppercase tracking-wider text-[#6B7C72] dark:text-[#95AFA4] mb-1">Top Advisor Matches:</div>';
     matches.slice(0, 2).forEach(m => {
         html += `
-            <div class="card-prominent p-2.5 rounded-xl bg-[#FFFDF9] dark:bg-[#162621] border border-[#B1AB86]/40 dark:border-[#233831] shadow-xs flex items-center justify-between text-[11px] transition">
+            <div class="card-prominent p-2.5 rounded-xl bg-[#FFFDF9] dark:bg-[#162621] border border-[#B1AB86]/40 dark:border-[#233831] shadow-xs flex items-center justify-between text-[0.8125rem] transition">
                 <div class="truncate pr-2">
                     <p class="font-bold text-[#1C2F2A] dark:text-[#FFFDF9] truncate">${escapeHtml(m.name)}</p>
-                    <p class="text-[10px] text-[#6B7C72] dark:text-[#95AFA4]">${escapeHtml(m.amount)} &bull; ${escapeHtml(m.country)}</p>
+                    <p class="text-[0.8125rem] text-[#6B7C72] dark:text-[#95AFA4]">${escapeHtml(m.amount)} &bull; ${escapeHtml(m.country)}</p>
                 </div>
-                <span class="shrink-0 px-2 py-0.5 rounded-full bg-[#E1EBE6] dark:bg-[#1C3B32] text-[#2A5A4D] dark:text-[#6ee7b7] font-bold text-[10px] border border-[#2A5A4D]/30 dark:border-[#2D453E]">
+                <span class="shrink-0 px-2 py-0.5 rounded-full bg-[#E1EBE6] dark:bg-[#1C3B32] text-[#1F4D3E] dark:text-[#6ee7b7] font-bold text-[0.8125rem] border border-[#1F4D3E]/30 dark:border-[#2D453E]">
                     ${m.match_score}% Fit
                 </span>
             </div>
