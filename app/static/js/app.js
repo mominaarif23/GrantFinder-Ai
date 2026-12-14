@@ -981,7 +981,7 @@ function setAtmosphereCountry(rawCountry) {
         atmosphereImage.style.setProperty('opacity', '0', 'important');
         setTimeout(() => {
             atmosphereImage.style.backgroundImage = `url('${data.url}')`;
-            atmosphereImage.style.setProperty('opacity', '0.65', 'important');
+            atmosphereImage.style.setProperty('opacity', '0.70', 'important');
         }, 300);
     }
 

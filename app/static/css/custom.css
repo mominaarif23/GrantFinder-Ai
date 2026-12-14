@@ -440,7 +440,7 @@ html:not(.dark) h4.text-\[#FFFFFF\]:not(.dark-panel *) {
 
 #atmosphereImage,
 #dynamicAtmosphere #atmosphereImage {
-    opacity: 0.65 !important;
+    opacity: 0.70 !important;
 }
 
 /* Light mode card surfaces: Pure Crisp White */
@@ -514,7 +514,7 @@ html.dark #dynamicAtmosphere > div:last-child {
 }
 
 html.dark #atmosphereImage {
-    opacity: 0.65 !important;
+    opacity: 0.70 !important;
     filter: saturate(110%) brightness(0.8) !important;
 }
 
