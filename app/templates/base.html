@@ -49,32 +49,32 @@
                             950: '#111315',
                         },
                         brand: {
-                            50: '#F2F7F4',
-                            100: '#E1EFEA',
-                            200: '#C2DFD4',
-                            300: '#8FBFA6',
-                            400: '#489B77',
-                            500: '#1F4D3E',
-                            600: '#1F4D3E',
-                            700: '#16392E',
-                            800: '#102A22',
-                            900: '#0B1C17',
+                            50: '#EDF5F7',
+                            100: '#D6E8EE',
+                            200: '#AED1DC',
+                            300: '#7CB3C4',
+                            400: '#428499',
+                            500: '#1F4E5F',
+                            600: '#1F4E5F',
+                            700: '#173B48',
+                            800: '#102B34',
+                            900: '#091A20',
                         },
                         forest: {
-                            50: '#F2F7F4',
-                            100: '#E1EFEA',
-                            500: '#1F4D3E',
-                            600: '#1F4D3E',
-                            700: '#16392E',
-                            800: '#102A22',
+                            50: '#EDF5F7',
+                            100: '#D6E8EE',
+                            500: '#1F4E5F',
+                            600: '#1F4E5F',
+                            700: '#173B48',
+                            800: '#102B34',
                         },
                         bronze: {
-                            100: '#F7EFE8',
-                            200: '#E8D4C0',
-                            500: '#8E5624',
-                            600: '#8E5624',
-                            700: '#75451B',
-                            800: '#5A3414',
+                            100: '#FAF0DD',
+                            200: '#F2DCAD',
+                            500: '#C28C2A',
+                            600: '#C28C2A',
+                            700: '#A6751F',
+                            800: '#7C530D',
                         },
                         champagne: {
                             100: '#FAF6EE',
@@ -98,7 +98,7 @@
             }
         };
     </script>
-    <link rel="stylesheet" href="/static/css/custom.css?v=20261025_v36">
+    <link rel="stylesheet" href="/static/css/custom.css?v=20261214_v37">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Lexend:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="/static/img/favicon.png">
@@ -122,44 +122,51 @@
 
 
 
+    {% set verified_session = (user and user.email_verified) %}
+    {% set app_home_url = '/app' if verified_session else '/' %}
     <!-- Top Navigation Bar -->
     <nav class="sticky top-0 z-40 w-full border-b border-slate-200 dark:border-[#2D333B] bg-white/95 dark:bg-[#111315]/95 backdrop-blur-xl shadow-xs transition-colors duration-300">
         <div class="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20 gap-1.5 sm:gap-2">
+            <div class="flex items-center justify-between min-h-[4.25rem] sm:min-h-[5rem] py-2 gap-2">
                 <!-- Brand Logo -->
                 <div class="flex items-center shrink-0">
-                    <a href="/" class="flex items-center space-x-3 group whitespace-nowrap">
+                    <a href="{{ app_home_url }}" class="flex items-center space-x-3 group whitespace-nowrap min-h-[2.75rem]">
                         <div class="h-8 sm:h-10 shrink-0 group-hover:scale-105 transition-transform duration-200 flex items-center justify-center">
                             <img src="/static/img/logo_light.png" alt="GrantFinder AI" class="h-8 sm:h-10 w-auto object-contain dark:hidden">
                             <img src="/static/img/logo_dark.png" alt="GrantFinder AI" class="h-8 sm:h-10 w-auto object-contain hidden dark:block">
                         </div>
                         <div class="flex flex-col">
                             <div class="flex items-center space-x-1 whitespace-nowrap">
-                                <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white leading-none">GrantFinder</span>
-                                <span class="font-extrabold text-lg sm:text-xl tracking-tight text-[#1F4D3E] dark:text-[#E8DCC4] leading-none">AI</span>
+                                <span class="font-extrabold text-[1.125rem] sm:text-[1.25rem] tracking-tight text-slate-900 dark:text-white leading-none">GrantFinder</span>
+                                <span class="font-extrabold text-[1.125rem] sm:text-[1.25rem] tracking-tight text-[#1F4E5F] dark:text-[#C28C2A] leading-none">AI</span>
                             </div>
-                            <span class="hidden 2xl:block text-[9px] font-bold uppercase tracking-wider text-[#8E5624] dark:text-[#E8DCC4]/80 mt-0.5 whitespace-nowrap">Opportunity Intelligence</span>
+                            <span class="hidden 2xl:block text-[0.8125rem] font-bold uppercase tracking-wider text-[#7C530D] dark:text-[#E8DCC4]/90 mt-0.5 whitespace-nowrap">Opportunity Intelligence</span>
                         </div>
                     </a>
                 </div>
 
-                <!-- Navigation Links (Identical across Landing & Logged-In, Strictly One Line, Zero Up-and-Down Wrapping) -->
-                <div class="hidden xl:flex items-center space-x-1 text-xs font-bold text-slate-600 dark:text-slate-300 shrink-0">
-                    <a href="/" class="px-3 py-1.5 rounded-full hover:text-[#1F4D3E] dark:hover:text-[#E8DCC4] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap">Home</a>
-                    <a href="/destinations" class="px-3 py-1.5 rounded-full hover:text-[#1F4D3E] dark:hover:text-[#E8DCC4] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap">Destinations</a>
-                    <a href="/capabilities" class="px-3 py-1.5 rounded-full hover:text-[#1F4D3E] dark:hover:text-[#E8DCC4] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap">AI Capabilities</a>
-                    <a href="/why-grantfinder" class="px-3 py-1.5 rounded-full hover:text-[#1F4D3E] dark:hover:text-[#E8DCC4] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap">Why GrantFinder</a>
-                    <a href="/verified-portals" class="px-3 py-1.5 rounded-full hover:text-[#1F4D3E] dark:hover:text-[#E8DCC4] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap">Verified Portals</a>
-                    <a href="/faq" class="px-3 py-1.5 rounded-full hover:text-[#1F4D3E] dark:hover:text-[#E8DCC4] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap">FAQ</a>
-                    <a href="/ai-assistant" class="px-3.5 py-1.5 rounded-full text-[#1F4D3E] dark:text-[#E8DCC4] bg-[#1F4D3E]/10 dark:bg-[#1F4D3E]/30 hover:bg-[#1F4D3E]/20 transition flex items-center space-x-1.5 border border-[#1F4D3E]/20 dark:border-[#E8DCC4]/20 shadow-xs cursor-pointer whitespace-nowrap">
-                        <svg class="w-3.5 h-3.5 text-[#1F4D3E] dark:text-[#E8DCC4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <!-- Navigation Links (Desktop >= 1280px, Readable >= 14px / 0.875rem) -->
+                <div class="hidden xl:flex items-center space-x-1 text-[0.875rem] font-semibold text-slate-700 dark:text-slate-200 shrink-0">
+                    <a href="{{ app_home_url }}" class="px-3 py-2 rounded-full hover:text-[#1F4E5F] dark:hover:text-[#F5CA7A] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap min-h-[2.75rem] inline-flex items-center">{{ 'Dashboard' if verified_session else 'Home' }}</a>
+                    <a href="/destinations" class="px-3 py-2 rounded-full hover:text-[#1F4E5F] dark:hover:text-[#F5CA7A] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap min-h-[2.75rem] inline-flex items-center">Destinations</a>
+                    <a href="/capabilities" class="px-3 py-2 rounded-full hover:text-[#1F4E5F] dark:hover:text-[#F5CA7A] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap min-h-[2.75rem] inline-flex items-center">AI Capabilities</a>
+                    <a href="/why-grantfinder" class="px-3 py-2 rounded-full hover:text-[#1F4E5F] dark:hover:text-[#F5CA7A] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap min-h-[2.75rem] inline-flex items-center">Why GrantFinder</a>
+                    <a href="/verified-portals" class="px-3 py-2 rounded-full hover:text-[#1F4E5F] dark:hover:text-[#F5CA7A] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap min-h-[2.75rem] inline-flex items-center">Verified Portals</a>
+                    <a href="/faq" class="px-3 py-2 rounded-full hover:text-[#1F4E5F] dark:hover:text-[#F5CA7A] hover:bg-slate-100 dark:hover:bg-[#181B1F] transition whitespace-nowrap min-h-[2.75rem] inline-flex items-center">FAQ</a>
+                    <a href="/ai-assistant" class="px-3.5 py-2 rounded-full text-[#1F4E5F] dark:text-[#E8DCC4] bg-[#1F4E5F]/10 dark:bg-[#1F4E5F]/35 hover:bg-[#1F4E5F]/20 transition flex items-center space-x-1.5 border border-[#1F4E5F]/25 dark:border-[#C28C2A]/35 shadow-xs cursor-pointer whitespace-nowrap min-h-[2.75rem]">
+                        <svg class="w-4 h-4 text-[#1F4E5F] dark:text-[#C28C2A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                         <span>AI Assistant</span>
                     </a>
                 </div>
 
                 <!-- Right Nav Links -->
                 <div id="navRightControls" class="flex items-center space-x-1.5 sm:space-x-2.5 shrink-0">
-                    {% if user %}
+                    {% if is_landing_page and verified_session %}
+                        <a href="/app" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-[0.875rem] font-bold bg-[#1F4E5F] text-white hover:bg-[#173B48] dark:bg-[#1F4E5F] dark:hover:bg-[#29657B] shadow-sm transition shrink-0 whitespace-nowrap min-h-[2.75rem]">
+                            <span>Go to dashboard</span>
+                            <svg class="w-4 h-4 ml-2 text-[#F5CA7A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                    {% elif user and not is_landing_page %}
                         <!-- Role Navigation -->
                         {% if user.role == 'student' %}
                             <a href="/dashboard/student" class="text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-3.5 py-1.5 rounded-full border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100 transition shadow-xs hidden sm:inline-flex items-center space-x-1 whitespace-nowrap">
@@ -259,15 +266,15 @@
                             </button>
                         </div>
                     {% else %}
-                        <a href="/login" class="hidden sm:inline-flex text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#1F4D3E] dark:hover:text-[#E8DCC4] transition px-3.5 py-2 rounded-full hover:bg-slate-100 dark:hover:bg-[#181B1F] shrink-0 whitespace-nowrap">Sign in</a>
-                        <a href="/register" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs font-bold bg-[#1F4D3E] text-white hover:bg-[#16392E] dark:bg-[#1F4D3E] dark:hover:bg-[#28624F] shadow-sm shadow-[#1F4D3E]/20 transition shrink-0 whitespace-nowrap">
-                            <span>Explore Funding</span>
-                            <svg class="w-3.5 h-3.5 ml-1.5 text-[#E8DCC4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <a href="/login" class="hidden sm:inline-flex items-center text-[0.875rem] font-bold text-slate-800 dark:text-slate-100 hover:text-[#1F4E5F] dark:hover:text-[#F5CA7A] transition px-4 py-2 rounded-full hover:bg-slate-100 dark:hover:bg-[#181B1F] shrink-0 whitespace-nowrap min-h-[2.75rem]">Log in</a>
+                        <a href="/register" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-[0.875rem] font-bold bg-[#1F4E5F] text-white hover:bg-[#173B48] dark:bg-[#1F4E5F] dark:hover:bg-[#29657B] shadow-sm transition shrink-0 whitespace-nowrap min-h-[2.75rem]">
+                            <span>Create free account</span>
+                            <svg class="w-4 h-4 ml-1.5 text-[#F5CA7A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
                     {% endif %}
 
-                    <!-- Dark / Light Theme Toggle Button (Desktop & Tablet; on Mobile, available inside drawer to preserve Navbar space) -->
-                    <button id="themeToggleBtn" onclick="toggleThemeMode()" class="hidden sm:flex p-2 sm:p-2.5 rounded-full text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-amber-300 dark:hover:bg-[#181B1F] transition border border-slate-200 dark:border-[#2D333B] shrink-0 min-h-[40px] min-w-[40px] sm:min-h-[44px] sm:min-w-[44px] items-center justify-center" title="Toggle Light / Dark Theme" aria-label="Toggle theme">
+                    <!-- Dark / Light Theme Toggle Button (Always visible on Landing & Desktop/Tablet) -->
+                    <button id="themeToggleBtn" onclick="toggleThemeMode()" class="{% if user and not is_landing_page %}hidden sm:flex{% else %}flex{% endif %} p-2.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-amber-300 dark:hover:bg-[#181B1F] transition border border-slate-200 dark:border-[#2D333B] shrink-0 min-h-[2.75rem] min-w-[2.75rem] items-center justify-center" title="Toggle Light / Dark Theme" aria-label="Toggle theme">
                         <!-- Sun icon (shown when dark mode is active) -->
                         <svg id="themeSunIcon" class="w-5 h-5 hidden text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -279,7 +286,7 @@
                     </button>
 
                     <!-- Mobile Menu Hamburger Button (Always Visible & Interactive on Viewports < 1280px) -->
-                    <button onclick="toggleMobileNav()" id="mobileNavToggleBtn" class="xl:hidden p-2 sm:p-2.5 rounded-full text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-[#181B1F] transition border border-slate-200 dark:border-[#2D333B] shrink-0 min-h-[38px] min-w-[38px] sm:min-h-[44px] sm:min-w-[44px] flex items-center justify-center cursor-pointer z-50 active:scale-95" aria-label="Open navigation menu">
+                    <button onclick="toggleMobileNav()" id="mobileNavToggleBtn" class="xl:hidden p-2.5 rounded-full text-slate-700 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-[#181B1F] transition border border-slate-200 dark:border-[#2D333B] shrink-0 min-h-[2.75rem] min-w-[2.75rem] flex items-center justify-center cursor-pointer z-50 active:scale-95" aria-label="Open navigation menu">
                         <span class="sr-only">Open navigation menu</span>
                         <svg id="hamburgerIcon" class="w-5 h-5 block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -297,21 +304,29 @@
 
         <!-- Mobile Navigation Drawer -->
         <div id="mobileNavDrawer" class="hidden xl:hidden border-t border-slate-200 dark:border-[#2D333B] bg-white/98 dark:bg-[#181B1F]/98 backdrop-blur-xl px-4 pt-3 pb-6 space-y-3 relative z-40">
-            <div class="grid grid-cols-2 gap-2 text-xs font-bold text-slate-700 dark:text-slate-200 pt-2">
-                <a href="/" class="p-2.5 rounded-full bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-center hover:bg-slate-100 dark:hover:bg-[#2D333B] whitespace-nowrap">Home</a>
-                <a href="/destinations" class="p-2.5 rounded-full bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-center hover:bg-slate-100 dark:hover:bg-[#2D333B] whitespace-nowrap">Destinations</a>
-                <a href="/capabilities" class="p-2.5 rounded-full bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-center hover:bg-slate-100 dark:hover:bg-[#2D333B] whitespace-nowrap">AI Capabilities</a>
-                <a href="/why-grantfinder" class="p-2.5 rounded-full bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-center hover:bg-slate-100 dark:hover:bg-[#2D333B] whitespace-nowrap">Why GrantFinder</a>
-                <a href="/verified-portals" class="p-2.5 rounded-full bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-center hover:bg-slate-100 dark:hover:bg-[#2D333B] whitespace-nowrap">Verified Portals</a>
-                <a href="/faq" class="p-2.5 rounded-full bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-center hover:bg-slate-100 dark:hover:bg-[#2D333B] whitespace-nowrap">FAQ</a>
-                <a href="/ai-assistant" class="col-span-2 p-2.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 text-center font-bold hover:bg-emerald-100 whitespace-nowrap flex items-center justify-center space-x-1.5">
-                    <svg class="w-4 h-4 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <div class="grid grid-cols-2 gap-2 text-[0.875rem] font-bold text-slate-700 dark:text-slate-200 pt-2">
+                <a href="{{ app_home_url }}" class="p-2.5 min-h-[2.75rem] flex items-center justify-center rounded-full bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-center hover:bg-slate-100 dark:hover:bg-[#2D333B] whitespace-nowrap">{{ 'Dashboard' if verified_session else 'Home' }}</a>
+                <a href="/destinations" class="p-2.5 min-h-[2.75rem] flex items-center justify-center rounded-full bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-center hover:bg-slate-100 dark:hover:bg-[#2D333B] whitespace-nowrap">Destinations</a>
+                <a href="/capabilities" class="p-2.5 min-h-[2.75rem] flex items-center justify-center rounded-full bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-center hover:bg-slate-100 dark:hover:bg-[#2D333B] whitespace-nowrap">AI Capabilities</a>
+                <a href="/why-grantfinder" class="p-2.5 min-h-[2.75rem] flex items-center justify-center rounded-full bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-center hover:bg-slate-100 dark:hover:bg-[#2D333B] whitespace-nowrap">Why GrantFinder</a>
+                <a href="/verified-portals" class="p-2.5 min-h-[2.75rem] flex items-center justify-center rounded-full bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-center hover:bg-slate-100 dark:hover:bg-[#2D333B] whitespace-nowrap">Verified Portals</a>
+                <a href="/faq" class="p-2.5 min-h-[2.75rem] flex items-center justify-center rounded-full bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] text-center hover:bg-slate-100 dark:hover:bg-[#2D333B] whitespace-nowrap">FAQ</a>
+                <a href="/ai-assistant" class="col-span-2 p-2.5 min-h-[2.75rem] rounded-full bg-[#1F4E5F]/10 dark:bg-[#1F4E5F]/35 border border-[#1F4E5F]/25 dark:border-[#C28C2A]/35 text-[#1F4E5F] dark:text-[#E8DCC4] text-center font-bold hover:bg-[#1F4E5F]/20 whitespace-nowrap flex items-center justify-center space-x-1.5">
+                    <svg class="w-4 h-4 text-[#1F4E5F] dark:text-[#C28C2A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                     <span>AI Assistant</span>
                 </a>
             </div>
 
             <div class="pt-3 border-t border-slate-100 dark:border-[#2D333B] flex flex-col gap-2">
-                {% if user %}
+                {% if is_landing_page and verified_session %}
+                    <a href="/app" class="inline-flex items-center justify-center space-x-2 text-center py-3 min-h-[2.75rem] rounded-full bg-[#1F4E5F] text-white font-bold text-[0.9375rem] shadow-xs hover:bg-[#173B48] transition">
+                        <span>Go to dashboard</span>
+                        <svg class="w-4 h-4 text-[#F5CA7A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                    <button onclick="handleLogout()" class="w-full text-center py-2.5 min-h-[2.75rem] rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 font-bold text-[0.875rem] transition">
+                        Sign Out
+                    </button>
+                {% elif user %}
                     <!-- User Profile Banner in Drawer -->
                     <div class="p-3 rounded-2xl bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] flex items-center justify-between">
                         <a href="/profile" class="flex items-center space-x-2.5 hover:opacity-85 transition">
@@ -370,27 +385,23 @@
                     </button>
 
                 {% else %}
-                    <a href="/register" class="inline-flex items-center justify-center space-x-2 text-center py-2.5 rounded-full bg-[#1F4D3E] text-white font-bold text-xs shadow-xs hover:bg-[#16392E] transition">
-                        <span>Explore Funding Opportunities</span>
-                        <svg class="w-3.5 h-3.5 text-[#E8DCC4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    <a href="/register" class="inline-flex items-center justify-center space-x-2 text-center py-3 min-h-[2.75rem] rounded-full bg-[#1F4E5F] text-white font-bold text-[0.9375rem] shadow-xs hover:bg-[#173B48] transition">
+                        <span>Create free account</span>
+                        <svg class="w-4 h-4 text-[#F5CA7A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
-                    <a href="/login" class="text-center py-2.5 rounded-full bg-slate-100 dark:bg-[#22272E] text-slate-900 dark:text-white font-bold text-xs hover:bg-slate-200 transition">Sign In to Account</a>
-                    <button onclick="toggleAdvisorWidget(); toggleMobileNav();" class="w-full text-center py-2.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 font-bold text-xs shadow-xs flex items-center justify-center space-x-2">
-                        <svg class="w-4 h-4 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
-                        <span>Ask a Question</span>
-                    </button>
-                    <a href="/register?role=student" class="inline-flex items-center justify-center space-x-1.5 text-center py-2.5 rounded-full bg-emerald-700 text-white font-bold text-xs shadow-xs hover:bg-emerald-800 transition">
+                    <a href="/login" class="inline-flex items-center justify-center text-center py-2.5 min-h-[2.75rem] rounded-full bg-slate-100 dark:bg-[#22272E] text-slate-900 dark:text-white font-bold text-[0.9375rem] hover:bg-slate-200 transition">Log in</a>
+                    <a href="/register?role=student" class="inline-flex items-center justify-center space-x-1.5 text-center py-2.5 min-h-[2.75rem] rounded-full bg-[#1F4E5F]/10 text-[#1F4E5F] dark:text-[#8ECAE0] font-bold text-[0.875rem] border border-[#1F4E5F]/25 hover:bg-[#1F4E5F]/20 transition">
                         <span>Student Scholarships Track</span>
-                        <svg class="w-3.5 h-3.5 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
-                    <a href="/register?role=founder" class="inline-flex items-center justify-center space-x-1.5 text-center py-2.5 rounded-full bg-white dark:bg-[#22272E] text-teal-800 dark:text-teal-300 font-bold text-xs border border-teal-300 dark:border-teal-700 hover:bg-teal-50 transition">
+                    <a href="/register?role=founder" class="inline-flex items-center justify-center space-x-1.5 text-center py-2.5 min-h-[2.75rem] rounded-full bg-white dark:bg-[#22272E] text-[#7C530D] dark:text-[#F5CA7A] font-bold text-[0.875rem] border border-[#C28C2A]/40 hover:bg-[#FAF0DD]/50 transition">
                         <span>Founder Grants Track</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
                 {% endif %}
 
                 <!-- Theme Toggle Button in Mobile Drawer -->
-                <button onclick="toggleThemeMode()" class="w-full text-center py-2.5 rounded-full bg-slate-100 dark:bg-[#22272E] hover:bg-slate-200 dark:hover:bg-[#2D333B] text-slate-700 dark:text-slate-200 font-bold text-xs border border-slate-200 dark:border-[#2D333B] transition flex items-center justify-center space-x-2">
+                <button onclick="toggleThemeMode()" class="w-full text-center py-2.5 min-h-[2.75rem] rounded-full bg-slate-100 dark:bg-[#22272E] hover:bg-slate-200 dark:hover:bg-[#2D333B] text-slate-700 dark:text-slate-200 font-bold text-[0.875rem] border border-slate-200 dark:border-[#2D333B] transition flex items-center justify-center space-x-2">
                     <svg class="w-4 h-4 text-slate-600 dark:text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                     </svg>
@@ -407,7 +418,7 @@
                 <div class="max-w-xl mx-auto my-24 p-8 rounded-3xl bg-white border border-slate-200 text-center shadow-lg">
                     <h2 class="text-2xl font-bold text-navy-900 mb-2">{{ error_title }}</h2>
                     <p class="text-slate-600 mb-6">{{ error_message }}</p>
-                    <a href="/" class="inline-flex px-5 py-2.5 rounded-full bg-brand-700 text-white text-xs font-bold hover:bg-brand-800 transition">Return to Home</a>
+                    <a href="{{ app_home_url }}" class="inline-flex items-center px-5 py-2.5 min-h-[2.75rem] rounded-full bg-[#1F4E5F] text-white text-[0.875rem] font-bold hover:bg-[#173B48] transition">Return to {{ 'Dashboard' if verified_session else 'Home' }}</a>
                 </div>
             {% endif %}
         {% endblock %}
@@ -501,8 +512,8 @@
         </div>
     </footer>
 
-    <!-- Floating GrantFinder Intelligence Trigger Button (Compact 44px FAB on Mobile, Capsule on Desktop) -->
-    {% if request.url.path != '/ai-assistant' %}
+    <!-- Floating GrantFinder Intelligence Trigger Button (Shown inside app & secondary pages; excluded on Landing / and /ai-assistant) -->
+    {% if request.url.path not in ('/ai-assistant', '/assistant', '/') %}
     <button id="advisorTriggerBtn" onclick="toggleAdvisorWidget()" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 p-2 sm:px-4 sm:py-2.5 rounded-full bg-[#181B1F]/90 hover:bg-[#181B1F] text-white border border-white/15 shadow-2xl backdrop-blur-md transition-all duration-300 group hover:scale-[1.03] active:scale-[0.98] cursor-pointer min-h-[44px] min-w-[44px] justify-center" title="GrantFinder Intelligence">
         <div class="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden bg-black/60 border border-white/20 shrink-0 flex items-center justify-center">
             <canvas id="floatingTriggerOrb" class="w-full h-full block rounded-full" width="64" height="64" aria-label="Liquid Chrome Intelligence Orb"></canvas>
@@ -568,7 +579,7 @@
     <script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onload="if(window.supabase){window.supabaseClient = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);}"></script>
     <script src="/static/js/liquid_orb.js?v=1.0"></script>
     <script src="/static/js/validation.js?v=1.0"></script>
-    <script src="/static/js/app.js?v=20261025_v36"></script>
+    <script src="/static/js/app.js?v=20261214_v37"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

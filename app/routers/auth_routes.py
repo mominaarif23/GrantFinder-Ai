@@ -25,6 +25,20 @@ from app.services.notification_service import (
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
+_AUTH_LOOP_PATHS = {"/login", "/register", "/verify-otp", "/forgot-password", "/reset-password", "/logout", "/"}
+
+def _safe_redirect_path(candidate: Optional[str], default: str = "/dashboard") -> str:
+    """Validate internal redirect targets to prevent open redirects or auth loops."""
+    if not candidate or not isinstance(candidate, str):
+        return default
+    cleaned = candidate.strip()
+    if not cleaned.startswith("/") or cleaned.startswith("//") or "\\" in cleaned:
+        return default
+    path_only = cleaned.split("?")[0].split("#")[0].rstrip("/") or "/"
+    if path_only in _AUTH_LOOP_PATHS:
+        return default
+    return cleaned
+
 @router.post("/register", status_code=status.HTTP_201_CREATED)
 def register(req: UserRegisterRequest, response: Response, background_tasks: BackgroundTasks):
     existing = get_user_by_email(req.email)
@@ -129,10 +143,11 @@ def login(req: UserLoginRequest, response: Response, background_tasks: Backgroun
             "token": token
         }
     
+    target_redirect = _safe_redirect_path(req.next, default="/dashboard")
     return {
         "success": True,
         "email_verified": True,
-        "redirect": "/dashboard",
+        "redirect": target_redirect,
         "message": "Login successful",
         "user": {
             "id": user["id"],

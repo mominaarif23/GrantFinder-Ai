@@ -142,11 +142,14 @@
 
     <!-- Curated Database List Table -->
     <div class="rounded-3xl bg-[#FFFFFF] dark:bg-[#111315] border border-[#E2E8F0]/35 p-6 sm:p-8 shadow-sm">
-        <div class="flex items-center justify-between mb-6 pb-3 border-b border-[#E2E8F0]/20">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-3 border-b border-[#E2E8F0]/20">
             <div>
                 <h3 class="text-lg font-bold text-[#111315] dark:text-[#F8F9FA]">Curated Repository Entries ({{ curated|length }})</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pre-seeded verified funding programs.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pre-seeded verified funding programs powering landing Open Now & searches.</p>
             </div>
+            <button type="button" id="syncSeedBtn" onclick="syncCuratedSeed()" class="px-4 py-2.5 min-h-[2.75rem] rounded-full bg-[#1F4E5F] hover:bg-[#173B48] text-white font-bold text-xs transition shadow-xs whitespace-nowrap cursor-pointer">
+                Sync / Seed Open Entries
+            </button>
         </div>
 
         <div class="overflow-x-auto">
@@ -269,6 +272,32 @@ async function handleAddCurated(e) {
     } finally {
         btn.disabled = false;
         btn.innerText = 'Save to Curated Database';
+    }
+}
+
+async function syncCuratedSeed() {
+    const btn = document.getElementById('syncSeedBtn');
+    if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Syncing...';
+    }
+    try {
+        const res = await fetch('/api/admin/curated/seed', { method: 'POST' });
+        const data = await res.json();
+        if (res.ok && data.success) {
+            const s = data.summary || {};
+            showToast(`Seed sync complete (Inserted: ${s.inserted || 0}, Updated: ${s.updated || 0})`, 'success');
+            setTimeout(() => window.location.reload(), 900);
+        } else {
+            showToast(data.detail || 'Could not sync curated entries', 'error');
+        }
+    } catch (err) {
+        showToast('Network error during seed sync', 'error');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerText = 'Sync / Seed Open Entries';
+        }
     }
 }
 

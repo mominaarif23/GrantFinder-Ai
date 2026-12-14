@@ -255,7 +255,15 @@ async function handleRegistrationOtpSubmit(e) {
             showToast('Email verified successfully! Welcome to GrantFinder AI.', 'success');
 
             setTimeout(() => {
-                window.location.href = data.redirect || '/onboarding';
+                const serverRedirect = data.redirect || '/onboarding';
+                if (serverRedirect === '/onboarding') {
+                    window.location.href = serverRedirect;
+                } else {
+                    const nextTarget = (typeof consumePostAuthNext === 'function')
+                        ? consumePostAuthNext('/app')
+                        : '/app';
+                    window.location.href = nextTarget;
+                }
             }, 800);
         } else {
             successBox.classList.add('hidden');

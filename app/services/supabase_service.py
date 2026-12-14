@@ -1,11 +1,13 @@
 import os
 import uuid
 import json
+import time
+import re
 import httpx
 import jwt
 import secrets
 import hashlib
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, date, timezone, timedelta
 from typing import Dict, Any, List, Optional
 from app.config import settings
 
@@ -19,6 +21,23 @@ _REGISTRATION_OTPS: Dict[str, Dict[str, Any]] = {}
 _PASSWORD_RESET_OTPS: Dict[str, Dict[str, Any]] = {}
 _USER_PROFILES: Dict[str, Dict[str, Any]] = {}
 _IN_APP_NOTIFICATIONS: Dict[str, List[Dict[str, Any]]] = {}
+_SAVED_OPPORTUNITIES: Dict[str, List[Dict[str, Any]]] = {}
+_EXTRA_CURATED_OPPORTUNITIES: List[Dict[str, Any]] = []
+
+# 15-minute (900s) in-memory cache for public landing page "Open Now" opportunities
+_OPEN_NOW_CACHE: Dict[str, Any] = {
+    "items": None,
+    "fetched_at": 0.0,
+    "date_str": "",
+    "ttl_seconds": 900
+}
+
+_EUROPEAN_COUNTRY_NAMES = {
+    "europe", "germany", "united kingdom", "uk", "france", "netherlands", "sweden",
+    "italy", "spain", "switzerland", "ireland", "norway", "finland", "denmark",
+    "austria", "belgium", "poland", "hungary", "czech republic", "portugal", "greece",
+    "turkey"
+}
 
 class SupabaseService:
     @property
@@ -871,9 +890,20 @@ class SupabaseService:
         return local_url
 
     def delete_avatar(self, user_id: str) -> bool:
-        """Delete avatar from Supabase Storage and fallback cache."""
+        """Delete avatar from Supabase Storage, local fallback files, and profile cache."""
         _USER_AVATARS[user_id] = ""
+        if user_id in _USER_PROFILES:
+            _USER_PROFILES[user_id]["avatar_url"] = ""
+
+        local_dir = os.path.join(os.path.dirname(__file__), "..", "static", "uploads", "avatars")
         for ext in ["png", "jpeg", "jpg", "webp"]:
+            local_filepath = os.path.join(local_dir, f"{user_id}_avatar.{ext}")
+            try:
+                if os.path.exists(local_filepath):
+                    os.remove(local_filepath)
+            except Exception:
+                pass
+
             target_path = f"{user_id}/avatar.{ext}"
             storage_url = f"{self.url}/storage/v1/object/avatars/{target_path}"
             headers = {
@@ -1128,7 +1158,7 @@ class SupabaseService:
         amount: Optional[str] = None,
         deadline: Optional[str] = None
     ) -> Dict[str, Any]:
-        """Save an opportunity into Supabase public.saved_opportunities."""
+        """Save an opportunity into Supabase public.saved_opportunities or in-memory fallback."""
         sid = str(uuid.uuid4())
         payload = {
             "id": sid,
@@ -1137,55 +1167,243 @@ class SupabaseService:
             "source_link": source_link or "https://example.com",
             "match_score": match_score
         }
-        with httpx.Client(timeout=8.0) as client:
-            res = client.post(
-                f"{self.url}/rest/v1/saved_opportunities",
-                json=payload,
-                headers=self.headers
-            )
-            res.raise_for_status()
-            data = res.json()
-            if data and len(data) > 0:
-                item = data[0]
-                item["opportunity_type"] = opportunity_type or "scholarship"
-                item["amount"] = amount or "Funded"
-                item["deadline"] = deadline or "Open"
-                return item
-            payload["opportunity_type"] = opportunity_type or "scholarship"
-            payload["amount"] = amount or "Funded"
-            payload["deadline"] = deadline or "Open"
-            payload["saved_date"] = datetime.now(timezone.utc).isoformat()
-            return payload
+        rich_item = {
+            **payload,
+            "name": opportunity_name,
+            "type": opportunity_type or "scholarship",
+            "opportunity_type": opportunity_type or "scholarship",
+            "amount": amount or "Funded",
+            "deadline": deadline or "Open",
+            "saved_date": datetime.now(timezone.utc).isoformat()
+        }
+        try:
+            with httpx.Client(timeout=5.0) as client:
+                res = client.post(
+                    f"{self.url}/rest/v1/saved_opportunities",
+                    json=payload,
+                    headers=self.headers
+                )
+                res.raise_for_status()
+                data = res.json()
+                if data and len(data) > 0:
+                    item = data[0]
+                    item["name"] = item.get("opportunity_name")
+                    item["opportunity_type"] = opportunity_type or "scholarship"
+                    item["type"] = opportunity_type or "scholarship"
+                    item["amount"] = amount or "Funded"
+                    item["deadline"] = deadline or "Open"
+                    return item
+        except Exception:
+            pass
+
+        _SAVED_OPPORTUNITIES.setdefault(user_id, []).insert(0, rich_item)
+        return rich_item
 
     def get_saved_opportunities(self, user_id: str) -> List[Dict[str, Any]]:
-        """Retrieve saved opportunities for a user from Supabase."""
-        with httpx.Client(timeout=8.0) as client:
-            res = client.get(
-                f"{self.url}/rest/v1/saved_opportunities?user_id=eq.{user_id}&order=saved_date.desc",
-                headers=self.headers
-            )
-            if res.status_code == 200:
-                items = res.json()
-                for it in items:
-                    it["name"] = it.get("opportunity_name")
-                    it["type"] = it.get("opportunity_type", "scholarship")
-                    it["amount"] = it.get("amount", "Funded")
-                    it["deadline"] = it.get("deadline", "Open")
-                return items
-            return []
+        """Retrieve saved opportunities for a user from Supabase or in-memory fallback."""
+        try:
+            with httpx.Client(timeout=5.0) as client:
+                res = client.get(
+                    f"{self.url}/rest/v1/saved_opportunities?user_id=eq.{user_id}&order=saved_date.desc",
+                    headers=self.headers
+                )
+                if res.status_code == 200:
+                    items = res.json()
+                    for it in items:
+                        it["name"] = it.get("opportunity_name")
+                        it["type"] = it.get("opportunity_type", "scholarship")
+                        it["amount"] = it.get("amount", "Funded")
+                        it["deadline"] = it.get("deadline", "Open")
+                    return items
+        except Exception:
+            pass
+        return list(_SAVED_OPPORTUNITIES.get(user_id, []))
 
     def delete_saved_opportunity(self, user_id: str, saved_id: str) -> bool:
-        """Delete saved opportunity from Supabase."""
-        with httpx.Client(timeout=8.0) as client:
-            res = client.delete(
-                f"{self.url}/rest/v1/saved_opportunities?id=eq.{saved_id}&user_id=eq.{user_id}",
-                headers=self.headers
-            )
-            return res.status_code in (200, 204)
+        """Delete saved opportunity from Supabase or in-memory fallback."""
+        if user_id in _SAVED_OPPORTUNITIES:
+            _SAVED_OPPORTUNITIES[user_id] = [
+                it for it in _SAVED_OPPORTUNITIES[user_id] if str(it.get("id")) != str(saved_id)
+            ]
+        try:
+            with httpx.Client(timeout=5.0) as client:
+                res = client.delete(
+                    f"{self.url}/rest/v1/saved_opportunities?id=eq.{saved_id}&user_id=eq.{user_id}",
+                    headers=self.headers
+                )
+                return res.status_code in (200, 204)
+        except Exception:
+            return True
 
     # ==========================================================================
     # Curated Opportunities (public.curated_opportunities)
     # ==========================================================================
+
+    @staticmethod
+    def invalidate_open_curated_cache() -> None:
+        """Invalidate the in-memory Open Now curated opportunities cache."""
+        _OPEN_NOW_CACHE["items"] = None
+        _OPEN_NOW_CACHE["fetched_at"] = 0.0
+        _OPEN_NOW_CACHE["date_str"] = ""
+
+    @staticmethod
+    def _parse_deadline_date(deadline_str: Optional[str]) -> Optional[date]:
+        """Parse an opportunity deadline string into a date object."""
+        if not deadline_str:
+            return None
+        s = str(deadline_str).strip()
+        iso_match = re.search(r"(\d{4})-(\d{1,2})-(\d{1,2})", s)
+        if iso_match:
+            try:
+                return date(int(iso_match.group(1)), int(iso_match.group(2)), int(iso_match.group(3)))
+            except ValueError:
+                pass
+        for fmt in ("%B %d, %Y", "%b %d, %Y", "%d %B %Y", "%d %b %Y", "%Y/%m/%d", "%m/%d/%Y"):
+            try:
+                return datetime.strptime(s, fmt).date()
+            except ValueError:
+                continue
+        return None
+
+    @staticmethod
+    def _load_local_curated_meta() -> Dict[str, Dict[str, Any]]:
+        """Load rich metadata (level_or_stage, category, domains, stages) from curated JSON."""
+        meta_map: Dict[str, Dict[str, Any]] = {}
+        try:
+            data_path = os.path.join(os.path.dirname(__file__), "..", "..", "data", "curated_opportunities.json")
+            if os.path.exists(data_path):
+                with open(data_path, "r", encoding="utf-8") as f:
+                    for it in json.load(f):
+                        key = (it.get("name") or "").strip().lower()
+                        if key:
+                            meta_map[key] = it
+        except Exception:
+            pass
+        return meta_map
+
+    @staticmethod
+    def _infer_level_or_stage(item: Dict[str, Any], meta: Optional[Dict[str, Any]] = None) -> str:
+        """Determine clear display label for degree level or startup stage."""
+        if meta and meta.get("level_or_stage"):
+            return meta["level_or_stage"]
+        if item.get("level_or_stage"):
+            return item["level_or_stage"]
+
+        opp_type = (item.get("opportunity_type") or item.get("type") or "scholarship").strip().lower()
+        text = f"{item.get('name', '')} {item.get('eligibility', '')} {item.get('category', '')}".lower()
+        if opp_type == "grant":
+            found = []
+            if any(k in text for k in ["idea", "concept"]):
+                found.append("Idea")
+            if any(k in text for k in ["prototype", "mvp", "early"]):
+                found.append("Prototype")
+            if any(k in text for k in ["launched", "growth", "scale", "export", "commercial"]):
+                found.append("Growth")
+            return " / ".join(found) + " Stage" if found else "Seed / Early Stage"
+        levels = []
+        if any(k in text for k in ["undergrad", "bachelor", "bs "]):
+            levels.append("Bachelor's")
+        if any(k in text for k in ["master", "ms", "mphil", "postgraduate"]):
+            levels.append("Master's")
+        if any(k in text for k in ["phd", "doctoral", "doctorate"]):
+            levels.append("PhD")
+        return " / ".join(levels) if levels else "Graduate & Research"
+
+    @staticmethod
+    def _infer_region_group(item: Dict[str, Any]) -> str:
+        """Determine region group for client-side filter chips (Pakistan, Europe, China)."""
+        country = (item.get("country") or "").strip().lower()
+        name = (item.get("name") or "").strip().lower()
+        if "pakistan" in country or any(k in name for k in ["pakistan", "peef", "hec", "ignite", "karandaaz", "pseb", "ehsaas", "nic "]):
+            return "Pakistan"
+        if "china" in country or any(k in name for k in ["china", "chinese", "csc", "tsinghua", "schwarzman"]):
+            return "China"
+        if country in _EUROPEAN_COUNTRY_NAMES or any(k in name for k in ["europe", "erasmus", "daad", "hungaricum", "chevening", "oxford", "eiffel", "france", "germany"]):
+            return "Europe"
+        return item.get("country") or "International"
+
+    def get_open_curated_opportunities(self, limit: int = 8) -> List[Dict[str, Any]]:
+        """
+        Return upcoming open curated opportunities (deadline >= today), ordered ascending by deadline.
+        Uses Supabase curated_opportunities directly with 15-minute in-memory caching.
+        Zero external AI or web search calls.
+        """
+        today = date.today()
+        today_str = today.isoformat()
+        now_ts = time.monotonic()
+
+        cached_items = _OPEN_NOW_CACHE.get("items")
+        if (
+            cached_items is not None
+            and _OPEN_NOW_CACHE.get("date_str") == today_str
+            and (now_ts - float(_OPEN_NOW_CACHE.get("fetched_at", 0.0))) < float(_OPEN_NOW_CACHE.get("ttl_seconds", 900))
+        ):
+            return [dict(item) for item in cached_items[:limit]]
+
+        meta_map = self._load_local_curated_meta()
+        raw_items: List[Dict[str, Any]] = []
+
+        try:
+            with httpx.Client(timeout=8.0) as client:
+                res = client.get(
+                    f"{self.url}/rest/v1/curated_opportunities?select=*&deadline=gte.{today_str}&order=deadline.asc&limit={max(limit, 8)}",
+                    headers=self.headers
+                )
+                if res.status_code == 200:
+                    raw_items = res.json()
+        except Exception:
+            raw_items = []
+
+        # Fallback to local JSON only if Supabase returned nothing or is unreachable
+        if not raw_items:
+            try:
+                data_path = os.path.join(os.path.dirname(__file__), "..", "..", "data", "curated_opportunities.json")
+                if os.path.exists(data_path):
+                    with open(data_path, "r", encoding="utf-8") as f:
+                        raw_items = json.load(f)
+            except Exception:
+                raw_items = []
+
+        open_list: List[Dict[str, Any]] = []
+        for raw in raw_items:
+            d_date = self._parse_deadline_date(raw.get("deadline"))
+            if d_date is None or d_date < today:
+                continue
+
+            item = dict(raw)
+            name_key = (item.get("name") or "").strip().lower()
+            meta = meta_map.get(name_key)
+
+            opp_type = (item.get("opportunity_type") or item.get("type") or "scholarship").strip().lower()
+            if opp_type not in ("scholarship", "grant"):
+                opp_type = "scholarship"
+
+            days_left = (d_date - today).days
+            days_left_label = "Closes today" if days_left == 0 else ("1 day left" if days_left == 1 else f"{days_left} days left")
+
+            item["type"] = opp_type
+            item["type_label"] = "Startup grant" if opp_type == "grant" else "Scholarship"
+            item["category"] = (meta and meta.get("category")) or item.get("category") or "Institutional Funding"
+            item["level_or_stage"] = self._infer_level_or_stage(item, meta)
+            item["region_group"] = self._infer_region_group(item)
+            item["days_left"] = days_left
+            item["days_left_label"] = days_left_label
+            item["is_urgent"] = days_left <= 14
+            item["_sort_date"] = d_date
+            item["source_link"] = item.get("source_link") or "https://www.hec.gov.pk"
+            open_list.append(item)
+
+        open_list.sort(key=lambda x: (x["_sort_date"], str(x.get("name", ""))))
+        cleaned_list = []
+        for it in open_list[:max(limit, 8)]:
+            it.pop("_sort_date", None)
+            cleaned_list.append(it)
+
+        _OPEN_NOW_CACHE["items"] = cleaned_list
+        _OPEN_NOW_CACHE["fetched_at"] = now_ts
+        _OPEN_NOW_CACHE["date_str"] = today_str
+
+        return [dict(item) for item in cleaned_list[:limit]]
 
     def list_curated_opportunities(
         self,
@@ -1197,7 +1415,11 @@ class SupabaseService:
         if track and track.lower() != "all":
             query_params.append(f"opportunity_type=eq.{track.lower()}")
         if country and country.lower() != "all":
-            query_params.append(f"country=in.({country},International)")
+            c_lower = country.strip().lower()
+            allowed_countries = [country, "International"]
+            if c_lower in _EUROPEAN_COUNTRY_NAMES:
+                allowed_countries.append("Europe")
+            query_params.append(f"country=in.({','.join(allowed_countries)})")
 
         qs = "&".join(query_params)
         try:
@@ -1234,7 +1456,8 @@ class SupabaseService:
                             c_item = (item.get("country") or "").lower()
                             c_req = country.lower()
                             if c_item not in (c_req, "international", "global") and c_req not in c_item:
-                                continue
+                                if not (c_req in _EUROPEAN_COUNTRY_NAMES and c_item == "europe"):
+                                    continue
                         filtered.append(dict(item))
                     return filtered
         except Exception:
@@ -1243,7 +1466,7 @@ class SupabaseService:
         return []
 
     def add_curated_opportunity(self, data: Dict[str, Any]) -> Dict[str, Any]:
-        """Add a curated opportunity into Supabase."""
+        """Add a curated opportunity into Supabase or in-memory fallback."""
         cid = str(uuid.uuid4())
         payload = {
             "id": cid,
@@ -1255,24 +1478,111 @@ class SupabaseService:
             "eligibility": data.get("eligibility", "General"),
             "source_link": data.get("source_link", "https://example.com")
         }
-        with httpx.Client(timeout=8.0) as client:
-            res = client.post(
-                f"{self.url}/rest/v1/curated_opportunities",
-                json=payload,
-                headers=self.headers
-            )
-            res.raise_for_status()
-            d = res.json()
-            return d[0] if d else payload
+        try:
+            with httpx.Client(timeout=5.0) as client:
+                res = client.post(
+                    f"{self.url}/rest/v1/curated_opportunities",
+                    json=payload,
+                    headers=self.headers
+                )
+                res.raise_for_status()
+                d = res.json()
+                self.invalidate_open_curated_cache()
+                return d[0] if d else payload
+        except Exception:
+            _EXTRA_CURATED_OPPORTUNITIES.append(dict(payload))
+            self.invalidate_open_curated_cache()
+            return payload
 
     def delete_curated_opportunity(self, opp_id: str) -> bool:
-        """Delete curated opportunity from Supabase."""
-        with httpx.Client(timeout=8.0) as client:
-            res = client.delete(
-                f"{self.url}/rest/v1/curated_opportunities?id=eq.{opp_id}",
-                headers=self.headers
-            )
-            return res.status_code in (200, 204)
+        """Delete curated opportunity from Supabase or in-memory fallback."""
+        global _EXTRA_CURATED_OPPORTUNITIES
+        _EXTRA_CURATED_OPPORTUNITIES = [
+            it for it in _EXTRA_CURATED_OPPORTUNITIES if str(it.get("id")) != str(opp_id)
+        ]
+        self.invalidate_open_curated_cache()
+        try:
+            with httpx.Client(timeout=5.0) as client:
+                res = client.delete(
+                    f"{self.url}/rest/v1/curated_opportunities?id=eq.{opp_id}",
+                    headers=self.headers
+                )
+                return res.status_code in (200, 204)
+        except Exception:
+            return True
+
+    def sync_curated_opportunities_from_file(self) -> Dict[str, Any]:
+        """Upsert curated opportunities from curated_opportunities.json directly into Supabase."""
+        data_path = os.path.join(os.path.dirname(__file__), "..", "..", "data", "curated_opportunities.json")
+        if not os.path.exists(data_path):
+            return {"connected": False, "inserted": 0, "updated": 0, "skipped": 0}
+
+        with open(data_path, "r", encoding="utf-8") as f:
+            seed_items = json.load(f)
+
+        inserted = 0
+        updated = 0
+        skipped = 0
+
+        try:
+            with httpx.Client(timeout=8.0) as client:
+                check_res = client.get(
+                    f"{self.url}/rest/v1/curated_opportunities?select=id,name,deadline,country,source_link,amount",
+                    headers=self.headers
+                )
+                if check_res.status_code != 200:
+                    return {"connected": False, "status_code": check_res.status_code, "inserted": 0, "updated": 0, "skipped": len(seed_items)}
+
+                existing = check_res.json() or []
+                existing_by_name = {(it.get("name") or "").strip().lower(): it for it in existing}
+
+                for item in seed_items:
+                    name_key = (item.get("name") or "").strip().lower()
+                    payload = {
+                        "name": item["name"],
+                        "opportunity_type": item.get("type") or item.get("opportunity_type", "scholarship"),
+                        "country": item.get("country", "Pakistan"),
+                        "amount": item.get("amount", "Funded"),
+                        "deadline": item.get("deadline"),
+                        "eligibility": item.get("eligibility", "General"),
+                        "source_link": item.get("source_link", "https://example.com")
+                    }
+                    if name_key in existing_by_name:
+                        ex = existing_by_name[name_key]
+                        needs_update = (
+                            ex.get("deadline") != payload["deadline"]
+                            or ex.get("country") != payload["country"]
+                            or ex.get("source_link") != payload["source_link"]
+                            or ex.get("amount") != payload["amount"]
+                        )
+                        if needs_update and ex.get("id"):
+                            res = client.patch(
+                                f"{self.url}/rest/v1/curated_opportunities?id=eq.{ex['id']}",
+                                json=payload,
+                                headers=self.headers
+                            )
+                            if res.status_code in (200, 204):
+                                updated += 1
+                            else:
+                                skipped += 1
+                        else:
+                            skipped += 1
+                    else:
+                        insert_payload = {"id": str(uuid.uuid4()), **payload}
+                        res = client.post(
+                            f"{self.url}/rest/v1/curated_opportunities",
+                            json=insert_payload,
+                            headers=self.headers
+                        )
+                        if res.status_code in (200, 201):
+                            inserted += 1
+                        else:
+                            skipped += 1
+        except Exception as e:
+            return {"connected": False, "error": str(e), "inserted": 0, "updated": 0, "skipped": len(seed_items)}
+
+        self.invalidate_open_curated_cache()
+        return {"connected": True, "inserted": inserted, "updated": updated, "skipped": skipped}
 
     # ==========================================================================
     # Unified Notifications (public.notifications)

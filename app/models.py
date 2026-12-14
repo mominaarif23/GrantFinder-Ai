@@ -11,11 +11,13 @@ class UserRegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(..., min_length=6)
     role: str = Field(default="student", pattern="^(student|founder|admin)$")
+    next: Optional[str] = None
 
 class UserLoginRequest(BaseModel):
     email: EmailStr
     password: str
     remember_me: Optional[bool] = False
+    next: Optional[str] = None
 
 class VerifyOtpRequest(BaseModel):
     code: str = Field(..., min_length=6, max_length=6)

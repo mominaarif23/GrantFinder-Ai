@@ -3,7 +3,7 @@ import os
 from fastapi import APIRouter, Request, Response, Depends, HTTPException, status, BackgroundTasks
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 from app.auth import get_current_user_optional, get_current_user, require_admin, is_user_email_verified, create_access_token
 from app.db import (
     get_profile_by_user_id, get_user_notifications, get_saved_opportunities,
@@ -12,7 +12,8 @@ from app.db import (
     get_avatar_url, set_email_subscription, is_email_subscribed,
     verify_subscription_token, get_user_by_id, get_user_by_email, calculate_profile_completion_pct,
     verify_email_otp, get_latest_registration_otp, generate_registration_otp,
-    set_user_verified, verify_registration_otp
+    set_user_verified, verify_registration_otp,
+    get_open_curated_opportunities, sync_curated_opportunities_from_file
 )
 from app.models import CuratedOpportunityCreate
 from app.services.notification_service import send_optin_confirmation_email, send_registration_otp_email
@@ -23,15 +24,34 @@ templates = Jinja2Templates(directory=templates_dir)
 
 router = APIRouter(tags=["Frontend Views & Dashboards"])
 
+_AUTH_LOOP_PATHS = {"/login", "/register", "/verify-otp", "/forgot-password", "/reset-password", "/logout", "/"}
+
+def _safe_next_url(candidate: Optional[str], default: str = "/app") -> str:
+    """Validate internal redirect targets to prevent open redirects or auth loops."""
+    if not candidate or not isinstance(candidate, str):
+        return default
+    cleaned = candidate.strip()
+    if not cleaned.startswith("/") or cleaned.startswith("//") or "\\" in cleaned:
+        return default
+    path_only = cleaned.split("?")[0].split("#")[0].rstrip("/") or "/"
+    if path_only in _AUTH_LOOP_PATHS:
+        return default
+    return cleaned
+
 @router.get("/", response_class=HTMLResponse)
 def index_view(request: Request):
     user = get_current_user_optional(request)
+    is_verified_user = bool(user and is_user_email_verified(user))
     notifications = get_user_notifications(user["id"]) if user else []
     avatar = get_avatar_url(user["id"]) if user else None
+    open_opportunities = get_open_curated_opportunities(limit=8)
     return templates.TemplateResponse(request=request, name="index.html", context={
         "user": user,
+        "is_verified_user": is_verified_user,
+        "is_landing_page": True,
         "notifications": notifications,
-        "avatar_url": avatar
+        "avatar_url": avatar,
+        "open_opportunities": open_opportunities
     })
 
 @router.get("/destinations", response_class=HTMLResponse)
@@ -164,21 +184,23 @@ def bookmarks_deep_link(request: Request):
 
 @router.get("/login", response_class=HTMLResponse)
 def login_view(request: Request):
+    next_url = _safe_next_url(request.query_params.get("next"), default="/app")
     user = get_current_user_optional(request)
     if user:
         if not is_user_email_verified(user):
             return RedirectResponse(url="/verify-otp", status_code=302)
-        return RedirectResponse(url="/dashboard", status_code=302)
-    return templates.TemplateResponse(request=request, name="login.html", context={"user": None})
+        return RedirectResponse(url=next_url, status_code=302)
+    return templates.TemplateResponse(request=request, name="login.html", context={"user": None, "next_url": request.query_params.get("next", "")})
 
 @router.get("/register", response_class=HTMLResponse)
 def register_view(request: Request):
+    next_url = _safe_next_url(request.query_params.get("next"), default="/app")
     user = get_current_user_optional(request)
     if user:
         if not is_user_email_verified(user):
             return RedirectResponse(url="/verify-otp", status_code=302)
-        return RedirectResponse(url="/dashboard", status_code=302)
-    return templates.TemplateResponse(request=request, name="register.html", context={"user": None})
+        return RedirectResponse(url=next_url, status_code=302)
+    return templates.TemplateResponse(request=request, name="register.html", context={"user": None, "next_url": request.query_params.get("next", "")})
 
 @router.get("/verify-otp", response_class=HTMLResponse)
 def verify_otp_view(request: Request, background_tasks: BackgroundTasks):
@@ -252,23 +274,31 @@ def onboarding_view(request: Request):
         "avatar_url": avatar
     })
 
-@router.get("/dashboard")
-def dashboard_redirect(request: Request):
+def _dispatch_authenticated_app(request: Request, login_next: str = "/app") -> RedirectResponse:
     user = get_current_user_optional(request)
     if not user:
-        return RedirectResponse(url="/login", status_code=302)
+        target = f"/login?next={login_next}" if login_next and login_next != "/dashboard" else "/login"
+        return RedirectResponse(url=target, status_code=302)
     if not is_user_email_verified(user):
         return RedirectResponse(url="/verify-otp", status_code=302)
     if user.get("role") == "admin":
         return RedirectResponse(url="/admin", status_code=302)
-        
+
     profile = get_profile_by_user_id(user["id"])
     if not profile:
         return RedirectResponse(url="/onboarding", status_code=302)
-        
+
     if user.get("role") == "founder":
         return RedirectResponse(url="/dashboard/founder", status_code=302)
     return RedirectResponse(url="/dashboard/student", status_code=302)
+
+@router.get("/app")
+def app_entry_redirect(request: Request):
+    return _dispatch_authenticated_app(request, login_next="/app")
+
+@router.get("/dashboard")
+def dashboard_redirect(request: Request):
+    return _dispatch_authenticated_app(request, login_next="/dashboard")
 
 @router.get("/dashboard/student", response_class=HTMLResponse)
 def student_dashboard_view(request: Request):
@@ -355,6 +385,11 @@ def create_curated_entry(req: CuratedOpportunityCreate, admin_user: Dict[str, An
     data = req.model_dump()
     created = add_curated_opportunity(data)
     return {"success": True, "created": created}
+
+@router.post("/api/admin/curated/seed")
+def seed_curated_entries(admin_user: Dict[str, Any] = Depends(require_admin)):
+    summary = sync_curated_opportunities_from_file()
+    return {"success": True, "summary": summary}
 
 @router.delete("/api/admin/curated/{opp_id}")
 def remove_curated_entry(opp_id: str, admin_user: Dict[str, Any] = Depends(require_admin)):

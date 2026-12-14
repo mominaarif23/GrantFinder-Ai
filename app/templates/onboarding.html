@@ -767,7 +767,11 @@ async function handleFinishOnboarding() {
         if (res.ok && data.success) {
             btnText.innerText = 'Profile Ready! Redirecting...';
             setTimeout(() => {
-                window.location.href = data.redirect_url || '/dashboard';
+                const fallbackUrl = data.redirect_url || '/app';
+                const savedNext = (typeof consumePostAuthNext === 'function')
+                    ? consumePostAuthNext(fallbackUrl)
+                    : fallbackUrl;
+                window.location.href = (savedNext === '/app') ? fallbackUrl : savedNext;
             }, 600);
         } else {
             const err = data.detail || 'Could not complete profile setup. Please try again.';

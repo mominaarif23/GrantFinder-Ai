@@ -1,4 +1,12 @@
 :root {
+    --color-primary: #1F4E5F;
+    --color-primary-hover: #173B48;
+    --color-primary-soft: rgba(31, 78, 95, 0.12);
+    --color-primary-text: #1F4E5F;
+    --color-accent: #C28C2A;
+    --color-accent-hover: #A6751F;
+    --color-accent-soft: rgba(194, 140, 42, 0.16);
+    --color-accent-text: #7C530D;
     --color-obsidian-canvas: #111315;
     --color-obsidian-card: #181B1F;
     --color-obsidian-elevated: #22272E;
@@ -6,10 +14,149 @@
     --color-ivory-canvas: #F8F9FA;
     --color-ivory-card: #FFFFFF;
     --color-ivory-border: #E2E8F0;
-    --color-brand-forest: #1F4D3E;
-    --color-brand-forest-hover: #16392E;
-    --color-brand-bronze: #8E5624;
+    --color-brand-forest: #1F4E5F;
+    --color-brand-forest-hover: #173B48;
+    --color-brand-bronze: #C28C2A;
     --color-brand-champagne: #E8DCC4;
+}
+
+html.dark {
+    --color-primary: #1F4E5F;
+    --color-primary-hover: #29657B;
+    --color-primary-soft: rgba(31, 78, 95, 0.35);
+    --color-primary-text: #8ECAE0;
+    --color-accent: #C28C2A;
+    --color-accent-hover: #D9A03B;
+    --color-accent-soft: rgba(194, 140, 42, 0.22);
+    --color-accent-text: #F5CA7A;
+}
+
+/* ==============================================================================
+   Site-Wide Typographic Readability & Responsive Tap Targets (rem-based)
+   ============================================================================== */
+html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
+body {
+    font-size: 1rem !important;
+    line-height: 1.65 !important;
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+p, li, dd, dt, blockquote {
+    line-height: 1.65;
+}
+
+/* Eliminate sub-13px micro-text site-wide & enforce >= 14px secondary text */
+[class*="text-[9px]"],
+[class*="text-[10px]"],
+[class*="text-[11px]"],
+[class*="text-[12px]"] {
+    font-size: 0.8125rem !important;
+    line-height: 1.45 !important;
+}
+
+.text-xs {
+    font-size: 0.875rem !important;
+    line-height: 1.55 !important;
+}
+
+p.text-xs,
+label.text-xs,
+td.text-xs,
+.text-sm {
+    font-size: 0.9375rem !important;
+    line-height: 1.6 !important;
+}
+
+p.text-sm,
+main p:not([class*="text-"]) {
+    font-size: 1rem !important;
+    line-height: 1.65 !important;
+}
+
+/* Card Headings Minimum 17-18px (1.0625rem-1.125rem) */
+.card-prominent h3,
+.card-prominent h4,
+.opportunity-card h3,
+.opportunity-card h4,
+.portal-card h3,
+.portal-card h4,
+.dest-dossier-card h3,
+.dest-dossier-card h4 {
+    font-size: 1.0625rem;
+    line-height: 1.38;
+}
+
+/* Mobile-First Minimum Touch Targets (44px = 2.75rem) */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="number"],
+select,
+button[type="submit"],
+.open-filter-chip {
+    min-height: 2.75rem;
+}
+
+/* Filter Chips (CSS variable themed Light/Dark) */
+.open-filter-chip {
+    background-color: var(--color-ivory-card);
+    color: #1E293B;
+    border-color: #CBD5E1;
+}
+
+.open-filter-chip:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background-color: var(--color-primary-soft);
+}
+
+.open-filter-chip.is-active {
+    background-color: var(--color-primary) !important;
+    color: #FFFFFF !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 6px 16px -4px rgba(31, 78, 95, 0.35);
+}
+
+html.dark .open-filter-chip {
+    background-color: var(--color-obsidian-elevated);
+    color: #E2E8F0;
+    border-color: #373E47;
+}
+
+html.dark .open-filter-chip:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+    background-color: var(--color-accent-soft);
+}
+
+html.dark .open-filter-chip.is-active {
+    background-color: var(--color-primary) !important;
+    color: #FFFFFF !important;
+    border-color: #8ECAE0 !important;
+}
+
+/* Horizontal scrollbar hiding for mobile scrollable chip strip */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Light Mode WCAG AA Contrast Enforcement (>= 4.5:1) */
+html:not(.dark) .text-slate-400:not(.dark-panel *):not(footer *),
+html:not(.dark) .text-slate-500:not(.dark-panel *):not(footer *),
+html:not(.dark) [class*="text-[#6B7C72]"]:not(.dark-panel *):not(footer *),
+html:not(.dark) [class*="text-[#748D83]"]:not(.dark-panel *):not(footer *) {
+    color: #475569 !important;
 }
 
 /* Subtle academic scrollbar */
@@ -203,8 +350,8 @@ html:not(.dark) .card-prominent h4 {
 .feature-card:hover,
 [onclick*="chooseTrack"]:hover {
     transform: translateY(-4px) scale(1.01) !important;
-    box-shadow: 0 16px 30px -8px rgba(15, 23, 42, 0.08), 0 0 0 2px rgba(31, 77, 62, 0.25) !important;
-    border-color: #1F4D3E !important;
+    box-shadow: 0 16px 30px -8px rgba(15, 23, 42, 0.08), 0 0 0 2px rgba(31, 78, 95, 0.25) !important;
+    border-color: var(--color-primary) !important;
     background-color: #FAFAFA !important;
     z-index: 10;
 }
@@ -219,8 +366,8 @@ html.dark .feature-card:hover,
 html.dark [onclick*="chooseTrack"]:hover {
     transform: translateY(-4px) scale(1.01) !important;
     background-color: #22272E !important;
-    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8), 0 0 0 2px rgba(232, 220, 196, 0.25) !important;
-    border-color: #1F4D3E !important;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8), 0 0 0 2px rgba(194, 140, 42, 0.30) !important;
+    border-color: var(--color-accent) !important;
     z-index: 10;
 }
 
@@ -241,33 +388,33 @@ html.dark .destination-card {
 
 .destination-card.card-prominent:hover,
 .destination-card:hover {
-    border-color: #1F4D3E !important;
+    border-color: var(--color-primary) !important;
     background-color: #FAFAFA !important;
-    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 0 0 1.5px rgba(31, 77, 62, 0.35) !important;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 0 0 1.5px rgba(31, 78, 95, 0.35) !important;
     transform: translateY(-2px) !important;
 }
 
 html.dark .destination-card.card-prominent:hover,
 html.dark .destination-card:hover {
-    border-color: #E8DCC4 !important;
+    border-color: var(--color-accent) !important;
     background-color: #1F2429 !important;
-    box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.6), 0 0 0 1.5px rgba(232, 220, 196, 0.40) !important;
+    box-shadow: 0 12px 28px -5px rgba(0, 0, 0, 0.6), 0 0 0 1.5px rgba(194, 140, 42, 0.45) !important;
     transform: translateY(-2px) !important;
 }
 
 .destination-card.card-prominent.is-selected,
 .destination-card.is-selected {
-    border-color: #1F4D3E !important;
-    background-color: #F0F7F4 !important;
-    box-shadow: 0 14px 30px -6px rgba(31, 77, 62, 0.25), 0 0 0 2.5px #1F4D3E !important;
+    border-color: var(--color-primary) !important;
+    background-color: #EDF5F7 !important;
+    box-shadow: 0 14px 30px -6px rgba(31, 78, 95, 0.25), 0 0 0 2.5px #1F4E5F !important;
     transform: translateY(-3px) !important;
 }
 
 html.dark .destination-card.card-prominent.is-selected,
 html.dark .destination-card.is-selected {
-    border-color: #E8DCC4 !important;
-    background-color: #1D2522 !important;
-    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.8), 0 0 0 2.5px #E8DCC4 !important;
+    border-color: var(--color-accent) !important;
+    background-color: #16242B !important;
+    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.8), 0 0 0 2.5px #C28C2A !important;
     transform: translateY(-3px) !important;
 }
 
@@ -477,13 +624,13 @@ html.dark [class*="text-[#2D3748]"] {
 html.dark p,
 html.dark .text-slate-600,
 html.dark [class*="text-[#4A5D54]"] {
-    color: #94A3B8 !important;
+    color: #CBD5E1 !important;
 }
 
 html.dark .text-slate-500,
 html.dark .text-slate-400,
 html.dark [class*="text-[#6B7C72]"] {
-    color: #64748B !important;
+    color: #94A3B8 !important;
 }
 
 html.dark .text-brand-700,
@@ -698,15 +845,15 @@ html.theme-transition *::after {
 .hero-liquid-interactive {
     height: 100%;
     position: relative;
-    background: radial-gradient(circle at 10% 15%, rgba(31, 77, 62, 0.08) 0%, transparent 60%),
-                radial-gradient(circle at 90% 85%, rgba(232, 220, 196, 0.40) 0%, transparent 60%),
+    background: radial-gradient(circle at 10% 15%, rgba(31, 78, 95, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 90% 85%, rgba(194, 140, 42, 0.14) 0%, transparent 60%),
                 #FAFBF9;
     transition: background 400ms ease;
 }
 
 html.dark .hero-liquid-interactive {
-    background: radial-gradient(circle at 10% 15%, rgba(31, 77, 62, 0.20) 0%, transparent 60%),
-                radial-gradient(circle at 90% 85%, rgba(232, 220, 196, 0.08) 0%, transparent 60%),
+    background: radial-gradient(circle at 10% 15%, rgba(31, 78, 95, 0.25) 0%, transparent 60%),
+                radial-gradient(circle at 90% 85%, rgba(194, 140, 42, 0.10) 0%, transparent 60%),
                 #111315;
 }
 
@@ -717,14 +864,13 @@ html.dark .hero-liquid-interactive {
     inset: 0;
     pointer-events: none;
     z-index: 1;
-    opacity: 0.80;
+    opacity: 0.75;
     transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
     background: radial-gradient(
         640px circle at var(--hero-mouse-x, 42%) var(--hero-mouse-y, 52%),
-        rgba(31, 77, 62, 0.22) 0%,
-        rgba(42, 90, 77, 0.15) 25%,
-        rgba(212, 175, 55, 0.18) 48%,
-        rgba(232, 220, 196, 0.35) 70%,
+        rgba(31, 78, 95, 0.14) 0%,
+        rgba(194, 140, 42, 0.12) 45%,
+        rgba(232, 220, 196, 0.22) 70%,
         transparent 85%
     );
 }
@@ -733,9 +879,8 @@ html.dark .hero-liquid-interactive::before {
     opacity: 0.65;
     background: radial-gradient(
         700px circle at var(--hero-mouse-x, 42%) var(--hero-mouse-y, 52%),
-        rgba(31, 77, 62, 0.38) 0%,
-        rgba(31, 77, 62, 0.22) 30%,
-        rgba(232, 220, 196, 0.14) 55%,
+        rgba(31, 78, 95, 0.35) 0%,
+        rgba(194, 140, 42, 0.14) 45%,
         transparent 80%
     );
 }
@@ -842,8 +987,8 @@ html.dark textarea.input-valid {
 
 /* Inline Field Error Message */
 .field-error-msg {
-    font-size: 0.725rem;
-    line-height: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
     font-weight: 600;
     color: #DC2626;
     margin-top: 0.325rem;

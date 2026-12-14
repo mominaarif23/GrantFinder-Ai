@@ -8,6 +8,7 @@ from app.services.supabase_service import supabase_service
 
 # In-memory analytics tracker for live session activity
 _SEARCH_LOGS: List[Dict[str, Any]] = []
+_SEED_SYNCED = False
 
 def init_db():
     """Initialize database connection to Supabase and seed baseline data."""
@@ -31,10 +32,19 @@ def init_db():
     # 1. Verify live connectivity to Supabase
     health = supabase_service.check_health_sync()
     
-    # 2. Seed curated opportunities if table is empty
+    # 2. Seed/refresh curated opportunities in Supabase when connected
+    global _SEED_SYNCED
     curated = supabase_service.list_curated_opportunities()
     if len(curated) == 0:
         seed_curated_data()
+    elif health.get("connected") and not _SEED_SYNCED:
+        _SEED_SYNCED = True
+        try:
+            open_curated = supabase_service.get_open_curated_opportunities(limit=20)
+            if len(open_curated) < 15:
+                supabase_service.sync_curated_opportunities_from_file()
+        except Exception:
+            pass
         
     # 3. Seed default admin user if not present
     admin_user = supabase_service.get_user_by_email("admin@grantfinder.ai")
@@ -177,6 +187,14 @@ def upsert_profile(
         extra_details=extra_details or existing.get("extra_details"),
         avatar_url=avatar_url if (avatar_url is not None and avatar_url != "") else existing.get("avatar_url")
     )
+
+def get_open_curated_opportunities(limit: int = 8) -> List[Dict[str, Any]]:
+    """Return cached upcoming open curated opportunities (deadline >= today) without AI/search calls."""
+    return supabase_service.get_open_curated_opportunities(limit=limit)
+
+def sync_curated_opportunities_from_file() -> Dict[str, int]:
+    """Synchronize curated opportunities from JSON seed into Supabase."""
+    return supabase_service.sync_curated_opportunities_from_file()
 
 def list_curated_opportunities(track: Optional[str] = None, country: Optional[str] = None) -> List[Dict[str, Any]]:
     """List curated opportunities from Supabase public.curated_opportunities."""

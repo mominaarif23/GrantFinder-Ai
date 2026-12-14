@@ -102,6 +102,50 @@ function showToast(message, type = 'info') {
 // Authentication Handlers & Password Utilities
 // ==============================================================================
 
+function capturePostAuthNext() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const paramNext = params.get('next');
+        const excluded = new Set(['/', '/login', '/register', '/verify-otp', '/forgot-password', '/reset-password', '/logout']);
+        if (paramNext && paramNext.startsWith('/') && !paramNext.startsWith('//')) {
+            const p = paramNext.split('?')[0].split('#')[0].replace(/\/$/, '') || '/';
+            if (!excluded.has(p)) {
+                sessionStorage.setItem('gf_post_auth_next', paramNext);
+                return paramNext;
+            }
+        }
+        if (document.referrer) {
+            const refUrl = new URL(document.referrer);
+            if (refUrl.origin === window.location.origin) {
+                const refPath = (refUrl.pathname || '/').replace(/\/$/, '') || '/';
+                if (!excluded.has(refPath)) {
+                    const combined = refUrl.pathname + (refUrl.search || '');
+                    sessionStorage.setItem('gf_post_auth_next', combined);
+                    return combined;
+                }
+            }
+        }
+        const existing = sessionStorage.getItem('gf_post_auth_next');
+        if (existing) return existing;
+    } catch (e) {}
+    return '/app';
+}
+
+function consumePostAuthNext(fallback = '/app') {
+    try {
+        const saved = sessionStorage.getItem('gf_post_auth_next');
+        sessionStorage.removeItem('gf_post_auth_next');
+        if (saved && saved.startsWith('/') && !saved.startsWith('//')) {
+            return saved;
+        }
+    } catch (e) {}
+    return fallback;
+}
+
+if (typeof window !== 'undefined' && (window.location.pathname === '/login' || window.location.pathname === '/register')) {
+    capturePostAuthNext();
+}
+
 function togglePasswordVisibility(inputId, toggleBtnId) {
     const input = document.getElementById(inputId);
     const btn = document.getElementById(toggleBtnId);
@@ -141,11 +185,13 @@ async function handleLoginSubmit(e) {
 
     const rememberChecked = document.getElementById('rememberMe')?.checked || false;
     const emailValue = document.getElementById('email').value.trim();
+    const nextTarget = capturePostAuthNext();
 
     const payload = {
         email: emailValue,
         password: document.getElementById('password').value,
-        remember_me: rememberChecked
+        remember_me: rememberChecked,
+        next: nextTarget
     };
 
     try {
@@ -171,9 +217,10 @@ async function handleLoginSubmit(e) {
                 return;
             }
 
+            const finalDest = consumePostAuthNext(data.redirect === '/dashboard' ? '/app' : (data.redirect || '/app'));
             showToast('Login successful. Redirecting...', 'success');
             setTimeout(() => {
-                window.location.href = data.redirect || '/dashboard';
+                window.location.href = finalDest;
             }, 500);
         } else {
             errorBox.innerText = data.detail || 'Invalid email or password.';
@@ -986,11 +1033,11 @@ function selectDestinationCountry(countryName) {
     const selected = cardId ? document.getElementById(cardId) : null;
     if (selected) {
         selected.classList.add('is-selected');
-        selected.style.backgroundColor = isDark ? '#1D2522' : '#F0F7F4';
-        selected.style.borderColor = isDark ? '#E8DCC4' : '#1F4D3E';
+        selected.style.backgroundColor = isDark ? '#16242B' : '#EDF5F7';
+        selected.style.borderColor = isDark ? '#C28C2A' : '#1F4E5F';
         selected.style.boxShadow = isDark 
-            ? '0 16px 36px -8px rgba(0, 0, 0, 0.8), 0 0 0 2.5px #E8DCC4' 
-            : '0 14px 30px -6px rgba(31, 77, 62, 0.25), 0 0 0 2.5px #1F4D3E';
+            ? '0 16px 36px -8px rgba(0, 0, 0, 0.8), 0 0 0 2.5px #C28C2A' 
+            : '0 14px 30px -6px rgba(31, 78, 95, 0.25), 0 0 0 2.5px #1F4E5F';
     }
 
     // If search country dropdown exists, update and trigger
