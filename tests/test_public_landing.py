@@ -226,13 +226,14 @@ def test_login_next_redirect_security_and_otp_preserved():
 
 
 def test_css_palette_and_rem_readability_rules():
-    """Verify custom.css enforces deep teal #1F4E5F, warm gold #C28C2A, rem readability floor, and 44px tap targets."""
+    """Verify custom.css preserves original #1F4D3E / #8E5624 palette, 65% opacity, rem readability floor, and 44px tap targets."""
     css_path = os.path.join(os.path.dirname(__file__), "..", "app", "static", "css", "custom.css")
     with open(css_path, "r", encoding="utf-8") as f:
         css = f.read()
 
-    assert "--color-primary: #1F4E5F;" in css
-    assert "--color-accent: #C28C2A;" in css
+    assert "--color-primary: #1F4D3E;" in css
+    assert "--color-accent: #8E5624;" in css
+    assert "opacity: 0.65 !important;" in css
     assert "font-size: 1rem !important;" in css
     assert "line-height: 1.65 !important;" in css
     assert "font-size: 0.8125rem !important;" in css

@@ -1033,11 +1033,11 @@ function selectDestinationCountry(countryName) {
     const selected = cardId ? document.getElementById(cardId) : null;
     if (selected) {
         selected.classList.add('is-selected');
-        selected.style.backgroundColor = isDark ? '#16242B' : '#EDF5F7';
-        selected.style.borderColor = isDark ? '#C28C2A' : '#1F4E5F';
+        selected.style.backgroundColor = isDark ? '#1D2522' : '#F0F7F4';
+        selected.style.borderColor = isDark ? '#E8DCC4' : '#1F4D3E';
         selected.style.boxShadow = isDark 
-            ? '0 16px 36px -8px rgba(0, 0, 0, 0.8), 0 0 0 2.5px #C28C2A' 
-            : '0 14px 30px -6px rgba(31, 78, 95, 0.25), 0 0 0 2.5px #1F4E5F';
+            ? '0 16px 36px -8px rgba(0, 0, 0, 0.8), 0 0 0 2.5px #E8DCC4' 
+            : '0 14px 30px -6px rgba(31, 77, 62, 0.25), 0 0 0 2.5px #1F4D3E';
     }
 
     // If search country dropdown exists, update and trigger

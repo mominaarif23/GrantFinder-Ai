@@ -5,7 +5,7 @@
 {% block content %}
 <div class="space-y-20 pb-24">
 
-    <!-- 1. Hero Section: Full-Width Split (Deep Teal & Warm Gold Editorial Architecture) -->
+    <!-- 1. Hero Section: Full-Width Split (Editorial Botanical Green & Champagne Gold Architecture) -->
     <section id="heroSection" class="relative w-full overflow-hidden min-h-0 lg:min-h-[720px] xl:min-h-[780px] border-b border-slate-200 dark:border-[#2D333B] bg-[#FAFBF9] dark:bg-[#111315]">
         <div class="grid grid-cols-1 lg:grid-cols-2 items-stretch w-full min-h-0 lg:min-h-[720px] xl:min-h-[780px]">
 
@@ -13,8 +13,8 @@
             <div id="heroEditorialCol" class="hero-liquid-interactive w-full h-full min-h-0 lg:min-h-[720px] xl:min-h-[780px] px-5 sm:px-10 md:px-14 lg:px-12 xl:px-16 2xl:px-20 py-12 sm:py-16 lg:py-20 flex flex-col justify-center order-1 text-left">
                 <!-- Eyebrow Pill -->
                 <div class="flex flex-wrap items-center gap-2 mb-5">
-                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full text-[0.8125rem] font-bold bg-[#1F4E5F]/10 dark:bg-[#1F4E5F]/35 border border-[#1F4E5F]/25 dark:border-[#C28C2A]/40 text-[#1F4E5F] dark:text-[#F5CA7A] shadow-2xs">
-                        <svg class="w-4 h-4 text-[#C28C2A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full text-[0.8125rem] font-bold bg-[#1F4D3E]/10 dark:bg-[#1F4D3E]/30 border border-[#1F4D3E]/20 dark:border-[#E8DCC4]/30 text-[#1F4D3E] dark:text-[#E8DCC4] shadow-2xs">
+                        <svg class="w-4 h-4 text-[#1F4D3E] dark:text-[#E8DCC4] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                         <span class="tracking-[0.12em] uppercase">GrantFinder Intelligence</span>
                     </div>
                 </div>
@@ -22,7 +22,7 @@
                 <!-- Hero Heading (32px–40px on desktop via rem units) -->
                 <h1 class="font-['Lexend'] text-[2rem] sm:text-[2.25rem] lg:text-[2.375rem] xl:text-[2.5rem] font-extrabold leading-[1.15] tracking-tight text-slate-900 dark:text-white mb-5">
                     <span class="block">Funded by Merit,</span>
-                    <span class="block font-semibold text-[#1F4E5F] dark:text-[#8ECAE0] mt-1">Empowered by Intelligence</span>
+                    <span class="block font-light text-[#1F4D3E] dark:text-[#E8DCC4]/90 tracking-normal mt-1">Empowered by Intelligence</span>
                 </h1>
 
                 <!-- Body Copy (16px–18px, 1.65 line-height) -->
@@ -33,38 +33,38 @@
                 <!-- Dual CTAs (44px+ Mobile Tap Targets) -->
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
                     {% if is_verified_user %}
-                        <a href="/app" class="inline-flex items-center justify-center sm:justify-between px-7 py-3.5 min-h-[2.75rem] rounded-full bg-[#1F4E5F] hover:bg-[#173B48] text-white font-bold text-[0.9375rem] shadow-lg shadow-[#1F4E5F]/25 transition-all duration-300 group active:scale-[0.98]">
+                        <a href="/app" class="inline-flex items-center justify-center sm:justify-between px-7 py-3.5 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] dark:bg-white dark:hover:bg-slate-100 text-white dark:text-[#111315] font-bold text-[0.9375rem] shadow-lg shadow-[#1F4D3E]/20 transition-all duration-300 group active:scale-[0.98]">
                             <span class="mr-3">Go to dashboard</span>
-                            <span class="w-7 h-7 rounded-full bg-[#173B48] text-[#F5CA7A] flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                            <span class="w-7 h-7 rounded-full bg-[#16392E] dark:bg-[#1F4D3E]/15 text-[#E8DCC4] dark:text-[#1F4D3E] flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                             </span>
                         </a>
                     {% else %}
-                        <a href="/register" class="inline-flex items-center justify-center sm:justify-between px-7 py-3.5 min-h-[2.75rem] rounded-full bg-[#1F4E5F] hover:bg-[#173B48] text-white font-bold text-[0.9375rem] shadow-lg shadow-[#1F4E5F]/25 transition-all duration-300 group active:scale-[0.98]">
+                        <a href="/register" class="inline-flex items-center justify-center sm:justify-between px-7 py-3.5 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] dark:bg-white dark:hover:bg-slate-100 text-white dark:text-[#111315] font-bold text-[0.9375rem] shadow-lg shadow-[#1F4D3E]/20 transition-all duration-300 group active:scale-[0.98]">
                             <span class="mr-3">Create free account</span>
-                            <span class="w-7 h-7 rounded-full bg-[#173B48] text-[#F5CA7A] flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                            <span class="w-7 h-7 rounded-full bg-[#16392E] dark:bg-[#1F4D3E]/15 text-[#E8DCC4] dark:text-[#1F4D3E] flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                             </span>
                         </a>
                     {% endif %}
                     <a href="#open-now" onclick="scrollToOpenNow(event)" class="inline-flex items-center justify-center px-7 py-3.5 min-h-[2.75rem] rounded-full bg-white dark:bg-[#181B1F] hover:bg-slate-50 dark:hover:bg-[#22272E] text-slate-900 dark:text-white font-bold text-[0.9375rem] border border-slate-300 dark:border-[#373E47] shadow-sm transition-all duration-300 active:scale-[0.98]">
                         <span>Browse open now</span>
-                        <svg class="w-4 h-4 ml-2 text-[#C28C2A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        <svg class="w-4 h-4 ml-2 text-[#1F4D3E] dark:text-[#E8DCC4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </a>
                 </div>
 
                 <!-- Verified Trust Badges Row (Minimum 14px secondary text) -->
                 <div class="flex flex-wrap items-center gap-2.5 text-[0.875rem] text-slate-700 dark:text-slate-200 font-medium pt-5 border-t border-slate-200/80 dark:border-white/10">
                     <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100 dark:bg-[#181B1F] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-100 shadow-2xs">
-                        <svg class="w-4 h-4 text-[#1F4E5F] dark:text-[#8ECAE0] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                         <span>$45M+ Indexed Grants</span>
                     </span>
                     <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100 dark:bg-[#181B1F] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-100 shadow-2xs">
-                        <svg class="w-4 h-4 text-[#C28C2A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        <svg class="w-4 h-4 text-[#1F4D3E] dark:text-[#E8DCC4] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                         <span>1,200+ Global Universities</span>
                     </span>
                     <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100 dark:bg-[#181B1F] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-100 shadow-2xs">
-                        <svg class="w-4 h-4 text-[#1F4E5F] dark:text-[#8ECAE0] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
                         <span>Verified Official Deadlines</span>
                     </span>
                 </div>
@@ -103,14 +103,14 @@
     <section id="open-now" class="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 scroll-mt-24">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b border-slate-200 dark:border-[#2D333B] gap-4">
             <div>
-                <span class="text-[0.875rem] font-bold uppercase tracking-wider text-[#1F4E5F] dark:text-[#F5CA7A]">Verified Active Deadlines</span>
+                <span class="text-[0.875rem] font-bold uppercase tracking-wider text-[#1F4D3E] dark:text-[#E8DCC4]">Verified Active Deadlines</span>
                 <h2 class="text-[1.5rem] sm:text-[1.75rem] font-extrabold text-slate-900 dark:text-white mt-1 leading-tight">Open now</h2>
                 <p class="text-[1rem] text-slate-600 dark:text-slate-300 mt-1.5 leading-[1.6]">
                     Live institutional scholarships and startup grants accepting applications right now — ordered by upcoming deadline.
                 </p>
             </div>
             <div class="text-[0.875rem] font-semibold text-slate-600 dark:text-slate-300 shrink-0">
-                Showing <span id="openNowVisibleCount" class="font-bold text-[#1F4E5F] dark:text-[#8ECAE0]">{{ open_opportunities|length if open_opportunities else 0 }}</span> upcoming opportunities
+                Showing <span id="openNowVisibleCount" class="font-bold text-[#1F4D3E] dark:text-[#E8DCC4]">{{ open_opportunities|length if open_opportunities else 0 }}</span> upcoming opportunities
             </div>
         </div>
 
@@ -146,11 +146,11 @@
                         <div>
                             <!-- Type Badge + Deadline Days Left Pill -->
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-[0.8125rem] font-bold {% if opp.type == 'grant' %}bg-[#FAF0DD] text-[#7C530D] border border-[#C28C2A]/40 dark:bg-[#C28C2A]/20 dark:text-[#F5CA7A] dark:border-[#C28C2A]/50{% else %}bg-[#EDF5F7] text-[#1F4E5F] border border-[#1F4E5F]/25 dark:bg-[#1F4E5F]/35 dark:text-[#8ECAE0] dark:border-[#8ECAE0]/30{% endif %}">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-[0.8125rem] font-bold {% if opp.type == 'grant' %}bg-[#F7EFE8] text-[#8E5624] border border-[#8E5624]/35 dark:bg-[#8E5624]/25 dark:text-[#E8DCC4] dark:border-[#E8DCC4]/40{% else %}bg-[#F2F7F4] text-[#1F4D3E] border border-[#1F4D3E]/25 dark:bg-[#1F4D3E]/35 dark:text-[#10B981] dark:border-[#10B981]/30{% endif %}">
                                     {{ opp.type_label }}
                                 </span>
 
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.8125rem] font-bold {% if opp.is_urgent %}bg-amber-100 text-amber-950 border border-amber-500 dark:bg-[#C28C2A]/25 dark:text-[#FDE68A] dark:border-[#F59E0B]/60{% else %}bg-slate-100 text-slate-700 border border-slate-200 dark:bg-[#22272E] dark:text-slate-200 dark:border-[#373E47]{% endif %}">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.8125rem] font-bold {% if opp.is_urgent %}bg-amber-100 text-amber-950 border border-amber-500 dark:bg-amber-900/40 dark:text-amber-200 dark:border-amber-500/60{% else %}bg-slate-100 text-slate-700 border border-slate-200 dark:bg-[#22272E] dark:text-slate-200 dark:border-[#373E47]{% endif %}">
                                     {% if opp.is_urgent %}
                                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                     {% endif %}
@@ -165,7 +165,7 @@
 
                             <!-- Country and Level or Stage (>= 14px) -->
                             <div class="flex items-start gap-2 text-[0.875rem] text-slate-700 dark:text-slate-300 font-medium leading-[1.55] mb-2">
-                                <svg class="w-4 h-4 text-[#1F4E5F] dark:text-[#8ECAE0] shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <svg class="w-4 h-4 text-[#1F4D3E] dark:text-[#10B981] shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                 <span>{{ opp.country }} &middot; {{ opp.level_or_stage }}</span>
                             </div>
 
@@ -176,7 +176,7 @@
 
                         <!-- View Link / Button (44px+ Tap Target) -->
                         <div class="pt-4 mt-4 border-t border-slate-200/80 dark:border-[#2D333B]">
-                            <button type="button" onclick="openGuestOpportunityModal('{{ opp.id }}')" class="w-full inline-flex items-center justify-between px-4 py-2.5 min-h-[2.75rem] rounded-full bg-slate-100 hover:bg-[#1F4E5F] text-[#1F4E5F] hover:text-white dark:bg-[#22272E] dark:hover:bg-[#1F4E5F] dark:text-[#F5CA7A] dark:hover:text-white font-bold text-[0.875rem] transition cursor-pointer group">
+                            <button type="button" onclick="openGuestOpportunityModal('{{ opp.id }}')" class="w-full inline-flex items-center justify-between px-4 py-2.5 min-h-[2.75rem] rounded-full bg-slate-100 hover:bg-[#1F4D3E] text-[#1F4D3E] hover:text-white dark:bg-[#22272E] dark:hover:bg-[#1F4D3E] dark:text-[#E8DCC4] dark:hover:text-white font-bold text-[0.875rem] transition cursor-pointer group">
                                 <span>View</span>
                                 <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                             </button>
@@ -194,7 +194,7 @@
                     <button type="button" onclick="filterOpenNow('all', document.querySelector('.open-filter-chip[data-filter=all]'))" class="px-5 py-2.5 min-h-[2.75rem] rounded-full bg-slate-100 dark:bg-[#22272E] text-slate-900 dark:text-white font-bold text-[0.875rem] border border-slate-300 dark:border-[#373E47] cursor-pointer">
                         Show all open opportunities
                     </button>
-                    <a href="{{ '/app' if is_verified_user else '/register' }}" class="inline-flex items-center px-6 py-2.5 min-h-[2.75rem] rounded-full bg-[#1F4E5F] hover:bg-[#173B48] text-white font-bold text-[0.875rem] transition">
+                    <a href="{{ '/app' if is_verified_user else '/register' }}" class="inline-flex items-center px-6 py-2.5 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] text-white font-bold text-[0.875rem] transition">
                         {{ 'Go to dashboard' if is_verified_user else 'Create free account' }}
                     </a>
                 </div>
@@ -202,14 +202,14 @@
         {% else %}
             <!-- Fewer than 3 open opportunities friendly empty state -->
             <div id="openNowEmptyState" class="rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-200 dark:border-[#2D333B] p-8 sm:p-12 text-center shadow-xs space-y-5">
-                <div class="w-12 h-12 rounded-2xl bg-[#EDF5F7] dark:bg-[#1F4E5F]/35 text-[#1F4E5F] dark:text-[#8ECAE0] flex items-center justify-center mx-auto">
+                <div class="w-12 h-12 rounded-2xl bg-[#F2F7F4] dark:bg-[#1F4D3E]/35 text-[#1F4D3E] dark:text-[#E8DCC4] flex items-center justify-center mx-auto">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                 </div>
                 <p class="text-[1.0625rem] sm:text-[1.125rem] font-semibold text-slate-800 dark:text-slate-100 max-w-xl mx-auto leading-[1.65]">
                     New opportunities are added regularly. Create an account to get alerts.
                 </p>
                 <div>
-                    <a href="{{ '/app' if is_verified_user else '/register' }}" class="inline-flex items-center justify-center px-7 py-3 min-h-[2.75rem] rounded-full bg-[#1F4E5F] hover:bg-[#173B48] text-white font-bold text-[0.9375rem] shadow-sm transition">
+                    <a href="{{ '/app' if is_verified_user else '/register' }}" class="inline-flex items-center justify-center px-7 py-3 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] text-white font-bold text-[0.9375rem] shadow-sm transition">
                         {{ 'Go to dashboard' if is_verified_user else 'Create free account' }}
                     </a>
                 </div>
@@ -221,11 +221,11 @@
     <section id="destinations" class="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-slate-200 dark:border-[#2D333B] gap-3">
             <div>
-                <span class="text-[0.875rem] font-bold uppercase tracking-wider text-[#1F4E5F] dark:text-[#F5CA7A]">Study &amp; Innovation Regions</span>
+                <span class="text-[0.875rem] font-bold uppercase tracking-wider text-[#1F4D3E] dark:text-[#E8DCC4]">Study &amp; Innovation Regions</span>
                 <h2 class="text-[1.5rem] sm:text-[1.75rem] font-extrabold text-slate-900 dark:text-white mt-1 leading-tight">Popular Funding Destinations</h2>
                 <p class="text-[1rem] text-slate-600 dark:text-slate-300 mt-1.5 leading-[1.6]">Click any country card below to explore regional programs and adapt the page atmosphere.</p>
             </div>
-            <a href="/destinations" class="text-[0.875rem] font-bold text-[#1F4E5F] dark:text-[#F5CA7A] hover:underline transition inline-flex items-center space-x-1.5 group min-h-[2.75rem]">
+            <a href="/destinations" class="text-[0.875rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:text-[#16392E] dark:hover:text-[#FAF6EE] hover:underline transition inline-flex items-center space-x-1.5 group min-h-[2.75rem]">
                 <span>Explore Full Destinations Directory</span>
                 <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
@@ -233,62 +233,62 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
             <div id="dest-card-pakistan" onclick="selectDestinationCountry('Pakistan')" class="card-prominent destination-card cursor-pointer p-5 rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-300 dark:border-[#373E47] shadow-sm group text-left transition">
-                <div class="w-10 h-10 rounded-full bg-[#1F4E5F] text-white font-bold text-[0.875rem] flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-xs">PK</div>
+                <div class="w-10 h-10 rounded-full bg-slate-900 dark:bg-[#22272E] text-white font-bold text-[0.875rem] flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-xs">PK</div>
                 <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem]">Pakistan</h4>
                 <p class="text-[0.875rem] text-slate-600 dark:text-slate-300 mt-1 leading-[1.55]">HEC, Ignite &amp; NIC Portals</p>
-                <span class="inline-flex items-center space-x-1 mt-3 text-[0.8125rem] font-bold text-[#1F4E5F] dark:text-[#F5CA7A]">
+                <span class="inline-flex items-center space-x-1 mt-3 text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4]">
                     <span>14+ Programs</span>
                     <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </span>
             </div>
 
             <div id="dest-card-united-kingdom" onclick="selectDestinationCountry('United Kingdom')" class="card-prominent destination-card cursor-pointer p-5 rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-300 dark:border-[#373E47] shadow-sm group text-left transition">
-                <div class="w-10 h-10 rounded-full bg-[#1F4E5F] text-white font-bold text-[0.875rem] flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-xs">UK</div>
+                <div class="w-10 h-10 rounded-full bg-slate-900 dark:bg-[#22272E] text-white font-bold text-[0.875rem] flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-xs">UK</div>
                 <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem]">United Kingdom</h4>
                 <p class="text-[0.875rem] text-slate-600 dark:text-slate-300 mt-1 leading-[1.55]">Chevening, Rhodes &amp; Oxford</p>
-                <span class="inline-flex items-center space-x-1 mt-3 text-[0.8125rem] font-bold text-[#1F4E5F] dark:text-[#F5CA7A]">
+                <span class="inline-flex items-center space-x-1 mt-3 text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4]">
                     <span>Fully Funded</span>
                     <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </span>
             </div>
 
             <div id="dest-card-united-states" onclick="selectDestinationCountry('United States')" class="card-prominent destination-card cursor-pointer p-5 rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-300 dark:border-[#373E47] shadow-sm group text-left transition">
-                <div class="w-10 h-10 rounded-full bg-[#1F4E5F] text-white font-bold text-[0.875rem] flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-xs">US</div>
+                <div class="w-10 h-10 rounded-full bg-slate-900 dark:bg-[#22272E] text-white font-bold text-[0.875rem] flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-xs">US</div>
                 <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem]">United States</h4>
                 <p class="text-[0.875rem] text-slate-600 dark:text-slate-300 mt-1 leading-[1.55]">Fulbright &amp; Y Combinator</p>
-                <span class="inline-flex items-center space-x-1 mt-3 text-[0.8125rem] font-bold text-[#1F4E5F] dark:text-[#F5CA7A]">
+                <span class="inline-flex items-center space-x-1 mt-3 text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4]">
                     <span>Pre-Seed &amp; MS</span>
                     <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </span>
             </div>
 
             <div id="dest-card-germany" onclick="selectDestinationCountry('Germany')" class="card-prominent destination-card cursor-pointer p-5 rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-300 dark:border-[#373E47] shadow-sm group text-left transition">
-                <div class="w-10 h-10 rounded-full bg-[#1F4E5F] text-white font-bold text-[0.875rem] flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-xs">DE</div>
+                <div class="w-10 h-10 rounded-full bg-slate-900 dark:bg-[#22272E] text-white font-bold text-[0.875rem] flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-xs">DE</div>
                 <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem]">Germany</h4>
                 <p class="text-[0.875rem] text-slate-600 dark:text-slate-300 mt-1 leading-[1.55]">DAAD &amp; Research Grants</p>
-                <span class="inline-flex items-center space-x-1 mt-3 text-[0.8125rem] font-bold text-[#1F4E5F] dark:text-[#F5CA7A]">
+                <span class="inline-flex items-center space-x-1 mt-3 text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4]">
                     <span>Tuition-Free</span>
                     <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </span>
             </div>
 
             <div id="dest-card-australia" onclick="selectDestinationCountry('Australia')" class="card-prominent destination-card cursor-pointer p-5 rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-300 dark:border-[#373E47] shadow-sm group text-left transition">
-                <div class="w-10 h-10 rounded-full bg-[#1F4E5F] text-white font-bold text-[0.875rem] flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-xs">AU</div>
+                <div class="w-10 h-10 rounded-full bg-slate-900 dark:bg-[#22272E] text-white font-bold text-[0.875rem] flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-xs">AU</div>
                 <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem]">Australia</h4>
                 <p class="text-[0.875rem] text-slate-600 dark:text-slate-300 mt-1 leading-[1.55]">Australia Awards Fellowships</p>
-                <span class="inline-flex items-center space-x-1 mt-3 text-[0.8125rem] font-bold text-[#1F4E5F] dark:text-[#F5CA7A]">
+                <span class="inline-flex items-center space-x-1 mt-3 text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4]">
                     <span>Govt Funded</span>
                     <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </span>
             </div>
 
             <div id="dest-card-global" onclick="selectDestinationCountry('Global')" class="card-prominent destination-card cursor-pointer p-5 rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-300 dark:border-[#373E47] shadow-sm group text-left transition">
-                <div class="w-10 h-10 rounded-full bg-[#C28C2A] text-[#111315] font-bold flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-xs">
+                <div class="w-10 h-10 rounded-full bg-slate-900 dark:bg-[#22272E] text-white font-bold flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-xs">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
                 <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem]">Global Programs</h4>
                 <p class="text-[0.875rem] text-slate-600 dark:text-slate-300 mt-1 leading-[1.55]">Erasmus, CSC &amp; MIT Solve</p>
-                <span class="inline-flex items-center space-x-1 mt-3 text-[0.8125rem] font-bold text-[#1F4E5F] dark:text-[#F5CA7A]">
+                <span class="inline-flex items-center space-x-1 mt-3 text-[0.8125rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4]">
                     <span>Worldwide</span>
                     <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </span>
@@ -300,11 +300,11 @@
     <section id="services" class="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-slate-200 dark:border-[#2D333B] text-left gap-3">
             <div>
-                <span class="text-[0.875rem] font-bold uppercase tracking-wider text-[#1F4E5F] dark:text-[#F5CA7A]">What We Do</span>
+                <span class="text-[0.875rem] font-bold uppercase tracking-wider text-[#1F4D3E] dark:text-[#E8DCC4]">What We Do</span>
                 <h2 class="text-[1.5rem] sm:text-[1.75rem] font-extrabold text-slate-900 dark:text-white mt-1 leading-tight">Everything You Need to Find and Apply</h2>
                 <p class="text-[1rem] text-slate-600 dark:text-slate-300 mt-1.5 leading-[1.6]">One place to discover verified opportunities, track deadlines, and draft strong applications.</p>
             </div>
-            <a href="/capabilities" class="text-[0.875rem] font-bold text-[#1F4E5F] dark:text-[#F5CA7A] hover:underline transition inline-flex items-center space-x-1.5 shrink-0 min-h-[2.75rem]">
+            <a href="/capabilities" class="text-[0.875rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:text-[#16392E] dark:hover:text-[#FAF6EE] hover:underline transition inline-flex items-center space-x-1.5 shrink-0 min-h-[2.75rem]">
                 <span>See All Features</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
@@ -312,7 +312,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div class="card-prominent p-6 rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-200 dark:border-[#2D333B] shadow-xs text-left">
-                <div class="w-11 h-11 rounded-full bg-[#EDF5F7] dark:bg-[#22272E] border border-[#1F4E5F]/20 dark:border-[#2D333B] flex items-center justify-center text-[#1F4E5F] dark:text-[#8ECAE0] mb-4">
+                <div class="w-11 h-11 rounded-full bg-[#1F4D3E]/10 dark:bg-[#22272E] border border-[#1F4D3E]/20 dark:border-[#2D333B] flex items-center justify-center text-[#1F4D3E] dark:text-[#E8DCC4] mb-4">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </div>
                 <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem] sm:text-[1.125rem] mb-2">Always Up to Date</h4>
@@ -322,7 +322,7 @@
             </div>
 
             <div class="card-prominent p-6 rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-200 dark:border-[#2D333B] shadow-xs text-left">
-                <div class="w-11 h-11 rounded-full bg-[#EDF5F7] dark:bg-[#22272E] border border-[#1F4E5F]/20 dark:border-[#2D333B] flex items-center justify-center text-[#1F4E5F] dark:text-[#8ECAE0] mb-4">
+                <div class="w-11 h-11 rounded-full bg-[#1F4D3E]/10 dark:bg-[#22272E] border border-[#1F4D3E]/20 dark:border-[#2D333B] flex items-center justify-center text-[#1F4D3E] dark:text-[#E8DCC4] mb-4">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
                 <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem] sm:text-[1.125rem] mb-2">Ranked for You</h4>
@@ -332,7 +332,7 @@
             </div>
 
             <div class="card-prominent p-6 rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-200 dark:border-[#2D333B] shadow-xs text-left">
-                <div class="w-11 h-11 rounded-full bg-[#FAF0DD] dark:bg-[#22272E] border border-[#C28C2A]/30 dark:border-[#2D333B] flex items-center justify-center text-[#7C530D] dark:text-[#F5CA7A] mb-4">
+                <div class="w-11 h-11 rounded-full bg-[#1F4D3E]/10 dark:bg-[#22272E] border border-[#1F4D3E]/20 dark:border-[#2D333B] flex items-center justify-center text-[#1F4D3E] dark:text-[#E8DCC4] mb-4">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                 </div>
                 <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem] sm:text-[1.125rem] mb-2">Application Essay Help</h4>
@@ -342,7 +342,7 @@
             </div>
 
             <div class="card-prominent p-6 rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-200 dark:border-[#2D333B] shadow-xs text-left">
-                <div class="w-11 h-11 rounded-full bg-[#FAF0DD] dark:bg-[#22272E] border border-[#C28C2A]/30 dark:border-[#2D333B] flex items-center justify-center text-[#7C530D] dark:text-[#F5CA7A] mb-4">
+                <div class="w-11 h-11 rounded-full bg-[#F7EFE8] dark:bg-[#22272E] border border-[#8E5624]/25 dark:border-[#2D333B] flex items-center justify-center text-[#8E5624] dark:text-[#E8DCC4] mb-4">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
                 </div>
                 <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem] sm:text-[1.125rem] mb-2">Grant Proposal Help</h4>
@@ -358,19 +358,19 @@
         <div class="rounded-3xl bg-white dark:bg-[#181B1F] border border-slate-200 dark:border-[#2D333B] p-6 sm:p-10 shadow-sm">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-5 text-left space-y-4">
-                    <span class="text-[0.875rem] font-bold uppercase tracking-wider text-[#1F4E5F] dark:text-[#F5CA7A]">Why GrantFinder</span>
+                    <span class="text-[0.875rem] font-bold uppercase tracking-wider text-[#1F4D3E] dark:text-[#E8DCC4]">Why GrantFinder</span>
                     <h2 class="text-[1.5rem] sm:text-[1.75rem] font-extrabold text-slate-900 dark:text-white leading-tight">Built for Merit and Clarity.</h2>
                     <p class="text-[1rem] text-slate-700 dark:text-slate-300 leading-[1.65]">
                         We bridge the gap between ambitious students, student founders, and verified funding bodies. No more dead links, expired deadlines, or guesswork.
                     </p>
                     <div class="pt-2 flex flex-wrap gap-3">
-                        <a href="{{ '/app' if is_verified_user else '/register' }}" class="inline-flex items-center px-6 py-3 min-h-[2.75rem] rounded-full bg-[#1F4E5F] hover:bg-[#173B48] text-white font-bold text-[0.9375rem] transition shadow-xs space-x-2">
+                        <a href="{{ '/app' if is_verified_user else '/register' }}" class="inline-flex items-center px-6 py-3 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] text-white font-bold text-[0.9375rem] transition shadow-xs space-x-2">
                             <span>{{ 'Go to dashboard' if is_verified_user else 'Create free account' }}</span>
-                            <svg class="w-4 h-4 text-[#F5CA7A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            <svg class="w-4 h-4 text-[#E8DCC4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
                         <a href="/why-grantfinder" class="inline-flex items-center px-6 py-3 min-h-[2.75rem] rounded-full bg-slate-100 dark:bg-[#22272E] hover:bg-slate-200 dark:hover:bg-[#2D333B] text-slate-900 dark:text-white font-bold text-[0.9375rem] transition border border-slate-200 dark:border-[#2D333B] space-x-2">
                             <span>Our Mission</span>
-                            <svg class="w-4 h-4 text-[#1F4E5F] dark:text-[#F5CA7A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            <svg class="w-4 h-4 text-[#1F4D3E] dark:text-[#E8DCC4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
                     </div>
                 </div>
@@ -378,7 +378,7 @@
                 <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
                     <div class="card-prominent p-5 rounded-2xl bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B]">
                         <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem] flex items-center space-x-2">
-                            <svg class="w-5 h-5 text-[#1F4E5F] dark:text-[#8ECAE0] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                             <span>Clear Explanations</span>
                         </h4>
                         <p class="text-[0.875rem] text-slate-700 dark:text-slate-300 mt-1.5 leading-[1.6]">Understand exactly why each scholarship or grant matches your degree, GPA, or venture stage.</p>
@@ -386,7 +386,7 @@
 
                     <div class="card-prominent p-5 rounded-2xl bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B]">
                         <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem] flex items-center space-x-2">
-                            <svg class="w-5 h-5 text-[#C28C2A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            <svg class="w-5 h-5 text-[#1F4D3E] dark:text-[#E8DCC4] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                             <span>Trusted Portals</span>
                         </h4>
                         <p class="text-[0.875rem] text-slate-700 dark:text-slate-300 mt-1.5 leading-[1.6]">Every listing links directly to verified institutional portals like HEC, Ignite, DAAD, and CSC.</p>
@@ -394,7 +394,7 @@
 
                     <div class="card-prominent p-5 rounded-2xl bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B]">
                         <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem] flex items-center space-x-2">
-                            <svg class="w-5 h-5 text-[#1F4E5F] dark:text-[#8ECAE0] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                             <span>Zero Search Noise</span>
                         </h4>
                         <p class="text-[0.875rem] text-slate-700 dark:text-slate-300 mt-1.5 leading-[1.6]">Expired programs are filtered automatically so you focus purely on live, open intakes.</p>
@@ -402,7 +402,7 @@
 
                     <div class="card-prominent p-5 rounded-2xl bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B]">
                         <h4 class="font-bold text-slate-900 dark:text-white text-[1.0625rem] flex items-center space-x-2">
-                            <svg class="w-5 h-5 text-[#C28C2A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            <svg class="w-5 h-5 text-[#8E5624] dark:text-[#E8DCC4] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                             <span>Deadline Alerts</span>
                         </h4>
                         <p class="text-[0.875rem] text-slate-700 dark:text-slate-300 mt-1.5 leading-[1.6]">Receive email and in-app reminders before critical fellowship or seed grant deadlines close.</p>
@@ -414,25 +414,25 @@
 
     <!-- 6. Bottom CTA Strip ("Sign up free to see your match score" -> "Get matched") -->
     <section class="max-w-7xl xl:max-w-[1360px] 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-        <div class="rounded-3xl bg-[#1F4E5F] dark:bg-[#132B34] text-white p-8 sm:p-12 shadow-xl border border-[#173B48] dark:border-[#2D333B] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-left dark-panel">
+        <div class="rounded-3xl bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 dark:from-[#111315] dark:via-[#181B1F] dark:to-[#111315] text-white p-8 sm:p-12 shadow-xl border border-slate-800 dark:border-[#2D333B] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-left dark-panel">
             <div>
-                <span class="inline-block text-[0.8125rem] font-extrabold uppercase tracking-wider text-[#111315] bg-[#C28C2A] px-3.5 py-1 rounded-full">
+                <span class="inline-block text-[0.8125rem] font-extrabold uppercase tracking-wider text-[#E8DCC4] bg-slate-900 border border-[#E8DCC4]/30 px-3.5 py-1 rounded-full">
                     Personalized Matching
                 </span>
                 <h2 class="text-[1.5rem] sm:text-[1.75rem] font-extrabold mt-3 text-white leading-tight">
                     Sign up free to see your match score
                 </h2>
-                <p class="text-[1rem] text-slate-100 mt-2 max-w-xl leading-[1.6]">
+                <p class="text-[1rem] text-slate-300 mt-2 max-w-xl leading-[1.6]">
                     Build your scholar or startup profile in 2 minutes to unlock personalized compatibility scores, deadline alerts, and AI application drafts.
                 </p>
             </div>
             {% if is_verified_user %}
-                <a href="/app" class="inline-flex items-center justify-center px-7 py-3.5 min-h-[2.75rem] rounded-full bg-white text-[#1F4E5F] hover:bg-slate-100 font-bold text-[0.9375rem] shadow-md transition shrink-0 space-x-2">
+                <a href="/app" class="inline-flex items-center justify-center px-7 py-3.5 min-h-[2.75rem] rounded-full bg-white text-[#1F4D3E] hover:bg-slate-100 font-bold text-[0.9375rem] shadow-md transition shrink-0 space-x-2">
                     <span>Go to dashboard</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </a>
             {% else %}
-                <a href="/register" class="inline-flex items-center justify-center px-7 py-3.5 min-h-[2.75rem] rounded-full bg-white text-[#1F4E5F] hover:bg-slate-100 font-bold text-[0.9375rem] shadow-md transition shrink-0 space-x-2">
+                <a href="/register" class="inline-flex items-center justify-center px-7 py-3.5 min-h-[2.75rem] rounded-full bg-white text-[#1F4D3E] hover:bg-slate-100 font-bold text-[0.9375rem] shadow-md transition shrink-0 space-x-2">
                     <span>Get matched</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </a>
@@ -444,10 +444,10 @@
     <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-slate-200 dark:border-[#2D333B] gap-3">
             <div>
-                <span class="text-[0.875rem] font-bold uppercase tracking-wider text-[#1F4E5F] dark:text-[#F5CA7A]">Questions</span>
+                <span class="text-[0.875rem] font-bold uppercase tracking-wider text-[#1F4D3E] dark:text-[#E8DCC4]">Questions</span>
                 <h2 class="text-[1.5rem] sm:text-[1.75rem] font-extrabold text-slate-900 dark:text-white mt-1 leading-tight">Frequently Asked Questions</h2>
             </div>
-            <a href="/faq" class="text-[0.875rem] font-bold text-[#1F4E5F] dark:text-[#F5CA7A] hover:underline transition inline-flex items-center space-x-1.5 shrink-0 min-h-[2.75rem]">
+            <a href="/faq" class="text-[0.875rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:text-[#16392E] hover:underline transition inline-flex items-center space-x-1.5 shrink-0 min-h-[2.75rem]">
                 <span>See All FAQs</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
@@ -500,7 +500,7 @@
         </div>
 
         <h3 id="modalOppTitle" class="text-[1.25rem] sm:text-[1.5rem] font-extrabold text-slate-900 dark:text-white leading-snug mb-2"></h3>
-        <p id="modalOppMeta" class="text-[0.9375rem] font-semibold text-[#1F4E5F] dark:text-[#8ECAE0] mb-5"></p>
+        <p id="modalOppMeta" class="text-[0.9375rem] font-semibold text-[#1F4D3E] dark:text-[#E8DCC4] mb-5"></p>
 
         <!-- Core Basic Info -->
         <div class="space-y-3 p-4 rounded-2xl bg-slate-50 dark:bg-[#22272E] border border-slate-200 dark:border-[#2D333B] mb-5 text-[0.9375rem]">
@@ -517,7 +517,7 @@
                 <p id="modalOppEligibility" class="text-slate-700 dark:text-slate-300 leading-[1.6]"></p>
             </div>
             <div class="pt-2">
-                <a id="modalOppSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 text-[0.875rem] font-bold text-[#1F4E5F] dark:text-[#F5CA7A] hover:underline min-h-[2.75rem]">
+                <a id="modalOppSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 text-[0.875rem] font-bold text-[#1F4D3E] dark:text-[#E8DCC4] hover:underline min-h-[2.75rem]">
                     <span>Visit Official Source Portal</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                 </a>
@@ -525,35 +525,35 @@
         </div>
 
         <!-- Locked Member Actions -->
-        <div class="rounded-2xl border border-[#C28C2A]/45 bg-[#FAF0DD]/40 dark:bg-[#C28C2A]/10 p-5 space-y-3">
+        <div class="rounded-2xl border border-[#8E5624]/30 bg-[#FAF6EE]/60 dark:bg-[#8E5624]/10 p-5 space-y-3">
             <div class="flex items-center space-x-2">
-                <svg class="w-5 h-5 text-[#7C530D] dark:text-[#F5CA7A] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <svg class="w-5 h-5 text-[#8E5624] dark:text-[#E8DCC4] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                 <span class="text-[0.9375rem] font-extrabold text-slate-900 dark:text-white">Member-Only Tools (Locked)</span>
             </div>
             <ul class="space-y-2 text-[0.875rem] text-slate-700 dark:text-slate-200 leading-[1.55]">
                 <li class="flex items-center space-x-2">
-                    <span class="w-2 h-2 rounded-full bg-[#C28C2A] shrink-0"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#8E5624] dark:bg-[#E8DCC4] shrink-0"></span>
                     <span><strong>Personalized Match Score:</strong> See your exact % compatibility and eligibility breakdown.</span>
                 </li>
                 <li class="flex items-center space-x-2">
-                    <span class="w-2 h-2 rounded-full bg-[#C28C2A] shrink-0"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#8E5624] dark:bg-[#E8DCC4] shrink-0"></span>
                     <span><strong>Save &amp; Deadline Alerts:</strong> Bookmark opportunities and get reminders before deadlines close.</span>
                 </li>
                 <li class="flex items-center space-x-2">
-                    <span class="w-2 h-2 rounded-full bg-[#C28C2A] shrink-0"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#8E5624] dark:bg-[#E8DCC4] shrink-0"></span>
                     <span><strong>AI Essay &amp; Pitch Assistant:</strong> Generate tailored statements and grant proposals.</span>
                 </li>
             </ul>
             <div class="pt-2">
                 {% if is_verified_user %}
-                    <a href="/app" class="w-full inline-flex items-center justify-center px-6 py-3 min-h-[2.75rem] rounded-full bg-[#1F4E5F] hover:bg-[#173B48] text-white font-bold text-[0.9375rem] shadow-sm transition space-x-2">
+                    <a href="/app" class="w-full inline-flex items-center justify-center px-6 py-3 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] text-white font-bold text-[0.9375rem] shadow-sm transition space-x-2">
                         <span>Go to dashboard</span>
-                        <svg class="w-4 h-4 text-[#F5CA7A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <svg class="w-4 h-4 text-[#E8DCC4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
                 {% else %}
-                    <a href="/register" class="w-full inline-flex items-center justify-center px-6 py-3 min-h-[2.75rem] rounded-full bg-[#1F4E5F] hover:bg-[#173B48] text-white font-bold text-[0.9375rem] shadow-sm transition space-x-2">
+                    <a href="/register" class="w-full inline-flex items-center justify-center px-6 py-3 min-h-[2.75rem] rounded-full bg-[#1F4D3E] hover:bg-[#16392E] text-white font-bold text-[0.9375rem] shadow-sm transition space-x-2">
                         <span>Sign up to unlock</span>
-                        <svg class="w-4 h-4 text-[#F5CA7A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        <svg class="w-4 h-4 text-[#E8DCC4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                     </a>
                 {% endif %}
             </div>
@@ -632,13 +632,13 @@ function openGuestOpportunityModal(oppId) {
     if (typeBadge) {
         typeBadge.textContent = opp.type_label || (opp.type === 'grant' ? 'Startup grant' : 'Scholarship');
         typeBadge.className = opp.type === 'grant'
-            ? 'inline-flex items-center px-3 py-1 rounded-full text-[0.8125rem] font-bold bg-[#FAF0DD] text-[#7C530D] border border-[#C28C2A]/40 dark:bg-[#C28C2A]/20 dark:text-[#F5CA7A]'
-            : 'inline-flex items-center px-3 py-1 rounded-full text-[0.8125rem] font-bold bg-[#EDF5F7] text-[#1F4E5F] border border-[#1F4E5F]/25 dark:bg-[#1F4E5F]/35 dark:text-[#8ECAE0]';
+            ? 'inline-flex items-center px-3 py-1 rounded-full text-[0.8125rem] font-bold bg-[#F7EFE8] text-[#8E5624] border border-[#8E5624]/35 dark:bg-[#8E5624]/25 dark:text-[#E8DCC4]'
+            : 'inline-flex items-center px-3 py-1 rounded-full text-[0.8125rem] font-bold bg-[#F2F7F4] text-[#1F4D3E] border border-[#1F4D3E]/25 dark:bg-[#1F4D3E]/35 dark:text-[#10B981]';
     }
     if (daysBadge) {
         daysBadge.textContent = opp.days_left_label || '';
         daysBadge.className = opp.is_urgent
-            ? 'inline-flex items-center px-3 py-1 rounded-full text-[0.8125rem] font-bold bg-amber-100 text-amber-950 border border-amber-500 dark:bg-[#C28C2A]/25 dark:text-[#FDE68A]'
+            ? 'inline-flex items-center px-3 py-1 rounded-full text-[0.8125rem] font-bold bg-amber-100 text-amber-950 border border-amber-500 dark:bg-amber-900/40 dark:text-amber-200'
             : 'inline-flex items-center px-3 py-1 rounded-full text-[0.8125rem] font-bold bg-slate-100 text-slate-700 border border-slate-200 dark:bg-[#22272E] dark:text-slate-200';
     }
 
