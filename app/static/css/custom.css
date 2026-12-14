@@ -1042,3 +1042,12 @@ html.dark .field-error-msg {
         display: none !important;
     }
 }
+
+/* Three-Dot Page Readiness Loader Accent Ring */
+.gf-loader-card {
+    transition: transform 0.24s ease, opacity 0.24s ease;
+}
+
+#pageReadinessLoader.is-ready .gf-loader-card {
+    transform: scale(0.96);
+}

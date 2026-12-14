@@ -238,3 +238,22 @@ def test_css_palette_and_rem_readability_rules():
     assert "line-height: 1.65 !important;" in css
     assert "font-size: 0.8125rem !important;" in css
     assert "min-height: 2.75rem;" in css
+
+
+def test_three_dot_page_readiness_loader_present():
+    """Verify base.html, custom.css, and app.js implement the three-dot page readiness loader."""
+    client.cookies.clear()
+    res = client.get("/")
+    assert res.status_code == 200
+    assert 'id="pageReadinessLoader"' in res.text
+    assert 'gf-loader-dots' in res.text
+    assert res.text.count('class="gf-loader-dot"') == 3
+    assert "gfDotWave" in res.text
+
+    js_path = os.path.join(os.path.dirname(__file__), "..", "app", "static", "js", "app.js")
+    with open(js_path, "r", encoding="utf-8") as f:
+        js = f.read()
+    assert "showPageLoader" in js
+    assert "hidePageLoader" in js
+    assert "pageshow" in js
+    assert "beforeunload" in js

@@ -1923,3 +1923,106 @@ if (document.readyState === 'loading') {
 } else {
     initHeroLiquidInteractive();
 }
+
+// ==========================================
+// 11. Page Readiness Three-Dot Loader Lifecycle
+// ==========================================
+(function initPageReadinessLoader() {
+    window.__gfLoaderManaged = true;
+    let safetyTimer = null;
+    let navFallbackTimer = null;
+
+    function getLoaderEl() {
+        return document.getElementById('pageReadinessLoader');
+    }
+
+    function showPageLoader(message) {
+        const loader = getLoaderEl();
+        if (!loader) return;
+        const textEl = document.getElementById('pageReadinessLoaderText');
+        if (textEl && message) {
+            textEl.textContent = message;
+        }
+        loader.classList.remove('is-ready');
+        loader.setAttribute('aria-busy', 'true');
+        loader.removeAttribute('aria-hidden');
+        if (navFallbackTimer) clearTimeout(navFallbackTimer);
+        navFallbackTimer = setTimeout(hidePageLoader, 9000);
+    }
+
+    function hidePageLoader() {
+        const loader = getLoaderEl();
+        if (!loader) return;
+        if (safetyTimer) {
+            clearTimeout(safetyTimer);
+            safetyTimer = null;
+        }
+        if (navFallbackTimer) {
+            clearTimeout(navFallbackTimer);
+            navFallbackTimer = null;
+        }
+        loader.classList.add('is-ready');
+        loader.setAttribute('aria-busy', 'false');
+        loader.setAttribute('aria-hidden', 'true');
+    }
+
+    window.showPageLoader = showPageLoader;
+    window.hidePageLoader = hidePageLoader;
+
+    if (document.readyState === 'complete') {
+        requestAnimationFrame(hidePageLoader);
+    } else {
+        window.addEventListener('load', () => {
+            requestAnimationFrame(hidePageLoader);
+        });
+        // Guarantee interactivity even if a third-party font/image CDN stalls
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                safetyTimer = setTimeout(hidePageLoader, 1800);
+            });
+        } else {
+            safetyTimer = setTimeout(hidePageLoader, 1800);
+        }
+    }
+
+    // Dismiss loader immediately when restoring page from browser back/forward cache
+    window.addEventListener('pageshow', () => {
+        hidePageLoader();
+    });
+
+    // Show loader during standard multi-page transitions when clicking internal links
+    document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+            return;
+        }
+        const anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!anchor) return;
+        const href = (anchor.getAttribute('href') || '').trim();
+        if (
+            !href ||
+            href.startsWith('#') ||
+            href.startsWith('javascript:') ||
+            href.startsWith('mailto:') ||
+            href.startsWith('tel:') ||
+            anchor.hasAttribute('download') ||
+            (anchor.getAttribute('target') || '').toLowerCase() === '_blank'
+        ) {
+            return;
+        }
+        try {
+            const dest = new URL(anchor.href, window.location.origin);
+            if (dest.origin !== window.location.origin) return;
+            if (dest.pathname === window.location.pathname && dest.search === window.location.search && dest.hash) {
+                return;
+            }
+        } catch (err) {
+            return;
+        }
+        showPageLoader('Loading next page...');
+    });
+
+    // Cover browser-driven navigations and JS location redirects
+    window.addEventListener('beforeunload', () => {
+        showPageLoader('Loading next page...');
+    });
+})();

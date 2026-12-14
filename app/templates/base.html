@@ -24,6 +24,112 @@
         })();
     </script>
 
+    <!-- Critical First-Paint Styles for Page-Readiness Three-Dot Loader -->
+    <style>
+        #pageReadinessLoader {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(248, 249, 250, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            cursor: wait;
+            transition: opacity 0.24s ease, visibility 0.24s ease;
+        }
+        html.dark #pageReadinessLoader {
+            background: rgba(17, 19, 21, 0.90);
+        }
+        #pageReadinessLoader.is-ready {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            cursor: default;
+        }
+        .gf-loader-card {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.25rem 2rem;
+            border-radius: 1.5rem;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(31, 77, 62, 0.18);
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.16);
+        }
+        html.dark .gf-loader-card {
+            background: rgba(24, 27, 31, 0.96);
+            border-color: rgba(232, 220, 196, 0.20);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.60);
+        }
+        .gf-loader-dots {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            height: 1.5rem;
+        }
+        .gf-loader-dot {
+            width: 0.72rem;
+            height: 0.72rem;
+            border-radius: 9999px;
+            background-color: #1F4D3E;
+            animation: gfDotWave 1.15s infinite ease-in-out both;
+        }
+        .gf-loader-dot:nth-child(1) {
+            animation-delay: -0.30s;
+            background-color: #1F4D3E;
+        }
+        .gf-loader-dot:nth-child(2) {
+            animation-delay: -0.15s;
+            background-color: #8E5624;
+        }
+        .gf-loader-dot:nth-child(3) {
+            animation-delay: 0s;
+            background-color: #1F4D3E;
+        }
+        html.dark .gf-loader-dot:nth-child(1),
+        html.dark .gf-loader-dot:nth-child(3) {
+            background-color: #E8DCC4;
+        }
+        html.dark .gf-loader-dot:nth-child(2) {
+            background-color: #10B981;
+        }
+        .gf-loader-text {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            font-size: 0.9375rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: #1F4D3E;
+        }
+        html.dark .gf-loader-text {
+            color: #E8DCC4;
+        }
+        @keyframes gfDotWave {
+            0%, 80%, 100% {
+                transform: translateY(0) scale(0.75);
+                opacity: 0.45;
+            }
+            40% {
+                transform: translateY(-0.38rem) scale(1.08);
+                opacity: 1;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .gf-loader-dot {
+                animation: none;
+                opacity: 0.9;
+            }
+        }
+    </style>
+    <noscript><style>#pageReadinessLoader{display:none!important;}</style></noscript>
+
     <!-- Tailwind CSS CDN Engine -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -98,13 +204,36 @@
             }
         };
     </script>
-    <link rel="stylesheet" href="/static/css/custom.css?v=20261214_v39">
+    <link rel="stylesheet" href="/static/css/custom.css?v=20261214_v40">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Lexend:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="/static/img/favicon.png">
     <link rel="shortcut icon" href="/static/img/favicon.png">
 </head>
 <body class="min-h-screen flex flex-col bg-[#F8F9FA] dark:bg-[#111315] text-[#0F172A] dark:text-[#F8F9FA] antialiased overflow-x-hidden selection:bg-brand-600 selection:text-white relative font-sans transition-colors duration-300">
+
+    <!-- Three-Dot Page-Readiness Loader Overlay -->
+    <div id="pageReadinessLoader" role="status" aria-live="polite" aria-busy="true" aria-label="Loading page content">
+        <div class="gf-loader-card">
+            <div class="gf-loader-dots" aria-hidden="true">
+                <span class="gf-loader-dot"></span>
+                <span class="gf-loader-dot"></span>
+                <span class="gf-loader-dot"></span>
+            </div>
+            <p id="pageReadinessLoaderText" class="gf-loader-text">Loading page...</p>
+        </div>
+    </div>
+    <script>
+        setTimeout(function() {
+            if (!window.__gfLoaderManaged) {
+                var l = document.getElementById('pageReadinessLoader');
+                if (l && document.readyState !== 'loading') {
+                    l.classList.add('is-ready');
+                    l.setAttribute('aria-busy', 'false');
+                }
+            }
+        }, 4000);
+    </script>
 
     <!-- Dynamic Atmospheric Country Backdrop -->
     <div id="dynamicAtmosphere" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
@@ -579,7 +708,7 @@
     <script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onload="if(window.supabase){window.supabaseClient = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);}"></script>
     <script src="/static/js/liquid_orb.js?v=1.0"></script>
     <script src="/static/js/validation.js?v=1.0"></script>
-    <script src="/static/js/app.js?v=20261214_v39"></script>
+    <script src="/static/js/app.js?v=20261214_v40"></script>
     {% block scripts %}{% endblock %}
 </body>
 </html>
