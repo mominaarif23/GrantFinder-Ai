@@ -259,6 +259,16 @@ def test_three_dot_page_readiness_loader_present():
     assert "beforeunload" in js
 
 
+def test_footer_contains_astc_logo():
+    """Verify the ASTC logo asset exists and is rendered inside the global website footer."""
+    logo_path = os.path.join(os.path.dirname(__file__), "..", "app", "static", "img", "astc_logo.jpg")
+    assert os.path.exists(logo_path)
+    res = client.get("/")
+    assert res.status_code == 200
+    assert "/static/img/astc_logo.jpg" in res.text
+    assert "ASTC" in res.text
+
+
 def test_sitewide_theme_and_rem_font_consistency():
     """Verify all HTML templates and app.js use rem fonts (>= 13px) and consistent #1F4D3E/#8E5624/#E8DCC4 palette."""
     import glob
